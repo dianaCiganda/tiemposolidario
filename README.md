@@ -1,4 +1,3 @@
-
 Proyecto final "Tiempo Solidario" desarrollo full stack
 **Tiempo Solidario** es un proyecto colaborativo que promueve el intercambio de **tiempo, habilidades y servicios** entre personas, fomentando una red solidaria basada en la ayuda mutua.  
 La idea central es que el **tiempo sea la moneda de valor**, y cada hora dedicada a ayudar a otros pueda convertirse en una hora de apoyo recibida.

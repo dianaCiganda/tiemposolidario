@@ -1,0 +1,88 @@
+/* === Estilo general === */
+.about-us {
+  background: linear-gradient(135deg, #f0f4ff, #ffffff);
+  color: #1e293b;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.about-container {
+  max-width: 900px;
+  text-align: center;
+  background: #ffffffd9;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* === Título === */
+.about-container h2 {
+  font-size: 2.5rem;
+  color: #1e40af;
+  margin-bottom: 25px;
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+.about-container h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #3b82f6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* === Párrafos === */
+.about-container p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #475569;
+}
+
+/* === Responsividad === */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .about-us {
+    padding: 60px 15px;
+  }
+
+  .about-container {
+    padding: 30px 20px;
+  }
+
+  .about-container h2 {
+    font-size: 2rem;
+  }
+
+  .about-container p {
+    font-size: 1rem;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .about-us {
+    padding: 50px 10px;
+  }
+
+  .about-container {
+    padding: 25px 15px;
+    border-radius: 15px;
+  }
+
+  .about-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .about-container p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}

@@ -1,0 +1,124 @@
+
+.contact-section {
+  background-color: #e6a4ff;
+  color: #51145b;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.contact-container {
+  max-width: 800px;
+  width: 100%;
+ background-color: #fff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.contact-container h2 {
+  font-size: 2.5rem;
+   color: #51145b;
+  margin-bottom: 15px;
+}
+
+.contact-container p {
+ color: #51145b;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+/* === Formulario === */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: 600;
+ color: #51145b;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  background-color: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+   color: #5b006a;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* === Botón === */
+.btn-enviar {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 200px;
+  background: #7c3aed;
+  color: white;
+  border:#7c3aed;
+  margin-top: 20px;
+}
+
+.btn-enviar:hover {
+  background-color: #a93ba4;
+  transform: scale(1.05);
+}
+
+/* === Responsivo === */
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 30px 20px;
+  }
+
+  .contact-container h2 {
+    font-size: 2rem;
+  }
+
+  .contact-container p {
+    font-size: 1rem;
+  }
+
+  .btn-enviar {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-container {
+    padding: 25px 15px;
+    border-radius: 15px;
+  }
+
+  .contact-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 0.95rem;
+  }
+}

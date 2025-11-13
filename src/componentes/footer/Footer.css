@@ -1,0 +1,94 @@
+/* ====== Estilos generales del footer ====== */
+.footer {
+  background-color: #4b2b77; /* tono violeta suave */
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: auto;
+}
+
+/* ====== Contenido principal ====== */
+.footer-contenido {
+  max-width: 600px;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer-descripcion {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #e6e6e6;
+}
+
+/* ====== Enlaces ====== */
+.footer-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.footer-enlaces a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.5rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.footer-enlaces a:hover {
+  color: #d4b0ff;
+  transform: scale(1.05);
+}
+
+/* ====== Copyright ====== */
+.footer-copy {
+  font-size: 0.9rem;
+  color: #dcdcdc;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 1rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+  .footer {
+    padding: 1.5rem 1rem;
+  }
+
+  .footer-logo {
+    font-size: 1.3rem;
+  }
+
+  .footer-descripcion {
+    font-size: 0.95rem;
+  }
+
+  .footer-enlaces {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-size: 1.2rem;
+  }
+
+  .footer-enlaces a {
+    font-size: 0.95rem;
+  }
+}

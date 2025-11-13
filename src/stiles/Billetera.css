@@ -1,0 +1,130 @@
+.billetera-container {
+  background-color: #e6a4ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.billetera-card {
+  background-color: #f3d9ff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  width: 350px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.billetera-card:hover {
+  transform: translateY(-5px);
+}
+
+.billetera-header {
+  background-color: #e2b6ff;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #51145b;
+}
+
+.billetera-icon {
+  font-size: 1.6rem;
+}
+
+.billetera-body {
+  background-color: #f9eaff;
+  padding: 30px;
+  color: #4a005b;
+}
+
+.billetera-body p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.billetera-saldo {
+  border: 2px solid #a020f0;
+  border-radius: 10px;
+  padding: 10px 25px;
+  display: inline-block;
+  font-size: 1.8rem;
+  color: #5b007a;
+  background-color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(160, 32, 240, 0.2);
+}
+
+/* ============================== */
+/* 📱 Diseño Responsive */
+/* ============================== */
+
+/* Para tablets (pantallas hasta 900px) */
+@media (max-width: 900px) {
+  .billetera-card {
+    width: 80%;
+    padding: 20px;
+  }
+
+  .billetera-header {
+    padding: 12px;
+  }
+
+  .billetera-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .billetera-body {
+    padding: 20px;
+  }
+
+  .billetera-body p {
+    font-size: 0.95rem;
+  }
+
+  .billetera-saldo {
+    font-size: 1.6rem;
+    padding: 8px 20px;
+  }
+}
+
+/* Para celulares (pantallas hasta 600px) */
+@media (max-width: 600px) {
+  .billetera-container {
+    flex-direction: column;
+    padding: 15px;
+    min-height: 70vh;
+  }
+
+  .billetera-card {
+    width: 95%;
+    border-radius: 12px;
+  }
+
+  .billetera-header {
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .billetera-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .billetera-body {
+    padding: 15px;
+  }
+
+  .billetera-body p {
+    font-size: 0.9rem;
+  }
+
+  .billetera-saldo {
+    font-size: 1.3rem;
+    padding: 6px 15px;
+  }
+}

@@ -1,0 +1,220 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #e6a4ff;
+  margin: 0;
+}
+
+/* CONTENEDOR GENERAL */
+.chat-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 95vh;
+  background-color: #e6a4ff;
+  margin-top: 50px;
+  padding: 20px;
+}
+
+/* TARJETA DEL CHAT */
+.chat-card {
+  background-color: #f6d6ff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  height: 550px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* CABECERA */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 2px solid #d1a8ff;
+  background-color: #ebbbff;
+}
+
+.chat-foto {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+}
+
+.chat-nombre {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #51145b;
+}
+
+/* MENSAJES */
+.chat-mensajes {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.mensaje {
+  max-width: 75%;
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 1rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+  transition: 0.3s ease;
+}
+
+/* Mensajes recibidos */
+.mensaje.recibido {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border: 1px solid #c46eff;
+  color: #51145b;
+  border-radius: 15px 15px 15px 0;
+}
+
+/* Mensajes enviados */
+.mensaje.enviado {
+  align-self: flex-end;
+  background-color: #7c3aed;
+  color: #fff;
+  border-radius: 15px 15px 0 15px;
+}
+
+/* CAMPO DE TEXTO */
+.chat-input {
+  display: flex;
+  border-top: 2px solid #d1a8ff;
+  padding: 10px;
+  background-color: #f2c8ff;
+}
+
+.chat-input input {
+  flex: 1;
+  border: 2px solid #7c3aed;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.chat-input input:focus {
+  border-color: #a93ba4;
+  box-shadow: 0 0 4px rgba(169, 59, 164, 0.4);
+}
+
+.chat-input button {
+  background-color: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-left: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.chat-input button:hover {
+  background-color: #a93ba4;
+  transform: scale(1.05);
+}
+
+/* ============================== */
+/* 📱 Diseño Responsive */
+/* ============================== */
+
+/* TABLETS */
+@media (max-width: 900px) {
+  .chat-wrapper {
+    padding: 15px;
+    margin-top: 30px;
+  }
+
+  .chat-card {
+    width: 80%;
+    height: 500px;
+  }
+
+  .chat-foto {
+    width: 50px;
+    height: 50px;
+  }
+
+  .chat-nombre {
+    font-size: 1.2rem;
+  }
+
+  .mensaje {
+    font-size: 0.95rem;
+  }
+
+  .chat-input input {
+    font-size: 0.95rem;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .chat-wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    margin-top: 20px;
+  }
+
+  .chat-card {
+    width: 95%;
+    height: 85vh;
+    border-radius: 12px;
+  }
+
+  .chat-header {
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .chat-foto {
+    width: 45px;
+    height: 45px;
+  }
+
+  .chat-nombre {
+    font-size: 1rem;
+  }
+
+  .chat-mensajes {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .mensaje {
+    font-size: 0.9rem;
+    max-width: 85%;
+  }
+
+  .chat-input {
+    padding: 8px;
+  }
+
+  .chat-input input {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+
+  .chat-input button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}

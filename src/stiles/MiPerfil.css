@@ -1,0 +1,92 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background-color: #e6a4ff;
+}
+.bienvenida {
+  color: #4a005b;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  margin-left: 50px;
+}
+
+.bienvenida span {
+  color: #c46eff;
+  font-weight: 700;
+}
+
+.bienvenida-texto {
+  color: #5b006a;
+  border-radius: 15px;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  border: 1px solid #c46eff;
+  width: 550px;
+  margin-left: 50px;
+}
+
+
+/* ============================== */
+/* 📱 RESPONSIVE DESIGN */
+/* ============================== */
+
+/* ✅ Tablets (pantallas hasta 900px) */
+@media (max-width: 900px) {
+
+  .bienvenida {
+    font-size: 1.4rem;
+    margin-left: 20px;
+  }
+
+  .bienvenida-texto {
+    width: 80%;
+    margin-left: 20px;
+    font-size: 0.9rem;
+  }
+
+  .perfil-card {
+    padding: 30px;
+    height: auto;
+    max-width: 90%;
+  }
+
+  .perfil-foto {
+    width: 95px;
+    height: 95px;
+  }
+
+  .perfil-nombre {
+    font-size: 28px;
+  }
+
+  .perfil-cursos h3 {
+    font-size: 1.6rem;
+  }
+
+  .curso-chip {
+    font-size: 1rem;
+    padding: 8px 15px;
+  }
+
+  .editar-btn {
+    width: 180px;
+  }
+}
+
+/* ✅ Celulares (pantallas hasta 600px) */
+@media (max-width: 600px) {
+
+  .bienvenida {
+    font-size: 1.2rem;
+    margin-left: 10px;
+    text-align: center;
+  }
+
+  .bienvenida-texto {
+    width: 90%;
+    margin: 0 auto;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+}

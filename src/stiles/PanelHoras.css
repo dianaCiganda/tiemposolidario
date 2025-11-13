@@ -1,0 +1,140 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #e6a4ff;
+  margin: 0;
+}
+
+.panel-horas-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e6a4ff;
+  min-height: 90vh;
+  padding: 40px 20px;
+}
+
+/* Tarjeta principal */
+.panel-horas-card {
+  background-color: #f6d6ff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  padding: 30px 40px;
+  width: 420px;
+  border: 2px solid #51145b;
+  transition: transform 0.3s ease;
+}
+
+.panel-horas-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Título */
+.panel-horas-titulo {
+  color: #51145b;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Formulario */
+.panel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-form label {
+  font-weight: 600;
+  color: #51145b;
+}
+
+.panel-form input {
+  padding: 10px;
+  border: 2px solid #51145b;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.panel-form input:focus {
+  border-color: #c46eff;
+  box-shadow: 0 0 5px rgba(196, 110, 255, 0.4);
+}
+
+/* Botón */
+.agregar-btn {
+  background-color: #51145b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.agregar-btn:hover {
+  background-color: #a93ba4;
+  transform: scale(1.05);
+}
+
+/* ============================== */
+/* 📱 Diseño Responsive */
+/* ============================== */
+
+/* ✅ Tablets (hasta 900px) */
+@media (max-width: 900px) {
+  .panel-horas-card {
+    width: 90%;
+    padding: 25px 30px;
+  }
+
+  .panel-horas-titulo {
+    font-size: 1.4rem;
+  }
+
+  .panel-form input {
+    font-size: 0.95rem;
+  }
+
+  .agregar-btn {
+    font-size: 0.95rem;
+  }
+}
+
+/* ✅ Celulares (hasta 600px) */
+@media (max-width: 600px) {
+  .panel-horas-wrapper {
+    padding: 20px 10px;
+  }
+
+  .panel-horas-card {
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .panel-horas-titulo {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .panel-form label {
+    font-size: 0.9rem;
+  }
+
+  .panel-form input {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .agregar-btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}

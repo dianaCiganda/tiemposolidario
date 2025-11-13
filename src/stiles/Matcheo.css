@@ -1,0 +1,246 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background-color: #e6a4ff;
+}
+
+/* CONTENEDOR GENERAL */
+.matcheo-container {
+  background-color: #e6a4ff;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+/* TARJETA PRINCIPAL */
+.matcheo-card {
+  background-color: #f6d6ff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.matcheo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(190, 60, 255, 0.3);
+}
+
+/* FOTO DE PERFIL */
+.matcheo-foto {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+/* NOMBRE Y DESCRIPCIÓN */
+.matcheo-nombre {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #3d0047;
+  margin: 10px 0;
+}
+
+.matcheo-descripcion {
+  border: 1.5px solid #c46eff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background-color: #fff;
+  color: #4a005b;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* CURSOS */
+.matcheo-cursos {
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.matcheo-cursos h3 {
+  font-weight: 600;
+  color: #3d0047;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.curso-chip {
+  display: inline-block;
+  background-color: #fff;
+  border: 1.5px solid #c46eff;
+  border-radius: 20px;
+  padding: 6px 12px;
+  margin: 4px;
+  font-size: 1.1rem;
+  color: #5b006a;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.curso-chip:hover {
+  background-color: #f3d9ff;
+}
+
+/* BOTONES */
+.matcheo-botones {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-contactar,
+.btn-descartar {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 200px;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Botón principal */
+.btn-contactar {
+  background: #7c3aed;
+  color: white;
+  border: #7c3aed;
+}
+.btn-contactar:hover {
+  background-color: mediumseagreen;
+  transform: scale(1.03);
+  color: #e8e5ed;
+}
+
+/* Botón secundario */
+.btn-descartar {
+  background: #e8e5ed;
+  color: rgb(98, 11, 113);
+  border: #7c3aed solid;
+}
+.btn-descartar:hover {
+  background-color: brown;
+  color: #e8e5ed;
+  transform: scale(1.03);
+}
+
+/* TEXTO EXPLICATIVO */
+.titulo-explicativo {
+  width: 100%;
+  max-width: 900px;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  color: #3b0764;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+/* ============================== */
+/* 📱 Diseño Responsive */
+/* ============================== */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .matcheo-container {
+    padding: 20px;
+  }
+
+  .titulo-explicativo {
+    font-size: 18px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .matcheo-card {
+    max-width: 90%;
+    padding: 25px;
+  }
+
+  .matcheo-foto {
+    width: 90px;
+    height: 90px;
+  }
+
+  .matcheo-nombre {
+    font-size: 1.2rem;
+  }
+
+  .matcheo-descripcion {
+    font-size: 1rem;
+  }
+
+  .curso-chip {
+    font-size: 1rem;
+    padding: 5px 10px;
+  }
+
+  .btn-contactar,
+  .btn-descartar {
+    width: 45%;
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  .matcheo-container {
+    padding: 10px;
+    margin-top: 20px;
+  }
+
+  .titulo-explicativo {
+    font-size: 16px;
+    padding: 15px;
+  }
+
+  .matcheo-card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .matcheo-foto {
+    width: 80px;
+    height: 80px;
+  }
+
+  .matcheo-nombre {
+    font-size: 1.1rem;
+  }
+
+  .matcheo-descripcion {
+    font-size: 0.95rem;
+  }
+
+  .matcheo-cursos h3 {
+    font-size: 1rem;
+  }
+
+  .curso-chip {
+    font-size: 0.9rem;
+    padding: 4px 8px;
+  }
+
+  .matcheo-botones {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-contactar,
+  .btn-descartar {
+    width: 90%;
+  }
+}
