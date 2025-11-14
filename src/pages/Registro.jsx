@@ -7,10 +7,14 @@ const RegistroUsuario = () => {
   const [foto, setFoto] = useState(null);
   const [cursos, setCursos] = useState([]);
   const [nuevoCurso, setNuevoCurso] = useState("");
+  const [fotoPreview, setFotoPreview] = useState(null);
 
   const handleFoto = (e) => {
-  const archivo = e.target.files[0];
-    if (archivo) setFoto(archivo);
+    const archivo = e.target.files[0];
+    if (archivo) {
+      setFoto(archivo);
+      setFotoPreview(URL.createObjectURL(archivo)); 
+    }
   };
 
   const agregarCurso = () => {
@@ -42,7 +46,7 @@ const RegistroUsuario = () => {
           <div className="foto-container">
             <label htmlFor="foto-upload" className="foto-label">
               {foto ? (
-                <img src={foto} alt="perfil" className="foto-preview" />
+                <img src={fotoPreview} alt="perfil" className="foto-preview" />
               ) : (
                 <div className="foto-placeholder">🖼️</div>
               )}
@@ -71,7 +75,7 @@ const RegistroUsuario = () => {
             <input type="email" placeholder="mail@ejemplo.com" required />
 
             <label>Contraseña</label>
-            <input type="password" placeholder="********" required />
+            <input type="password" placeholder="****" required />
 
             <label>Acerca de mí</label>
             <textarea placeholder="Escribí algo sobre vos..." rows="3" />
@@ -107,7 +111,7 @@ const RegistroUsuario = () => {
           </form>
         </div>
       </div>
-      <Footer/>
+      <Footer />
     </>
   );
 };
