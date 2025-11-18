@@ -36,14 +36,13 @@
   margin-top: 20px;
 }
 
-/* ✅ FORMULARIO */
 .form-login {
   margin-top: 40px;
   margin-bottom: 50px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  align-items: center; /* centrado en todos los dispositivos */
+  align-items: center; 
 }
 
 .form-login input {
