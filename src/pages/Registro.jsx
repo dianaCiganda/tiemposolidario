@@ -20,7 +20,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     email: "",
     contrasenia: "",
     dni: "",
-    fechaNacimiento: "",   // ⭐ NUEVO
+    fechaNacimiento: "", 
     acercaDeMi: "",
   });
 
@@ -75,49 +75,67 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   };
 
   // SUBMIT
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ const handleSubmit = (e) => {
+  e.preventDefault();
 
-    if (
-      !formData.nombre ||
-      !formData.email ||
-      !formData.contrasenia ||
-      !formData.dni ||
-      !formData.acercaDeMi ||
-      !formData.fechaNacimiento ||   // ⭐ VALIDAR FECHA
-      !foto ||
-      cursos.length === 0
-    ) {
-      Swal.fire("Debe rellenar todos los campos");
-      return;
-    }
+  if (
+    !formData.nombre ||
+    !formData.email ||
+    !formData.contrasenia ||
+    !formData.dni ||
+    !formData.acercaDeMi ||
+    !formData.fechaNacimiento ||
+    !foto ||
+    cursos.length === 0
+  ) {
+    Swal.fire("Debe rellenar todos los campos");
+    return;
+  }
 
-    // ⭐ VALIDAR QUE SEA MAYOR DE 18
-    if (!esMayorDe18(formData.fechaNacimiento)) {
-      Swal.fire({
-        icon: "error",
-        title: "Acceso restringido",
-        text: "Debés ser mayor de 18 años para registrarte.",
-      });
-      return;
-    }
+  // ⭐ VALIDAR QUE SEA MAYOR DE 18
+  if (!esMayorDe18(formData.fechaNacimiento)) {
+    Swal.fire({
+      icon: "error",
+      title: "Acceso restringido",
+      text: "Debés ser mayor de 18 años para registrarte.",
+    });
+    return;
+  }
 
-    const usuarioCompleto = {
-      id: Date.now(),
-      ...formData,
-      cursos,
-      foto: foto,
-    };
+  // ❗ VALIDAR SI EL CORREO YA EXISTE
+  const usuariosGuardados = JSON.parse(localStorage.getItem("usuarios")) || [];
+  const correoExistente = usuariosGuardados.find(u => u.email === formData.email);
 
-   // Guardar usuario logueado
+  if (correoExistente) {
+    Swal.fire({
+      icon: "warning",
+      title: "Correo ya registrado",
+      text: "Este email ya tiene una cuenta. Iniciá sesión.",
+    });
+    return; // Detiene el registro
+  }
+
+  // CREAR USUARIO NUEVO
+  const usuarioCompleto = {
+    id: Date.now(),
+    ...formData,
+    cursos,
+    foto: foto,
+  };
+
+  // GUARDAR EN LISTA GENERAL
+  usuariosGuardados.push(usuarioCompleto);
+  localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
+
+  // GUARDAR USUARIO LOGUEADO
   localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioCompleto));
 
-  // ⭐ ACTIVAR LOGIN ⭐
+  // ACTIVAR LOGIN
   setIsLoggedIn(true);
   localStorage.setItem("isLoggedIn", "true");
 
   navigate("/miperfil");
-  };
+};
 
   return (
     <>
