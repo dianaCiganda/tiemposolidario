@@ -1,11 +1,9 @@
 import "../stiles/Notificaciones.css";
-import Footer from "../componentes/footer/Footer";
-import Navbar from "../componentes/navbar/Navbar";
 
 const Notificaciones = () => {
   return (
     <>
-    <Navbar/>
+
       <div className="notificaciones-container">
         <div className="notificaciones-card">
           <div className="notificaciones-header">
@@ -21,7 +19,6 @@ const Notificaciones = () => {
           </p>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

@@ -36,7 +36,6 @@ function Preguntas() {
         </p>
       </details>
     </section>
-    <Footer/>
       </>
     )
     

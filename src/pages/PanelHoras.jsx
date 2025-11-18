@@ -1,13 +1,11 @@
 import React from "react";
 import "../stiles/PanelHoras.css";
-import Footer from "../componentes/footer/Footer";
-import Navbar from "../componentes/navbar/Navbar";
 
 
 const PanelHoras = () => {
   return (
     <>
-    <Navbar/>
+  
   
     <div className="panel-horas-wrapper">
       <div className="panel-horas-card">
@@ -37,7 +35,8 @@ const PanelHoras = () => {
         </form>
       </div>
     </div>
-    <Footer/>      </>
+ 
+     </>
   );
 };
 

@@ -1,96 +1,94 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../stiles/Registro.css";
-import Footer from "../componentes/footer/Footer";
-import Swal from 'sweetalert2'
+import Swal from 'sweetalert2';
 
 const RegistroUsuario = () => {
 
-  // ==========================
-  //  ESTADOS PRINCIPALES
-  // ==========================
-  const [cursos, setCursos] = useState([]);      // Listado de cursos
-  const [nuevoCurso, setNuevoCurso] = useState("");
-  const [foto, setFoto] = useState("");          // Archivo real
-  const [fotoPreview, setFotoPreview] = useState(null); // Previsualización
+  const navigate = useNavigate();
 
-  // Datos del formulario
+  // ESTADOS PRINCIPALES
+  const [cursos, setCursos] = useState([]);
+  const [nuevoCurso, setNuevoCurso] = useState("");
+  const [foto, setFoto] = useState("");
+  const [fotoPreview, setFotoPreview] = useState(null);
+
   const [formData, setFormData] = useState({
     nombre: "",
     apellido: "",
     email: "",
     contrasenia: "",
     dni: "",
-    acercaDeMI: "",        
+    acercaDeMi: "",   // ✔ corregido
   });
 
-  // ==========================
-  //  MANEJAR INPUTS
-  // ==========================
+  // MANEJAR INPUTS
   const handleonChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  // ==========================
-  //  CARGAR FOTO + PREVIEW
-  // ==========================
+  // FOTO EN BASE64
   const handleFoto = (e) => {
     const archivo = e.target.files[0];
-    if (archivo) {
-      const previewURL = URL.createObjectURL(archivo);
-      setFoto(archivo);
-      setFotoPreview(previewURL);
-    }
+    if (!archivo) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFoto(reader.result);        // base64 guardado real
+      setFotoPreview(reader.result); // preview
+    };
+
+    reader.readAsDataURL(archivo);
   };
 
-  // ==========================
-  //  AGREGAR CURSO AL LISTADO
-  // ==========================
+  // AGREGAR CURSO
   const agregarCurso = () => {
     if (nuevoCurso !== "") {
-      setCursos([...cursos, nuevoCurso]); 
+      setCursos([...cursos, nuevoCurso]);
       setNuevoCurso("");
     }
   };
 
-  // ==========================
-  //  GUARDAR EN LOCALSTORAGE
-  // ==========================
+  // GUARDAR USERS EN LOCAL STORAGE
   const guardarEnLocalStorage = (usuario) => {
     const usuariosGuardados = JSON.parse(localStorage.getItem("usuarios")) || [];
-
     usuariosGuardados.push(usuario);
-
     localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
   };
 
-  // ==========================
-  //  SUBMIT DEL FORMULARIO
-  // ==========================
+  // SUBMIT
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!formData.nombre || !formData.email || !formData.contrasenia || !formData.dni || !formData.acercaDeMI || !foto || cursos.length === 0) {
+    if (
+      !formData.nombre ||
+      !formData.email ||
+      !formData.contrasenia ||
+      !formData.dni ||
+      !formData.acercaDeMi ||
+      !foto ||
+      cursos.length === 0
+    ) {
       Swal.fire("Debe rellenar todos los campos");
       return;
     }
 
     const usuarioCompleto = {
-      id: Date.now(),                // ID automático
+      id: Date.now(),
       ...formData,
       cursos,
-      foto: fotoPreview,            // Se guarda URL de preview
+      foto: foto, // ✔ BASE64 REAL
     };
 
     guardarEnLocalStorage(usuarioCompleto);
 
-    window.location.href = "/miperfil";
-    
+    // Guardar logueado
+    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioCompleto));
+
+    navigate("/miperfil");
   };
 
-  // ==========================
-  //  RENDER DEL COMPONENTE
-  // ==========================
   return (
     <>
       <p className="texto-registro">
@@ -102,9 +100,7 @@ const RegistroUsuario = () => {
         <div className="registro-card">
           <h2 className="registro-titulo">📋 Registro de Usuario</h2>
 
-          {/* ===================== */}
-          {/*    FOTO DE PERFIL     */}
-          {/* ===================== */}
+          {/* FOTO */}
           <div className="foto-container">
             <label htmlFor="foto-upload" className="foto-label">
               {fotoPreview ? (
@@ -113,13 +109,18 @@ const RegistroUsuario = () => {
                 <div className="foto-placeholder">🖼️</div>
               )}
             </label>
-            <input id="foto-upload" type="file" accept="image/*" onChange={handleFoto} className="foto-input" />
+
+            <input
+              id="foto-upload"
+              type="file"
+              accept="image/*"
+              onChange={handleFoto}
+              className="foto-input"
+            />
             <p className="foto-texto">(Subir foto)</p>
           </div>
 
-          {/* ===================== */}
-          {/*   FORMULARIO CAMPOS   */}
-          {/* ===================== */}
+          {/* FORMULARIO */}
           <form className="registro-form" onSubmit={handleSubmit}>
             <label>Nombre</label>
             <input type="text" placeholder="Nombre" name="nombre" value={formData.nombre} onChange={handleonChange} />
@@ -137,15 +138,22 @@ const RegistroUsuario = () => {
             <input type="password" placeholder="****" name="contrasenia" value={formData.contrasenia} onChange={handleonChange} />
 
             <label>Acerca de mí</label>
-            <textarea placeholder="Escribí algo sobre vos..." rows="3" name="acercaDeMI" value={formData.acercaDeMI} onChange={handleonChange} />
+            <textarea
+              placeholder="Escribí algo sobre vos..."
+              rows="3"
+              name="acercaDeMi"
+              value={formData.acercaDeMi}
+              onChange={handleonChange}
+            />
 
-            {/* ===================== */}
-            {/*  AGREGAR CURSOS      */}
-            {/* ===================== */}
             <label>Cursos que brindás</label>
             <div className="curso-input-container">
-              <input type="text" value={nuevoCurso} onChange={(e) => setNuevoCurso(e.target.value)} placeholder="Ej: Inglés" />
-
+              <input
+                type="text"
+                value={nuevoCurso}
+                onChange={(e) => setNuevoCurso(e.target.value)}
+                placeholder="Ej: Inglés"
+              />
               <button type="button" className="agregar-curso-btn" onClick={agregarCurso}>➕</button>
             </div>
 
@@ -161,8 +169,6 @@ const RegistroUsuario = () => {
           </form>
         </div>
       </div>
-
-      <Footer />
     </>
   );
 };

@@ -1,5 +1,5 @@
 import "../stiles/SobreNosotros.css";
-import Footer from "../componentes/footer/Footer";
+
 
 function SobreNosotros() {
     return(
@@ -20,7 +20,7 @@ function SobreNosotros() {
     </p>
   </div>
 </section>
-<Footer/>
+
     </>
     )
 }

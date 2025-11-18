@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import "../stiles/Mensaje.css";
 import pame from "../assets/pame.jpg";
-import Footer from "../componentes/footer/Footer";
-import Navbar from "../componentes/navbar/Navbar";
+
 
 
 
@@ -25,7 +24,6 @@ const Mensajes = () => {
 
   return (
     <>
-    <Navbar/>
        <div className="chat-wrapper">
       <div className="chat-card">
         <div className="chat-header">
@@ -59,7 +57,6 @@ const Mensajes = () => {
         </form>
       </div>
     </div>
-    <Footer/>
      </>
   );
 };

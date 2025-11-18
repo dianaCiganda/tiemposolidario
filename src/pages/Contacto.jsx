@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "../stiles/Contacto.css";
-import Footer from "../componentes/footer/Footer";
 
 const Contacto = () => {
   const [formData, setFormData] = useState({
@@ -76,7 +75,6 @@ const Contacto = () => {
         </form>
       </div>
     </section>
-    <Footer/>
       </>
   );
 };
