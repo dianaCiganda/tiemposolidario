@@ -1,0 +1,105 @@
+/* ====== CONTENEDOR GENERAL ====== */
+.form-container {
+  width: 100%;
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* ====== TÍTULO ====== */
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+
+
+/* ====== LABELS ====== */
+.form-container label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+
+
+/* ====== INPUTS ====== */
+.form-container input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+  background: #fafafa;
+}
+
+/* Hover y focus para ver mejor los inputs */
+.form-container input:focus {
+  border-color: #007bff;
+  background: #fff;
+}
+
+
+
+/* ====== INPUT FECHA ====== */
+.form-container input[type="date"] {
+  cursor: pointer;
+}
+
+/* Evitar que el calendario se corte */
+.form-container {
+  overflow: visible !important;
+}
+
+
+
+/* ====== BOTÓN ====== */
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.form-container button:hover {
+  background: #0056b3;
+}
+
+
+
+/* ====== FOTO PREVIEW ====== */
+.preview {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 15px auto;
+  border: 2px solid #ccc;
+}
+
+
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 500px) {
+  .form-container {
+    padding: 20px;
+  }
+}
