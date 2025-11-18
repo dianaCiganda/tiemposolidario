@@ -16,7 +16,7 @@ import Navbar from "./componentes/navbar/Navbar";
 import Footer from "./componentes/footer/Footer";
 import NavbarInicio from "./componentes/navbar-inicio/Navbar-inicio";
 import InicioSesion from "./pages/IniciarSesion";
-import NavbarSoloInicio from "./componentes/Navbar-solo-inicio/Navbar-solo-inicio";
+import NavbarSoloInicio from "./componentes/navbar-solo-inicio/Navbar-solo-inicio";
 
 
 function AppContent({ isLoggedIn, setIsLoggedIn }) {
@@ -38,11 +38,11 @@ function AppContent({ isLoggedIn, setIsLoggedIn }) {
     <>
       {!hideNavbar && isLoggedIn && <Navbar />}
       {location.pathname === "/" && <NavbarInicio />}
-        {location.pathname === "/iniciarSesion" && <NavbarSoloInicio />}
-         {location.pathname === "/registro" && <NavbarSoloInicio />}
-           {location.pathname === "/sobre-nosotros" && <NavbarSoloInicio />}
-             {location.pathname === "/contacto" && <NavbarSoloInicio />}
-               {location.pathname === "/preguntas-frecuentes" && <NavbarSoloInicio />}
+      {location.pathname === "/iniciarSesion" && <NavbarSoloInicio />}
+      {location.pathname === "/registro" && <NavbarSoloInicio />}
+      {location.pathname === "/sobre-nosotros" && <NavbarSoloInicio />}
+      {location.pathname === "/contacto" && <NavbarSoloInicio />}
+      {location.pathname === "/preguntas-frecuentes" && <NavbarSoloInicio />}
 
 
       <Routes>
