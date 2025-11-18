@@ -40,29 +40,26 @@ function Inicio({ setIsLoggedIn }) {
           <img src={logo} alt="Logo Tiempo Solidario" className="logo" />
 
           <p>
-            En <strong>Tiempo Solidario</strong> creemos que cada persona guarda dentro de sí
-            un tesoro único: <strong>su tiempo y su voluntad de compartir.</strong>
-          </p>
+  En <strong>Tiempo Solidario</strong> creemos que cada acto, por pequeño que parezca,
+  tiene el poder de transformar vidas. Vivimos en un mundo donde el tiempo es uno
+  de los regalos más valiosos, y cuando alguien decide compartirlo, nace una red
+  de apoyo que crece, inspira y genera nuevas oportunidades.
+  <br /><br />
+  Aquí, cada persona es importante. Cada hora ofrecida, cada habilidad compartida,
+  cada gesto de ayuda crea un impacto real. No se trata de dinero, se trata de
+  <strong>conexión humana, empatía y colaboración</strong>.
+  <br /><br />
+  Tiempo Solidario es un espacio donde podés dar y recibir. Donde tus talentos se
+  vuelven herramientas para acompañar a otros, y donde vos también podés encontrar
+  el apoyo que necesitás. Creemos en una comunidad que se construye desde el
+  respeto, la confianza y la voluntad de crecer juntos.
+  <br /><br />
+  Bienvenid@ a esta experiencia de intercambio humano donde cada minuto cuenta.
+  <strong>Porque cuando compartimos tiempo, compartimos vida.</strong>
+</p>
+
 
           <img src={manos} alt="Unión de manos" className="imagen" />
-
-          <div className="container-registro">
-            <h2>¿Sos Nuevo?</h2>
-            <Link to="/registro">
-              <button className="boton">Registrate</button>
-            </Link>
-          </div>
-
-          <form className="form-login" onSubmit={handleLogin}>
-            <h2>Inicia sesión</h2>
-
-            <input type="email" name="email" placeholder="Correo" required />
-            <input type="password" name="contrasenia" placeholder="Contraseña" required />
-
-            <button type="submit" className="boton-secundario">
-              Iniciar sesión
-            </button>
-          </form>
         </div>
       </section>
     </>

@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import "../stiles/Registro.css";
 import Swal from 'sweetalert2';
 
-const RegistroUsuario = () => {
+const RegistroUsuario = ({ setIsLoggedIn }) => {
+
 
   const navigate = useNavigate();
 
@@ -19,7 +20,8 @@ const RegistroUsuario = () => {
     email: "",
     contrasenia: "",
     dni: "",
-    acercaDeMi: "",   // ✔ corregido
+    fechaNacimiento: "",   // ⭐ NUEVO
+    acercaDeMi: "",
   });
 
   // MANEJAR INPUTS
@@ -35,8 +37,8 @@ const RegistroUsuario = () => {
 
     const reader = new FileReader();
     reader.onloadend = () => {
-      setFoto(reader.result);        // base64 guardado real
-      setFotoPreview(reader.result); // preview
+      setFoto(reader.result);
+      setFotoPreview(reader.result);
     };
 
     reader.readAsDataURL(archivo);
@@ -57,6 +59,21 @@ const RegistroUsuario = () => {
     localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
   };
 
+  // VALIDAR EDAD
+  const esMayorDe18 = (fechaNac) => {
+    const hoy = new Date();
+    const nacimiento = new Date(fechaNac);
+
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const mes = hoy.getMonth() - nacimiento.getMonth();
+
+    if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+      edad--;
+    }
+
+    return edad >= 18;
+  };
+
   // SUBMIT
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -67,6 +84,7 @@ const RegistroUsuario = () => {
       !formData.contrasenia ||
       !formData.dni ||
       !formData.acercaDeMi ||
+      !formData.fechaNacimiento ||   // ⭐ VALIDAR FECHA
       !foto ||
       cursos.length === 0
     ) {
@@ -74,19 +92,31 @@ const RegistroUsuario = () => {
       return;
     }
 
+    // ⭐ VALIDAR QUE SEA MAYOR DE 18
+    if (!esMayorDe18(formData.fechaNacimiento)) {
+      Swal.fire({
+        icon: "error",
+        title: "Acceso restringido",
+        text: "Debés ser mayor de 18 años para registrarte.",
+      });
+      return;
+    }
+
     const usuarioCompleto = {
       id: Date.now(),
       ...formData,
       cursos,
-      foto: foto, // ✔ BASE64 REAL
+      foto: foto,
     };
 
-    guardarEnLocalStorage(usuarioCompleto);
+   // Guardar usuario logueado
+  localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioCompleto));
 
-    // Guardar logueado
-    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioCompleto));
+  // ⭐ ACTIVAR LOGIN ⭐
+  setIsLoggedIn(true);
+  localStorage.setItem("isLoggedIn", "true");
 
-    navigate("/miperfil");
+  navigate("/miperfil");
   };
 
   return (
@@ -136,6 +166,16 @@ const RegistroUsuario = () => {
 
             <label>Contraseña</label>
             <input type="password" placeholder="****" name="contrasenia" value={formData.contrasenia} onChange={handleonChange} />
+
+          {/* ⭐ FECHA DE NACIMIENTO (con límite hacia abajo) */}
+<label>Fecha de nacimiento</label>
+<input
+  type="date"
+  name="fechaNacimiento"
+  value={formData.fechaNacimiento}
+  onChange={handleonChange}
+  max={new Date().toISOString().split("T")[0]}
+/>
 
             <label>Acerca de mí</label>
             <textarea

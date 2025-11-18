@@ -1,4 +1,4 @@
-import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { Routes, Route, BrowserRouter, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 import Inicio from "./pages/Inicio";
@@ -14,22 +14,13 @@ import Contacto from "./pages/Contacto";
 import Preguntas from "./pages/PreguntasFrecuentes";
 import Navbar from "./componentes/navbar/Navbar";
 import Footer from "./componentes/footer/Footer";
+import NavbarInicio from "./componentes/navbar-inicio-registrarse/Navbar-inicio-registrarse";
+import InicioSesion from "./pages/IniciarSesion";
+import NavbarSoloInicio from "./componentes/navbar-solo-inicio/Navbar-solo-inicio";
 
-function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  // ⬇️ Cargar login desde localStorage
-  useEffect(() => {
-    const storedLogin = localStorage.getItem("isLoggedIn");
-    if (storedLogin === "true") {
-      setIsLoggedIn(true);
-    }
-  }, []);
-
-  // ⬇️ Guardar login en localStorage cada vez que cambie
-  useEffect(() => {
-    localStorage.setItem("isLoggedIn", isLoggedIn);
-  }, [isLoggedIn]);
+function AppContent({ isLoggedIn, setIsLoggedIn }) {
+  const location = useLocation();
 
   // Páginas sin navbar
   const noNavbarPages = [
@@ -37,21 +28,27 @@ function App() {
     "/registro",
     "/sobre-nosotros",
     "/preguntas-frecuentes",
-    "/contacto"
+    "/contacto",
+    "/iniciarSesion"
   ];
 
-  const currentPath = window.location.pathname;
-
-  const hideNavbar = noNavbarPages.includes(currentPath);
+  const hideNavbar = noNavbarPages.includes(location.pathname);
 
   return (
-    <BrowserRouter>
+    <>
       {!hideNavbar && isLoggedIn && <Navbar />}
+      {location.pathname === "/" && <NavbarInicio />}
+      {location.pathname === "/iniciarSesion" && <NavbarSoloInicio />}
+      {location.pathname === "/registro" && <NavbarSoloInicio />}
+      {location.pathname === "/sobre-nosotros" && <NavbarSoloInicio />}
+      {location.pathname === "/contacto" && <NavbarSoloInicio />}
+      {location.pathname === "/preguntas-frecuentes" && <NavbarSoloInicio />}
+
 
       <Routes>
         <Route path="/" element={<Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/registro" element={<Registro setIsLoggedIn={setIsLoggedIn} />} />
-
+        <Route path="/iniciarSesion" element={<InicioSesion setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/billetera" element={isLoggedIn ? <Billeta /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/matcheo" element={isLoggedIn ? <Matcheo /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/mensaje" element={isLoggedIn ? <Mensaje /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
@@ -64,8 +61,29 @@ function App() {
         <Route path="/preguntas-frecuentes" element={<Preguntas />} />
       </Routes>
 
-      {/* Footer SIEMPRE visible */}
       <Footer />
+    </>
+  );
+}
+
+
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // Cargar login
+  useEffect(() => {
+    const storedLogin = localStorage.getItem("isLoggedIn");
+    if (storedLogin === "true") setIsLoggedIn(true);
+  }, []);
+
+  // Guardar login
+  useEffect(() => {
+    localStorage.setItem("isLoggedIn", isLoggedIn);
+  }, [isLoggedIn]);
+
+  return (
+    <BrowserRouter>
+      <AppContent isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
     </BrowserRouter>
   );
 }
