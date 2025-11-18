@@ -14,7 +14,7 @@ import Contacto from "./pages/Contacto";
 import Preguntas from "./pages/PreguntasFrecuentes";
 import Navbar from "./componentes/navbar/Navbar";
 import Footer from "./componentes/footer/Footer";
-import NavbarInicio from "./componentes/navbar-inicio/Navbar-inicio";
+import NavbarInicio from "./componentes/navbar-inicio-registrarse/Navbar-inicio-registrarse";
 import InicioSesion from "./pages/IniciarSesion";
 import NavbarSoloInicio from "./componentes/navbar-solo-inicio/Navbar-solo-inicio";
 
