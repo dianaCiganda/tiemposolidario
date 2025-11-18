@@ -1,37 +1,41 @@
-import fotodiana from "../../assets/diana.jpg";
-import "../cardMiperfil/CardMiPerfil.css";
-function CardMiPerfil() {
-    return (
-        <>
-  <div className="perfil-wrapper">
-        <div className="perfil-card">
-          <div className="perfil-header">
-            <img
-              src={fotodiana}
-              alt="perfil"
-              className="perfil-foto"
-            />
-            <div>
-              <h2 className="perfil-nombre">Diana Ciganda</h2>
-              <h2 id="sobreMi"className="descripcion">Sobre mi:</h2>
-              <p className="descripcion">Soy terapeuta holistica desde el año 2019 y me gusta enseñar</p>
-            </div>
-          </div>
+import React from "react";
+import "../../stiles/MiPerfil.css";
 
-          <div className="perfil-cursos">
-            <h3>Cursos que dicta:</h3>
-            <div className="cursos-grid">
-              <span className="curso-chip">Péndulo hebreo nivel 1</span>
-              <span className="curso-chip">Péndulo hebreo diagnóstico avanzado</span>
-              <span className="curso-chip">Sanación energética con ángeles</span>
-              <span className="curso-chip">Música terapéutica</span>
-            </div>
-          </div>
+const CardMiPerfil = ({ usuario }) => {
+  if (!usuario) return null;
 
-          <button className="editar-btn">✏️ Editar cursos</button>
-        </div>
+  return (
+    <div className="card-perfil">
+      <div className="card-info">
+
+        {/* FOTO */}
+        {usuario.foto && (
+          <img
+            src={usuario.foto}
+            alt="Foto de perfil"
+            className="card-foto"
+          />
+        )}
+
+        {/* DATOS */}
+        <h3>{usuario.nombre} {usuario.apellido}</h3>
+        <p><strong>Email:</strong> {usuario.email}</p>
+        <p><strong>DNI:</strong> {usuario.dni}</p>
+
+        {/* ACERCA DE MI */}
+        <p><strong>Acerca de mí:</strong> {usuario.acercaDeMi}</p>
+
+        {/* CURSOS */}
+        <h4>Cursos que brindás:</h4>
+        <ul>
+          {usuario.cursos?.map((curso, i) => (
+            <li key={i}>• {curso}</li>
+          ))}
+        </ul>
+
       </div>
-        </>
-    )
-}
-export default CardMiPerfil
+    </div>
+  );
+};
+
+export default CardMiPerfil;

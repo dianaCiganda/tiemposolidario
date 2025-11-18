@@ -1,12 +1,9 @@
 import "../stiles/Billetera.css";
-import Footer from "../componentes/footer/Footer";
-import Navbar from "../componentes/navbar/Navbar";
 
 
 const Billetera = () => {
   return (
     <>
-    <Navbar/>
       <div className="billetera-container">
         <div className="billetera-card">
           <div className="billetera-header">
@@ -21,7 +18,6 @@ const Billetera = () => {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 };

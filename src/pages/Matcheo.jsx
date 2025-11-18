@@ -1,15 +1,13 @@
 import React from "react";
 import "../stiles/Matcheo.css";
 import july from "../assets/july.jpg";
-import Footer from "../componentes/footer/Footer";
-import Navbar from "../componentes/navbar/Navbar";
+
 
 
 
 const Matcheo = () => {
   return (
     <>
-      <Navbar />
 <p className="titulo-explicativo">El conocimiento crece cuando se comparte 💜
 <br />En Tiempo Solidario te invitamos a conectar desde el corazón: enseñar, aprender y acompañar.
 <br />A través del trueque de horas y saberes, generamos vínculos auténticos y redes de apoyo mutuo.</p>
@@ -39,7 +37,6 @@ const Matcheo = () => {
           </div>
         </div>
       </div>
-      <Footer/>
     </>
   );
 };

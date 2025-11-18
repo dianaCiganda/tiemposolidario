@@ -1,18 +1,48 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../stiles/Registro.css";
-import Footer from "../componentes/footer/Footer";
-
+import Swal from 'sweetalert2';
 
 const RegistroUsuario = () => {
-  const [foto, setFoto] = useState(null);
+
+  const navigate = useNavigate();
+
+  // ESTADOS PRINCIPALES
   const [cursos, setCursos] = useState([]);
   const [nuevoCurso, setNuevoCurso] = useState("");
+  const [foto, setFoto] = useState("");
+  const [fotoPreview, setFotoPreview] = useState(null);
 
-  const handleFoto = (e) => {
-  const archivo = e.target.files[0];
-    if (archivo) setFoto(archivo);
+  const [formData, setFormData] = useState({
+    nombre: "",
+    apellido: "",
+    email: "",
+    contrasenia: "",
+    dni: "",
+    acercaDeMi: "",   // ✔ corregido
+  });
+
+  // MANEJAR INPUTS
+  const handleonChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
   };
 
+  // FOTO EN BASE64
+  const handleFoto = (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setFoto(reader.result);        // base64 guardado real
+      setFotoPreview(reader.result); // preview
+    };
+
+    reader.readAsDataURL(archivo);
+  };
+
+  // AGREGAR CURSO
   const agregarCurso = () => {
     if (nuevoCurso !== "") {
       setCursos([...cursos, nuevoCurso]);
@@ -20,18 +50,49 @@ const RegistroUsuario = () => {
     }
   };
 
+  // GUARDAR USERS EN LOCAL STORAGE
+  const guardarEnLocalStorage = (usuario) => {
+    const usuariosGuardados = JSON.parse(localStorage.getItem("usuarios")) || [];
+    usuariosGuardados.push(usuario);
+    localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
+  };
+
+  // SUBMIT
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Validaciones del correo y contraseña acá
-    window.location.href = "/miperfil";
+    if (
+      !formData.nombre ||
+      !formData.email ||
+      !formData.contrasenia ||
+      !formData.dni ||
+      !formData.acercaDeMi ||
+      !foto ||
+      cursos.length === 0
+    ) {
+      Swal.fire("Debe rellenar todos los campos");
+      return;
+    }
+
+    const usuarioCompleto = {
+      id: Date.now(),
+      ...formData,
+      cursos,
+      foto: foto, // ✔ BASE64 REAL
+    };
+
+    guardarEnLocalStorage(usuarioCompleto);
+
+    // Guardar logueado
+    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioCompleto));
+
+    navigate("/miperfil");
   };
 
   return (
     <>
       <p className="texto-registro">
-        Creá tu perfil para enseñar, aprender y conectar con otras personas.
-        <br />
+        Creá tu perfil para enseñar, aprender y conectar con otras personas.<br />
         ¡Registrate y empezá a intercambiar horas solidarias!
       </p>
 
@@ -39,14 +100,16 @@ const RegistroUsuario = () => {
         <div className="registro-card">
           <h2 className="registro-titulo">📋 Registro de Usuario</h2>
 
+          {/* FOTO */}
           <div className="foto-container">
             <label htmlFor="foto-upload" className="foto-label">
-              {foto ? (
-                <img src={foto} alt="perfil" className="foto-preview" />
+              {fotoPreview ? (
+                <img src={fotoPreview} alt="perfil" className="foto-preview" />
               ) : (
                 <div className="foto-placeholder">🖼️</div>
               )}
             </label>
+
             <input
               id="foto-upload"
               type="file"
@@ -57,24 +120,31 @@ const RegistroUsuario = () => {
             <p className="foto-texto">(Subir foto)</p>
           </div>
 
+          {/* FORMULARIO */}
           <form className="registro-form" onSubmit={handleSubmit}>
             <label>Nombre</label>
-            <input type="text" placeholder="Nombre" required />
+            <input type="text" placeholder="Nombre" name="nombre" value={formData.nombre} onChange={handleonChange} />
 
             <label>Apellido</label>
-            <input type="text" placeholder="Apellido" required />
+            <input type="text" placeholder="Apellido" name="apellido" value={formData.apellido} onChange={handleonChange} />
 
             <label>DNI</label>
-            <input type="text" placeholder="DNI" required />
+            <input type="text" placeholder="DNI" name="dni" value={formData.dni} onChange={handleonChange} />
 
             <label>Email</label>
-            <input type="email" placeholder="mail@ejemplo.com" required />
+            <input type="email" placeholder="mail@ejemplo.com" name="email" value={formData.email} onChange={handleonChange} />
 
             <label>Contraseña</label>
-            <input type="password" placeholder="********" required />
+            <input type="password" placeholder="****" name="contrasenia" value={formData.contrasenia} onChange={handleonChange} />
 
             <label>Acerca de mí</label>
-            <textarea placeholder="Escribí algo sobre vos..." rows="3" />
+            <textarea
+              placeholder="Escribí algo sobre vos..."
+              rows="3"
+              name="acercaDeMi"
+              value={formData.acercaDeMi}
+              onChange={handleonChange}
+            />
 
             <label>Cursos que brindás</label>
             <div className="curso-input-container">
@@ -84,13 +154,7 @@ const RegistroUsuario = () => {
                 onChange={(e) => setNuevoCurso(e.target.value)}
                 placeholder="Ej: Inglés"
               />
-              <button
-                type="button"
-                className="agregar-curso-btn"
-                onClick={agregarCurso}
-              >
-                ➕
-              </button>
+              <button type="button" className="agregar-curso-btn" onClick={agregarCurso}>➕</button>
             </div>
 
             {cursos.length > 0 && (
@@ -101,13 +165,10 @@ const RegistroUsuario = () => {
               </ul>
             )}
 
-            <button type="submit" className="registrarse-btn">
-              ✅ Registrarse
-            </button>
+            <button type="submit" className="registrarse-btn">✅ Registrarse</button>
           </form>
         </div>
       </div>
-      <Footer/>
     </>
   );
 };
