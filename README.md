@@ -17,7 +17,7 @@ A través de herramientas digitales, el proyecto facilita la conexión entre qui
  ⚙️ Instalación del proyecto
 
 Para comenzar a trabajar con **Tiempo Solidario**, seguí estos pasos:
-### 1️⃣ Cloná el repositorio (o descargá los archivos desde la carpeta compartida)
+1️⃣ Cloná el repositorio (o descargá los archivos desde la carpeta compartida)
 
 https://github.com/dianaCiganda/tiemposolidario.git
 
@@ -33,7 +33,10 @@ Variant: JavaScript
 3️⃣ Instalá las dependencias
 npm install
 
-4️⃣ Iniciá el servidor de desarrollo
+4️⃣ Instala la dependencia sweetalert 
+npm install sweetalert2
+
+5️⃣ Iniciá el servidor de desarrollo
 npm run dev
 
 📎 Enlaces útiles
