@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "../stiles/Inicio.css";
+import Swal from "sweetalert2";
 
 function InicioSesion({ setIsLoggedIn }) {
     const navigate = useNavigate();
@@ -18,7 +19,7 @@ function InicioSesion({ setIsLoggedIn }) {
         );
 
         if (!userFound) {
-            alert("Correo o contraseña incorrectos");
+            Swal.fire("Correo o contraseña incorrectos");
             return;
         }
 
