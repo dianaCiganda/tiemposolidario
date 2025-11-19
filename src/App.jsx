@@ -17,6 +17,7 @@ import Footer from "./componentes/footer/Footer";
 import NavbarInicio from "./componentes/navbar-inicio-registrarse/Navbar-inicio-registrarse";
 import NavbarSoloInicio from "./componentes/navbar-solo-inicio/Navbar-solo-inicio";
 import InicioSesion from "./pages/IniciarSesion";
+import Mensajes from "./pages/Mensaje";
 
 function App() {
 
@@ -72,11 +73,16 @@ function App() {
         <Route path="/miperfil" element={isLoggedIn ? <MiPerfil /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/notificaciones" element={isLoggedIn ? <Notificaciones /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/panelhoras" element={isLoggedIn ? <PanelHoras /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
+        <Route
+          path="/mensaje/:email"
+          element={isLoggedIn ? <Mensajes /> : <Inicio setIsLoggedIn={setIsLoggedIn} />}
+        />
 
         {/* RUTAS PÚBLICAS */}
         <Route path="/sobre-nosotros" element={<SobreNosotros />} />
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/preguntas-frecuentes" element={<Preguntas />} />
+
       </Routes>
 
       <Footer />
