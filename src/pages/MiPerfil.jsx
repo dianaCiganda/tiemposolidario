@@ -36,7 +36,9 @@ const MiPerfil = () => {
         Nos alegra verte nuevamente. Aquí puedes revisar tus cursos y actualizarlos.
       </p>
 
-      <CardMiPerfil usuario={usuario} />
+   <div className="perfil-wrapper">
+        <CardMiPerfil usuario={usuario} />
+      </div>
     </>
   );
 };

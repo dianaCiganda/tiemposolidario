@@ -1,64 +1,73 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
+import ChatModal from "../componentes/chat/Chat";
 import "../stiles/Mensaje.css";
-import pame from "../assets/pame.jpg";
 
+const MensajesLista = () => {
+  const usuarioLogueado = JSON.parse(localStorage.getItem("usuarioLogueado"));
+  const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+  const mensajes = JSON.parse(localStorage.getItem("mensajes")) || [];
 
+  const [historial, setHistorial] = useState([]);
+  const [chatActivo, setChatActivo] = useState(null);
 
+  useEffect(() => {
+    const chats = {};
 
-const Mensajes = () => {
-  const [mensajes, setMensajes] = useState([
-    { texto: "¡Hola! Vi tu perfil, ¿querés coordinar?", tipo: "recibido" },
-    { texto: "¡Hola! Sí, claro 😁", tipo: "enviado" },
-    { texto: "¿Tenés disponibilidad esta semana?", tipo: "recibido" },
-    { texto: "El viernes puedo ✅", tipo: "enviado" },
-  ]);
+    mensajes.forEach((m) => {
+      const otro = m.from === usuarioLogueado.email ? m.to : m.from;
 
-  const [nuevoMensaje, setNuevoMensaje] = useState("");
+      if (!chats[otro] || chats[otro].fecha < m.fecha) {
+        chats[otro] = {
+          email: otro,
+          ultimoMensaje: m.mensaje,
+          fecha: m.fecha,
+        };
+      }
+    });
 
-  const enviarMensaje = (e) => {
-    e.preventDefault();
-    if (nuevoMensaje.trim() === "") return;
-    setMensajes([...mensajes, { texto: nuevoMensaje, tipo: "enviado" }]);
-    setNuevoMensaje("");
-  };
+    setHistorial(Object.values(chats).sort((a, b) => b.fecha - a.fecha));
+  }, []);
 
   return (
-    <>
-       <div className="chat-wrapper">
-      <div className="chat-card">
-        <div className="chat-header">
-          <img
-            src={pame}
-            alt="perfil"
-            className="chat-foto"
-          />
-          <h3 className="chat-nombre">Pamela Tolosa</h3>
-        </div>
+    <div className="mensajes-lista-container">
+      <h2>Mensajes</h2>
 
-        <div className="chat-mensajes">
-          {mensajes.map((msg, index) => (
+      {historial.length === 0 ? (
+        <p className="sin-chats">No tenés chats todavía.</p>
+      ) : (
+        historial.map((c, i) => {
+          const user = usuarios.find((u) => u.email === c.email);
+
+          return (
             <div
-              key={index}
-              className={`mensaje ${msg.tipo === "enviado" ? "enviado" : "recibido"}`}
+              className="chat-item"
+              key={i}
+              onClick={() => setChatActivo(c.email)}
             >
-              {msg.texto}
-            </div>
-          ))}
-        </div>
+              <img
+                src={
+                  user?.fotoPreview ||
+                  user?.foto ||
+                  "https://i.imgur.com/Xrl7lYV.png"
+                }
+                className="chat-item-foto"
+              />
 
-        <form className="chat-input" onSubmit={enviarMensaje}>
-          <input
-            type="text"
-            placeholder="Escribí un mensaje..."
-            value={nuevoMensaje}
-            onChange={(e) => setNuevoMensaje(e.target.value)}
-          />
-          <button type="submit">Enviar</button>
-        </form>
-      </div>
+              <div className="chat-item-info">
+                <div className="chat-item-nombre">{user?.nombre || c.email}</div>
+                <div className="chat-item-msg">{c.ultimoMensaje}</div>
+              </div>
+            </div>
+          );
+        })
+      )}
+
+      {/* MODAL DEL CHAT */}
+      {chatActivo && (
+        <ChatModal email={chatActivo} cerrar={() => setChatActivo(null)} />
+      )}
     </div>
-     </>
   );
 };
 
-export default Mensajes;
+export default MensajesLista;

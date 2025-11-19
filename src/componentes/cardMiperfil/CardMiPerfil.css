@@ -1,147 +1,163 @@
-.perfil-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #e6a4ff;
-  padding: 40px 20px;
-}
-
-
+/* =======================
+    CARD DEL PERFIL
+======================= */
 .perfil-card {
- background-color: #f6d6ff;
-  border-radius: 25px;
-  padding: 40px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  max-width: 700px;
+  background: #ffffff;
+  max-width: 650px;
   width: 100%;
-  transition: transform 0.3s ease;
-  height: 400px;
-
+  margin: 0 auto;
+  padding: 35px;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(120, 0, 140, 0.15);
+  transition: 0.3s ease;
+  border: 2px solid #f0d5ff;
 }
 
 .perfil-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
 
+/* =======================
+    HEADER
+======================= */
 .perfil-header {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 25px;
   margin-bottom: 25px;
 }
 
 .perfil-foto {
   width: 110px;
   height: 110px;
-  border-radius: 50%;
-  border: 4px solid  #fff;
   object-fit: cover;
-  box-shadow: 0 4px 10px rgba(200, 80, 192, 0.4);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 12px rgba(135, 0, 156, 0.3);
 }
 
 .perfil-nombre {
-  font-size: 35px;
+  font-size: 2rem;
   font-weight: 700;
-  color: #51145b;
   margin: 0;
+  color: #5a0074;
+}
+
+.perfil-email {
+  margin: 0;
+  color: #7a5d8c;
+  font-size: 1rem;
+}
+
+/* =======================
+    ACERCA DE MÍ
+======================= */
+.sobre-mi-titulo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #5a0074;
+  margin-top: 20px;
   margin-bottom: 10px;
 }
 
+.descripcion {
+  background: #f7e9ff;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  color: #5a0074;
+  line-height: 1.6;
+  border-left: 5px solid #d08eff;
+}
 
+/* =======================
+    AGREGAR CURSO (INPUT)
+======================= */
+.curso-input-perfil {
+  margin-top: 30px;
+  display: flex;
+  gap: 12px;
+}
+
+.curso-input-perfil input {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid #cfa4ff;
+  background: #faf4ff;
+}
+
+.boton {
+  background: #a658ff;
+  border: none;
+  padding: 10px 18px;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.boton:hover {
+  background: #912fff;
+}
+
+/* =======================
+    CURSOS
+======================= */
+.perfil-cursos {
+  margin-top: 25px;
+}
 
 .perfil-cursos h3 {
-  margin-bottom: 15px;
-  font-size: 2rem;
-  color: #51145b;
+  text-align: center;
+  color: #5a0074;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
 }
 
 .cursos-grid {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  gap: 14px;
 }
 
+/* Chip visual */
 .curso-chip {
-  background-color: #fff;
-  border: 1px solid #c46eff;
-  border-radius: 20px;
-  padding: 8px 15px;
-  font-size: 1.1rem;
-  color: #5b006a;
-  box-shadow: 0 2px 6px rgba(197, 111, 255, 0.2);
-  transition: 0.3s ease;
-}
-
-.curso-chip:hover {
-  background-color: #f3d9ff;
-}
-
-.boton {
-  background: #7c3aed;
-  color: white;
-  border: none;
-  padding: 7px 13px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 20px;
-  transition: all 0.2s ease-in-out;
-}
-
-.boton:hover {
-  background-color: #a93ba4;
-  transform: scale(1.05);
-}
-/* --- HACER MÁS GRANDE EL INPUT DE AGREGAR CURSO --- */
-.curso-input-perfil input {
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #cfcfcf;
-  width: 320px;     /* 🔥 más grande que antes */
-  font-size: 17px;
-  height: 18px;
-}
-
-/* --- ESTILO DEL CONTENEDOR DEL INPUT Y EL BOTÓN --- */
-.curso-input-perfil {
+  background: #faf4ff;
+  padding: 14px;
+  border-radius: 14px;
+  border-left: 5px solid #d08eff;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 12px;   /* 🔥 reemplaza marginLeft */
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #5a0074;
 }
 
-/* --- BOTÓN ELIMINAR ROJO AL HOVER --- */
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.boton.eliminar {
+  background: #ff6363;
+}
+
 .boton.eliminar:hover {
-  background-color: #e63946 !important;
-  transform: scale(1.05);
+  background: #e43434;
 }
 
-
-.descripcion{
-   color: #51145b;
-   font-size: 20px;
-}
-#sobreMi{
-  font-size: 30px;
-}
-.perfil-cursos .curso-chip {
-  background-color: #fff;
-  border: 1px solid #c46eff;
-  border-radius: 20px;
-  padding: 10px 20px;
-  font-size: 1.0rem;
-  font-weight: 600;
-  color: #5b006a;
-  box-shadow: 0 2px 6px rgba(197, 111, 255, 0.2);
-  transition: 0.3s ease;
-}
-@media (max-width: 900px) {
-    .perfil-wrapper {
-    padding: 20px 10px;
-  }
+/* =======================
+    MOBILE
+======================= */
+@media (max-width: 768px) {
 
   .perfil-card {
-    padding: 20px;
-    height: auto;
-    max-width: 95%;
+    padding: 25px;
+    border-radius: 20px;
   }
 
   .perfil-header {
@@ -150,41 +166,22 @@
   }
 
   .perfil-foto {
-    width: 80px;
-    height: 80px;
+    width: 95px;
+    height: 95px;
   }
 
-  .perfil-nombre {
-    font-size: 24px;
-    margin-bottom: 5px;
-  }
-
-  .descripcion {
-    font-size: 16px;
-    text-align: center;
-  }
-
-  #sobreMi {
-    font-size: 24px;
-    text-align: center;
-  }
-
-  .perfil-cursos h3 {
-    font-size: 1.3rem;
-    text-align: center;
-  }
-
-  .cursos-grid {
-    justify-content: center;
+  .curso-input-perfil {
+    flex-direction: column;
   }
 
   .curso-chip {
-    font-size: 0.9rem;
-    padding: 6px 12px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
   }
 
-  .editar-btn {
-    width: 90%;
-    margin: 20px auto 0 auto;
+  .acciones {
+    width: 100%;
+    justify-content: flex-end;
   }
 }

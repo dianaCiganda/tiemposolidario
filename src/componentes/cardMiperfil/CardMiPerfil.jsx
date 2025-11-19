@@ -1,119 +1,132 @@
-import React, { useState, useEffect } from "react";
-import "../../stiles/MiPerfil.css";
-import "../cardMiperfil/CardMiPerfil.css";
+import React, { useState } from "react";
 import Swal from "sweetalert2";
+import "../cardMiperfil/CardMiPerfil.css";
+
 const CardMiPerfil = ({ usuario }) => {
   if (!usuario) return null;
-  // :uno: Cargar cursos desde localStorage si existen
-  const cursosGuardados = JSON.parse(localStorage.getItem("cursosUsuario")) || usuario.cursos || [];
-  const [cursos, setCursos] = useState(cursosGuardados);
+
+  const [cursos, setCursos] = useState(usuario.cursos || []);
   const [nuevoCurso, setNuevoCurso] = useState("");
-  const [editIndex, setEditIndex] = useState(null);
-  const [cursoEditado, setCursoEditado] = useState("");
-  // :dos: Guardar en localStorage cada vez que cambian los cursos
-  useEffect(() => {
-    localStorage.setItem("cursosUsuario", JSON.stringify(cursos));
-  }, [cursos]);
-  // AGREGAR CURSO
+
+  const guardarCambios = (nuevosCursos) => {
+    const usuarioActualizado = {
+      ...usuario,
+      cursos: nuevosCursos,
+    };
+
+    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioActualizado));
+    setCursos(nuevosCursos);
+  };
+
   const agregarCurso = () => {
-    if (!nuevoCurso.trim()) return;
-    setCursos([...cursos, nuevoCurso]);
+    if (nuevoCurso.trim().length < 2) return;
+
+    const nuevosCursos = [...cursos, nuevoCurso];
+    guardarCambios(nuevosCursos);
     setNuevoCurso("");
   };
-  // ELIMINAR CURSO (evita borrar el último)
-  const eliminarCurso = (index) => {
-  if (cursos.length === 1) {
-    Swal.fire({
-      icon: "warning",
-      title: "No podés eliminar todos los cursos",
-      text: "Debe quedar al menos un curso en tu perfil. Edita el actual",
-      confirmButtonText: "Entendido",
-      confirmButtonColor: "#8E44AD"
-    });
-    return;
-  }
-  // Eliminación normal
-  setCursos(cursos.filter((_, i) => i !== index));
-};
 
-  // EDITAR CURSO
-  const iniciarEdicion = (index) => {
-    setEditIndex(index);
-    setCursoEditado(cursos[index]);
+  const editarCurso = (index) => {
+    Swal.fire({
+      title: "Editar curso",
+      input: "text",
+      inputValue: cursos[index],
+      showCancelButton: true,
+      confirmButtonText: "Guardar",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const nuevosCursos = [...cursos];
+        nuevosCursos[index] = result.value;
+        guardarCambios(nuevosCursos);
+      }
+    });
   };
-  const guardarEdicion = () => {
-    const cursosActualizados = [...cursos];
-    cursosActualizados[editIndex] = cursoEditado;
-    setCursos(cursosActualizados);
-    setEditIndex(null);
-    setCursoEditado("");
+
+  const eliminarCurso = (index) => {
+    if (cursos.length === 1) {
+      Swal.fire({
+        icon: "warning",
+        title: "No puedes eliminar todos los cursos",
+        text: "Debes dejar al menos uno.",
+      });
+      return;
+    }
+
+    Swal.fire({
+      title: "¿Eliminar curso?",
+      text: "Esta acción no se puede revertir.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const nuevosCursos = cursos.filter((_, i) => i !== index);
+        guardarCambios(nuevosCursos);
+      }
+    });
   };
+
   return (
-    <div className="card-perfil">
-      <div className="card-info">
-        {/* FOTO */}
+    <div className="perfil-card">
+
+      <div className="perfil-header">
         {usuario.foto && (
-          <img
-            src={usuario.foto}
-            alt="Foto de perfil"
-            className="card-foto"
-          />
+          <img src={usuario.foto} alt="Foto de perfil" className="perfil-foto" />
         )}
-        {/* DATOS PERSONALES */}
-        <h3>{usuario.nombre} {usuario.apellido}</h3>
-        <p><strong>Email:</strong> {usuario.email}</p>
-        <p><strong>DNI:</strong> {usuario.dni}</p>
-        <p><strong>Acerca de mí:</strong> {usuario.acercaDeMi}</p>
-        {/* CURSOS */}
-        <h4>Cursos que brindás:</h4>
-        {/* AGREGAR CURSO */}
-        <div className="curso-input-perfil">
-          <input
-            type="text"
-            placeholder="Nuevo curso..."
-            value={nuevoCurso}
-            onChange={(e) => setNuevoCurso(e.target.value)}
-          />
-          <button className="boton" onClick={agregarCurso}>
-            Agregar
-          </button>
+
+        <div>
+          <h3 className="perfil-nombre">{usuario.nombre}</h3>
+          <p className="perfil-email">{usuario.email}</p>
         </div>
-        <ul>
+      </div>
+
+      {usuario.acercaDeMi && (
+        <>
+          <h3>Acerca de mí</h3>
+          <p className="descripcion">{usuario.acercaDeMi}</p>
+        </>
+      )}
+
+      <div className="curso-input-perfil">
+        <input
+          type="text"
+          placeholder="Agregar curso..."
+          value={nuevoCurso}
+          onChange={(e) => setNuevoCurso(e.target.value)}
+        />
+        <button className="boton" onClick={agregarCurso}>Agregar</button>
+      </div>
+
+      <div className="perfil-cursos">
+        <h3>Cursos que dicta</h3>
+
+        <div className="cursos-grid">
           {cursos.map((curso, index) => (
-            <li key={index} className="curso-item">
-              {editIndex === index ? (
-                <input
-                  type="text"
-                  value={cursoEditado}
-                  onChange={(e) => setCursoEditado(e.target.value)}
-                  className="curso-input-editar"
-                />
-              ) : (
-                <span>• {curso}</span>
-              )}
-              <div className="botones-curso">
-                {editIndex === index ? (
-                  <button className="boton" onClick={guardarEdicion}>
-                    Guardar
-                  </button>
-                ) : (
-                  <button className="boton" onClick={() => iniciarEdicion(index)}>
-                    Editar
-                  </button>
-                )}
+            <div className="curso-chip" key={index}>
+              {curso}
+
+              <div className="acciones">
+                <button className="boton" onClick={() => editarCurso(index)}>
+                  Editar
+                </button>
+
                 <button
                   className="boton eliminar"
                   onClick={() => eliminarCurso(index)}
-                
                 >
                   Eliminar
                 </button>
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
+
     </div>
   );
 };
+
 export default CardMiPerfil;
