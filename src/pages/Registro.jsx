@@ -44,7 +44,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     reader.readAsDataURL(archivo);
   };
 
-  // AGREGAR CURSO
+  // agrega cursos
   const agregarCurso = () => {
     if (nuevoCurso !== "") {
       setCursos([...cursos, nuevoCurso]);
@@ -52,14 +52,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     }
   };
 
-  // GUARDAR USERS EN LOCAL STORAGE
-  const guardarEnLocalStorage = (usuario) => {
-    const usuariosGuardados = JSON.parse(localStorage.getItem("usuarios")) || [];
-    usuariosGuardados.push(usuario);
-    localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
-  };
-
-  // VALIDAR EDAD
+  // valida la edad
   const esMayorDe18 = (fechaNac) => {
     const hoy = new Date();
     const nacimiento = new Date(fechaNac);
@@ -75,7 +68,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   };
 
   // SUBMIT
- const handleSubmit = (e) => {
+  const handleSubmit = (e) => {
   e.preventDefault();
 
   if (

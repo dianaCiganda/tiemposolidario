@@ -2,48 +2,51 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import "../cardMiperfil/CardMiPerfil.css";
 
-const CardMiPerfil = ({ usuario }) => {
+const CardMiPerfil = ({ usuario }) => { //recibe un prompt usuario, si no existe retorna nulo
   if (!usuario) return null;
 
-  const [cursos, setCursos] = useState(usuario.cursos || []);
-  const [nuevoCurso, setNuevoCurso] = useState("");
+  const [cursos, setCursos] = useState(usuario.cursos || []); //crea un estado para cursos, cargado con el curso que el usuario registra o si no deja el array vacio
+  const [nuevoCurso, setNuevoCurso] = useState(""); //crea un estado para nuevos cursos, que por defecto esta vacio
 
-  const guardarCambios = (nuevosCursos) => {
+  const guardarCambios = (nuevosCursos) => { //deja acentado el curso que el usuario registro 
     const usuarioActualizado = {
       ...usuario,
       cursos: nuevosCursos,
     };
 
     localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioActualizado));
-    setCursos(nuevosCursos);
+    setCursos(nuevosCursos); //guarda en el localStorage el usuario actualizado y setea nuevos cursos
   };
 
-  const agregarCurso = () => {
-    if (nuevoCurso.trim().length < 2) return;
+  const agregarCurso = () => { // el trim quita los espacios en blanco al inicio y final de un texto
+    if (nuevoCurso.trim().length < 2) return; //comprueba que escribas un curso real
 
-    const nuevosCursos = [...cursos, nuevoCurso];
+    const nuevosCursos = [...cursos, nuevoCurso];  //actualiza los nuevos cursos
     guardarCambios(nuevosCursos);
     setNuevoCurso("");
   };
 
-  const editarCurso = (index) => {
-    Swal.fire({
-      title: "Editar curso",
-      input: "text",
-      inputValue: cursos[index],
-      showCancelButton: true,
-      confirmButtonText: "Guardar",
-      cancelButtonText: "Cancelar",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const nuevosCursos = [...cursos];
-        nuevosCursos[index] = result.value;
-        guardarCambios(nuevosCursos);
-      }
-    });
-  };
+const editarCurso = async (index) => { //edita y guarda cursos
+  const result = await Swal.fire({
+    title: "Editar curso",
+    input: "text",
+    inputValue: cursos[index],
+    showCancelButton: true,
+    confirmButtonText: "Guardar",
+    cancelButtonText: "Cancelar",
+  });
 
-  const eliminarCurso = (index) => {
+  if (!result.isConfirmed) return;
+
+  const nuevoNombre = result.value.trim(); //guarda el nombre de un nuevo curso
+  if (nuevoNombre.length < 2) return;
+
+  guardarCambios(
+    cursos.map((curso, i) => (i === index ? nuevoNombre : curso))
+  );
+};
+
+  const eliminarCurso = (index) => {  //elimina cursos y deja uno
     if (cursos.length === 1) {
       Swal.fire({
         icon: "warning",
@@ -53,7 +56,7 @@ const CardMiPerfil = ({ usuario }) => {
       return;
     }
 
-    Swal.fire({
+    Swal.fire({       //es un alert para confirmar que lo vas a elminar
       title: "¿Eliminar curso?",
       text: "Esta acción no se puede revertir.",
       icon: "warning",
