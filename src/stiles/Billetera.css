@@ -92,7 +92,7 @@
   }
 }
 
-/* Para celulares (pantallas hasta 600px) */
+
 @media (max-width: 600px) {
   .billetera-container {
     flex-direction: column;

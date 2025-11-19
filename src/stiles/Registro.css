@@ -4,7 +4,7 @@ body {
   margin: 0;
 }
 
-/* CONTENEDOR PRINCIPAL */
+
 .registro-wrapper {
   display: flex;
   justify-content: center;
@@ -15,7 +15,7 @@ body {
   margin-bottom: 100px;
 }
 
-/* TARJETA DE REGISTRO */
+
 .registro-card {
   background-color: #f6d6ff;
   border-radius: 15px;
@@ -33,7 +33,7 @@ body {
   margin-bottom: 20px;
 }
 
-/* FOTO DE PERFIL */
+
 .foto-container {
   text-align: center;
   margin-bottom: 20px;
@@ -73,7 +73,6 @@ body {
   font-size: 0.9rem;
 }
 
-/* FORMULARIO */
 .registro-form {
   display: flex;
   flex-direction: column;
@@ -102,7 +101,7 @@ body {
   box-shadow: 0 0 5px rgba(196, 110, 255, 0.4);
 }
 
-/* CURSOS */
+
 .curso-input-container {
   display: flex;
   gap: 8px;
@@ -132,7 +131,7 @@ body {
   font-weight: 500;
 }
 
-/* BOTÓN REGISTRARSE */
+
 .registrarse-btn {
   background-color: #51145b;
   color: white;
@@ -151,7 +150,7 @@ body {
   transform: scale(1.05);
 }
 
-/* TEXTO INFORMATIVO */
+
 .texto-registro {
   width: 100%;
   max-width: 900px;
@@ -164,11 +163,7 @@ body {
   line-height: 1.5;
 }
 
-/* ============================== */
-/* 📱 DISEÑO RESPONSIVE */
-/* ============================== */
 
-/* ✅ Tablets (hasta 900px) */
 @media (max-width: 900px) {
   .registro-card {
     width: 80%;
@@ -185,7 +180,7 @@ body {
   }
 }
 
-/* ✅ Celulares (hasta 600px) */
+
 @media (max-width: 600px) {
   .registro-wrapper {
     margin-top: 20px;
