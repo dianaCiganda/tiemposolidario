@@ -76,26 +76,45 @@
   background-color: #f3d9ff;
 }
 
-
-.editar-btn {
-  display: block;
-  text-align: center;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  width: 200px;
+.boton {
   background: #7c3aed;
   color: white;
-  border:#7c3aed;
-  margin-top: 20px;
+  border: none;
+  padding: 7px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.2s ease-in-out;
 }
 
-.editar-btn:hover {
+.boton:hover {
   background-color: #a93ba4;
   transform: scale(1.05);
 }
+/* --- HACER MÁS GRANDE EL INPUT DE AGREGAR CURSO --- */
+.curso-input-perfil input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cfcfcf;
+  width: 320px;     /* 🔥 más grande que antes */
+  font-size: 17px;
+  height: 18px;
+}
+
+/* --- ESTILO DEL CONTENEDOR DEL INPUT Y EL BOTÓN --- */
+.curso-input-perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;   /* 🔥 reemplaza marginLeft */
+}
+
+/* --- BOTÓN ELIMINAR ROJO AL HOVER --- */
+.boton.eliminar:hover {
+  background-color: #e63946 !important;
+  transform: scale(1.05);
+}
+
+
 .descripcion{
    color: #51145b;
    font-size: 20px;
