@@ -56,7 +56,7 @@
   max-width: 90%;
 }
 
-/* ✅ BOTONES */
+
 .boton,
 .boton-secundario {
   display: block;
@@ -97,11 +97,6 @@
   margin-top: 25px;
 }
 
-/* ============================== */
-/* 📱 Diseño Responsive */
-/* ============================== */
-
-/* Tablets (pantallas hasta 900px) */
 @media (max-width: 900px) {
   .tiempo-solidario {
     width: 90%;
@@ -127,7 +122,6 @@
   }
 }
 
-/* Celulares (pantallas hasta 600px) */
 @media (max-width: 600px) {
   .tiempo-solidario {
     width: 95%;

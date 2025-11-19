@@ -138,3 +138,67 @@ body {
     padding: 10px;
   }
 }
+/* --- CONTENEDOR RESPONSIVE --- */
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+/* --- TABLA DESKTOP --- */
+.tabla-horas {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-horas th {
+  background: #d27aff;
+  padding: 12px;
+  color: white;
+}
+
+.tabla-horas td {
+  padding: 10px;
+  border-bottom: 1px solid #e1b6ff;
+  text-align: center;
+}
+
+/* --- EFECTO HOVER --- */
+.tabla-horas tr:hover {
+  background: #f8e6ff;
+}
+
+/* --- RESPONSIVE: MODO “CARDS” EN MÓVIL --- */
+@media (max-width: 650px) {
+  .tabla-horas thead {
+    display: none; /* ocultar encabezado */
+  }
+
+  .tabla-horas tr {
+    display: block;
+    margin-bottom: 16px;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .tabla-horas td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 5px;
+    border: none;
+    border-bottom: 1px solid #ece0ff;
+  }
+
+  .tabla-horas td:last-child {
+    border-bottom: none;
+  }
+
+  .tabla-horas td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #7a00aa;
+    text-align: left;
+  }
+}

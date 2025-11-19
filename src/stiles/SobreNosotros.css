@@ -1,4 +1,4 @@
-/* === Estilo general === */
+
 .about-us {
   background: linear-gradient(135deg, #f0f4ff, #ffffff);
   color: #1e293b;
@@ -18,7 +18,7 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-/* === Título === */
+
 .about-container h2 {
   font-size: 2.5rem;
   color: #1e40af;
@@ -37,7 +37,7 @@
   border-radius: 2px;
 }
 
-/* === Párrafos === */
+
 .about-container p {
   font-size: 1.1rem;
   line-height: 1.8;
@@ -45,9 +45,6 @@
   color: #475569;
 }
 
-/* === Responsividad === */
-
-/* Tablets */
 @media (max-width: 768px) {
   .about-us {
     padding: 60px 15px;

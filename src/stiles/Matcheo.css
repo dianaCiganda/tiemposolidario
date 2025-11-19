@@ -79,7 +79,7 @@
   color: #555;
 }
 
-/* Animación */
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -91,7 +91,7 @@
   }
 }
 
-/* MOBILE */
+
 @media (max-width: 480px) {
   .match-card {
     padding: 15px;
