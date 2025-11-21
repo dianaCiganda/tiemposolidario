@@ -72,7 +72,21 @@ function App() {
         <Route path="/mensaje" element={isLoggedIn ? <Mensaje /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/miperfil" element={isLoggedIn ? <MiPerfil /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/notificaciones" element={isLoggedIn ? <Notificaciones /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
-        <Route path="/panelhoras" element={isLoggedIn ? <PanelHoras /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
+        <Route
+          path="/panelhoras"
+          element={
+            isLoggedIn
+              ? (
+                <PanelHoras
+                  dniActual={
+                    JSON.parse(localStorage.getItem("usuarioLogueado"))?.dni
+                  }
+                />
+              )
+              : <Inicio setIsLoggedIn={setIsLoggedIn} />
+          }
+        />
+
         <Route
           path="/mensaje/:email"
           element={isLoggedIn ? <Mensajes /> : <Inicio setIsLoggedIn={setIsLoggedIn} />}

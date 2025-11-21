@@ -17,7 +17,7 @@ const MiPerfil = () => {
       const usuarioLogueado = JSON.parse(data);
       setUsuario(usuarioLogueado);
 
-      console.log("Usuario cargado:", usuarioLogueado); // 🟣 VERIFICAR FOTO
+      console.log("Usuario cargado:", usuarioLogueado);
     } catch (error) {
       console.error("Error al leer localStorage:", error);
       setUsuario(null);
@@ -29,17 +29,17 @@ const MiPerfil = () => {
   }
 
   return (
-    <>
-      <h2 className="bienvenida">¡Bienvenida, {usuario.nombre}! 🌸</h2>
+    <div className="perfil-container">
+      <h2 className="perfil-titulo">✨ Bienvenid@, {usuario.nombre}</h2>
 
-      <p className="bienvenida-texto">
-        Nos alegra verte nuevamente. Aquí puedes revisar tus cursos y actualizarlos.
+      <p className="perfil-subtitulo">
+        Aquí puedes revisar tu información personal, tus cursos y tu progreso.
       </p>
 
-   <div className="perfil-wrapper">
+      <div className="perfil-card-contenedor">
         <CardMiPerfil usuario={usuario} />
       </div>
-    </>
+    </div>
   );
 };
 
