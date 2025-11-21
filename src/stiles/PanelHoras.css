@@ -1,204 +1,198 @@
-body {
-  font-family: "Poppins", sans-serif;
-  background-color: #e6a4ff;
-  margin: 0;
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-purple: #6b2da8;
+  --primary-purple-dark: #581f87;
+  --muted: #666;
+  --card-bg: #ffffff;
+  --surface: #faf7ff;
 }
 
 .panel-horas-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #e6a4ff;
-  min-height: 90vh;
-  padding: 40px 20px;
+  width: 100%;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 18px;
 }
 
-/* Tarjeta principal */
 .panel-horas-card {
-  background-color: #f6d6ff;
-  border-radius: 15px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  padding: 30px 40px;
-  width: 420px;
-  border: 2px solid #51145b;
-  transition: transform 0.3s ease;
+  background: var(--card-bg);
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  margin-bottom: 20px;
 }
 
-.panel-horas-card:hover {
-  transform: translateY(-5px);
-}
-
-/* Título */
 .panel-horas-titulo {
-  color: #51145b;
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 700;
+  color: var(--primary-purple);
+  text-align: center;
+  margin-bottom: 18px;
 }
 
-/* Formulario */
 .panel-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .panel-form label {
   font-weight: 600;
-  color: #51145b;
+  color: #444;
+  font-size: 0.95rem;
 }
 
-.panel-form input {
-  padding: 10px;
-  border: 2px solid #51145b;
+.panel-form input,
+.panel-form select,
+.panel-form textarea {
+  width: 100%;
+  padding: 12px;
   border-radius: 10px;
-  font-size: 1rem;
-  font-family: "Poppins", sans-serif;
+  border: 1px solid #d4cde7;
+  font-size: 0.95rem;
+  background: white;
   outline: none;
-  transition: all 0.2s ease;
+  transition: 0.2s;
 }
 
-.panel-form input:focus {
-  border-color: #c46eff;
-  box-shadow: 0 0 5px rgba(196, 110, 255, 0.4);
+.panel-form input:focus,
+.panel-form select:focus,
+.panel-form textarea:focus {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 6px rgba(107, 45, 168, 0.25);
 }
 
-/* Botón */
 .agregar-btn {
-  background-color: #51145b;
+  padding: 13px;
+  background: var(--primary-purple);
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 12px;
-  margin-top: 15px;
+  border-radius: 12px;
   cursor: pointer;
-  font-weight: 600;
   font-size: 1rem;
-  transition: all 0.3s ease;
+  font-weight: 600;
+  transition: 0.2s;
 }
 
 .agregar-btn:hover {
-  background-color: #a93ba4;
-  transform: scale(1.05);
+  background: var(--primary-purple-dark);
 }
 
-/* ============================== */
-/* 📱 Diseño Responsive */
-/* ============================== */
+.tabla-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  padding: 18px;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+}
 
-/* ✅ Tablets (hasta 900px) */
+.tabla-container h3 {
+  color: var(--primary-purple);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.tabla-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.tabla-horas {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.tabla-horas th,
+.tabla-horas td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.tabla-horas th {
+  background: var(--surface);
+  color: var(--primary-purple);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+.tabla-horas tr:nth-child(even) td {
+  background: #faf8ff;
+}
+
+.estado-pendiente {
+  color: #c58900;
+  font-weight: 700;
+}
+
+.estado-aprobada {
+  color: #0f7d30;
+  font-weight: 700;
+}
+
+.sin-registros {
+  text-align: center;
+  padding: 10px 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.error-dni {
+  width: 100%;
+  padding: 18px;
+  border-radius: 12px;
+  background: #ffe5e8;
+  color: #b70023;
+  text-align: center;
+  font-weight: 600;
+}
+
 @media (max-width: 900px) {
-  .panel-horas-card {
-    width: 90%;
-    padding: 25px 30px;
+
+  .panel-horas-wrapper,
+  .tabla-container {
+    padding: 16px;
+  }
+
+  .panel-horas-titulo {
+    font-size: 1.6rem;
+  }
+
+  .tabla-horas th,
+  .tabla-horas td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .panel-horas-wrapper,
+  .tabla-container {
+    padding: 14px;
   }
 
   .panel-horas-titulo {
     font-size: 1.4rem;
   }
 
-  .panel-form input {
-    font-size: 0.95rem;
-  }
-
-  .agregar-btn {
-    font-size: 0.95rem;
-  }
-}
-
-/* ✅ Celulares (hasta 600px) */
-@media (max-width: 600px) {
-  .panel-horas-wrapper {
-    padding: 20px 10px;
-  }
-
-  .panel-horas-card {
-    width: 100%;
-    padding: 20px;
-    border-radius: 12px;
-  }
-
-  .panel-horas-titulo {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-  }
-
-  .panel-form label {
-    font-size: 0.9rem;
-  }
-
-  .panel-form input {
-    font-size: 0.9rem;
-    padding: 8px;
-  }
-
-  .agregar-btn {
-    font-size: 0.9rem;
+  .panel-form input,
+  .panel-form select,
+  .panel-form textarea {
     padding: 10px;
-  }
-}
-/* --- CONTENEDOR RESPONSIVE --- */
-.tabla-responsive {
-  width: 100%;
-  overflow-x: auto;
-  border-radius: 12px;
-}
-
-/* --- TABLA DESKTOP --- */
-.tabla-horas {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.tabla-horas th {
-  background: #d27aff;
-  padding: 12px;
-  color: white;
-}
-
-.tabla-horas td {
-  padding: 10px;
-  border-bottom: 1px solid #e1b6ff;
-  text-align: center;
-}
-
-/* --- EFECTO HOVER --- */
-.tabla-horas tr:hover {
-  background: #f8e6ff;
-}
-
-/* --- RESPONSIVE: MODO “CARDS” EN MÓVIL --- */
-@media (max-width: 650px) {
-  .tabla-horas thead {
-    display: none; /* ocultar encabezado */
+    font-size: 0.9rem;
   }
 
-  .tabla-horas tr {
-    display: block;
-    margin-bottom: 16px;
-    background: #ffffff;
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-
-  .tabla-horas td {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 5px;
-    border: none;
-    border-bottom: 1px solid #ece0ff;
-  }
-
-  .tabla-horas td:last-child {
-    border-bottom: none;
-  }
-
-  .tabla-horas td::before {
-    content: attr(data-label);
-    font-weight: bold;
-    color: #7a00aa;
-    text-align: left;
+  .tabla-horas {
+    min-width: 480px;
   }
 }

@@ -6,8 +6,10 @@
   padding-top: 80px;
   background-color: #e6a4ff;
   min-height: 80vh;
+  margin-bottom: 50px;
 }
 
+/* CARD */
 .notificaciones-card {
   background-color: white;
   border: 2px solid #4b0049;
@@ -25,7 +27,7 @@
   box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.25);
 }
 
-
+/* HEADER */
 .notificaciones-header {
   display: flex;
   justify-content: center;
@@ -47,11 +49,27 @@
   margin: 0;
 }
 
-
 .notificaciones-card p {
   font-size: 15px;
   color: #333;
   line-height: 1.6;
+}
+
+/* ------------------------------------- */
+/*      ESTILO DE CADA NOTIFICACIÓN      */
+/* ------------------------------------- */
+
+.notificacion-item {
+  background: #fce8ff;
+  border-left: 4px solid #4b0049;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.notificacion-item p {
+  margin-bottom: 8px;
 }
 
 .notificaciones-final {
@@ -60,6 +78,27 @@
   color: #4b0049;
 }
 
+/* BOTÓN */
+.boton {
+  background: #A658FF;
+  border: none;
+  padding: 10px 18px;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+  margin-top: 10px;      /* ✔ SEPARA DEL TEXTO */
+  display: inline-block; /* ✔ ALINEADO CORRECTAMENTE */
+}
+
+.boton:hover {
+  background: #912FFF;
+}
+
+/* ---------------------------------------------------- */
+/*          MEDIA QUERIES RESPONSIVE                    */
+/* ---------------------------------------------------- */
 
 @media (max-width: 900px) {
   .notificaciones-card {
@@ -80,7 +119,6 @@
     height: 24px;
   }
 }
-
 
 @media (max-width: 600px) {
   .notificaciones-container {
