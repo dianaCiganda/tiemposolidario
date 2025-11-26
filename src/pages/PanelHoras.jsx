@@ -25,6 +25,11 @@ const PanelHoras = ({ dniActual }) => {
   const [horasRecibidas, setHorasRecibidas] = useState([]);
 
   // ------------------------------
+  // BILLETERA
+  // ------------------------------
+  const [saldoHoras, setSaldoHoras] = useState(0);
+
+  // ------------------------------
   // CARGAR REGISTROS
   // ------------------------------
   useEffect(() => {
@@ -39,6 +44,31 @@ const PanelHoras = ({ dniActual }) => {
     setHorasBrindadas(dadas);
     setHorasRecibidas(recibidas);
   }, [dniActual]);
+
+  // ------------------------------
+  // CALCULAR SALDO DE BILLETERA
+  // ------------------------------
+  useEffect(() => {
+    const totalBrindadas = horasBrindadas.reduce(
+      (acc, r) => acc + Number(r.horas),
+      0
+    );
+
+    const totalRecibidas = horasRecibidas.reduce(
+      (acc, r) => acc - Number(r.horas),
+      0
+    );
+
+    let saldoFinal = totalBrindadas + totalRecibidas;
+
+    // Límite mínimo -3
+    if (saldoFinal < -3) saldoFinal = -3;
+
+    setSaldoHoras(saldoFinal);
+
+    // Guardar en localStorage para la billetera
+    localStorage.setItem("saldoHoras", saldoFinal);
+  }, [horasBrindadas, horasRecibidas]);
 
   // ------------------------------
   // FUNCIONES AUXILIARES
@@ -74,64 +104,85 @@ const PanelHoras = ({ dniActual }) => {
   // REGISTRAR HORAS COMO INSTRUCTOR
   // ------------------------------
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!alumnoNombre || !alumnoApellido || !alumnoDni || !horas || !fecha) {
-      Swal.fire("Por favor completa todos los campos.");
-      return;
-    }
+  if (!alumnoNombre || !alumnoApellido || !alumnoDni || !horas || !fecha) {
+    Swal.fire("Por favor completa todos los campos.");
+    return;
+  }
 
-    const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
+  // ---------------------------------------------
+  // ⛔ VALIDAR SALDO DE BILLETERA DEL ALUMNO
+  // ---------------------------------------------
+  const billetera = JSON.parse(localStorage.getItem("billeteraHoras")) || [];
 
-    const nuevoRegistro = {
-      id: Date.now(),
+  const billeteraAlumno = billetera.find(
+    (b) => Number(b.dni) === Number(alumnoDni)
+  );
 
-      instructorDni: dniActual,
-      instructorNombre: usuario.nombre,
-      instructorApellido: usuario.apellido,
+  if (billeteraAlumno && billeteraAlumno.saldo < 0) {
+    Swal.fire({
+      icon: "error",
+      title: "El alumno está en saldo negativo ❌",
+      text: "No se pueden agregar más horas hasta que el alumno regularice su billetera.",
+    });
+    return;
+  }
+  // ---------------------------------------------
 
-      alumnoNombre,
-      alumnoApellido,
-      alumnoDni,
+  const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
 
-      horas,
-      fecha,
-      estado: "pendiente",
-    };
+  const nuevoRegistro = {
+    id: Date.now(),
 
-    const guardados =
-      JSON.parse(localStorage.getItem("horasRegistradas")) || [];
+    instructorDni: dniActual,
+    instructorNombre: usuario.nombre,
+    instructorApellido: usuario.apellido,
 
-    const actualizados = [...guardados, nuevoRegistro];
+    alumnoNombre,
+    alumnoApellido,
+    alumnoDni,
 
-    guardarRegistros(actualizados);
-
-    // Actualizar tablas
-    setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));
-    setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));
-
-    // Notificar al alumno
-    guardarNotificacion(
-      alumnoDni,
-      `Recibiste ${horas} hora/s de ${usuario.nombre} ${usuario.apellido}.`,
-      nuevoRegistro.id
-    );
-
-    // Reset
-    setAlumnoNombre("");
-    setAlumnoApellido("");
-    setAlumnoDni("");
-    setHoras("");
-    setFecha("");
-
-    Swal.fire("Horas registradas correctamente.");
+    horas: Number(horas),
+    fecha,
+    estado: "pendiente",
   };
+
+  const guardados =
+    JSON.parse(localStorage.getItem("horasRegistradas")) || [];
+
+  const actualizados = [...guardados, nuevoRegistro];
+
+  guardarRegistros(actualizados);
+
+  // Actualizar tablas
+  setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));
+  setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));
+
+  // Notificación
+  guardarNotificacion(
+    alumnoDni,
+    `Recibiste ${horas} hora/s de ${usuario.nombre} ${usuario.apellido}.`,
+    nuevoRegistro.id
+  );
+
+  // Reset
+  setAlumnoNombre("");
+  setAlumnoApellido("");
+  setAlumnoDni("");
+  setHoras("");
+  setFecha("");
+
+  Swal.fire("Horas registradas correctamente.");
+};
 
   return (
     <>
-      {/* ---------------------- */}
-      {/* FORMULARIO INSTRUCTOR */}
-      {/* ---------------------- */}
+      {/* SALDO EN PANEL */}
+      <div className="saldo-horas-box">
+        <h3>💳 Saldo actual: {saldoHoras} hs</h3>
+      </div>
+
       <div className="panel-horas-wrapper">
         <div className="panel-horas-card">
           <h2 className="panel-horas-titulo">⏰ Registrar horas brindadas</h2>
@@ -177,9 +228,7 @@ const PanelHoras = ({ dniActual }) => {
         </div>
       </div>
 
-      {/* --------------------------- */}
-      {/* HORAS BRINDADAS (INSTRUCTOR) */}
-      {/* --------------------------- */}
+      {/* HORAS BRINDADAS */}
       <div className="tabla-container">
         <h3>📘 Horas brindadas como instructor</h3>
 
@@ -220,9 +269,7 @@ const PanelHoras = ({ dniActual }) => {
         )}
       </div>
 
-      {/* --------------------------- */}
-      {/* HORAS RECIBIDAS (ALUMNO) */}
-      {/* --------------------------- */}
+      {/* HORAS RECIBIDAS */}
       <div className="tabla-container">
         <h3>📗 Horas recibidas como alumno</h3>
 
