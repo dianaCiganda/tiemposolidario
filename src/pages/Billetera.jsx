@@ -1,7 +1,23 @@
 import "../stiles/Billetera.css";
-
+import { useEffect, useState } from "react";
 
 const Billetera = () => {
+  const [saldo, setSaldo] = useState(0);
+
+  useEffect(() => {
+    const s = Number(localStorage.getItem("saldoHoras")) || 0;
+    setSaldo(s);
+
+    // Escucha actualizaciones
+    const handler = () => {
+      const nuevo = Number(localStorage.getItem("saldoHoras")) || 0;
+      setSaldo(nuevo);
+    };
+
+    window.addEventListener("storage", handler);
+    return () => window.removeEventListener("storage", handler);
+  }, []);
+
   return (
     <>
       <div className="billetera-container">
@@ -13,7 +29,7 @@ const Billetera = () => {
           <div className="billetera-body">
             <p>Saldo disponible</p>
             <div className="billetera-saldo">
-              <strong>12 h</strong>
+              <strong>{saldo} h</strong>
             </div>
           </div>
         </div>

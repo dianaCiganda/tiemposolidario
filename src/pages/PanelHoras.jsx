@@ -11,9 +11,6 @@ const PanelHoras = ({ dniActual }) => {
     );
   }
 
-  // ------------------------------
-  // ESTADOS
-  // ------------------------------
   const [alumnoNombre, setAlumnoNombre] = useState("");
   const [alumnoApellido, setAlumnoApellido] = useState("");
   const [alumnoDni, setAlumnoDni] = useState("");
@@ -24,25 +21,38 @@ const PanelHoras = ({ dniActual }) => {
   const [horasBrindadas, setHorasBrindadas] = useState([]);
   const [horasRecibidas, setHorasRecibidas] = useState([]);
 
-  // ------------------------------
-  // CARGAR REGISTROS
-  // ------------------------------
+  const [saldoHoras, setSaldoHoras] = useState(0);
+
   useEffect(() => {
     const guardados = JSON.parse(localStorage.getItem("horasRegistradas")) || [];
 
-    // Horas dadas por este instructor
     const dadas = guardados.filter((r) => r.instructorDni === dniActual);
-
-    // Horas recibidas por este alumno
     const recibidas = guardados.filter((r) => r.alumnoDni === dniActual);
 
     setHorasBrindadas(dadas);
     setHorasRecibidas(recibidas);
   }, [dniActual]);
 
-  // ------------------------------
-  // FUNCIONES AUXILIARES
-  // ------------------------------
+  useEffect(() => {
+    const totalBrindadas = horasBrindadas.reduce(
+      (acc, r) => acc + Number(r.horas),
+      0
+    );
+
+    const totalRecibidas = horasRecibidas.reduce(
+      (acc, r) => acc - Number(r.horas),
+      0
+    );
+
+    let saldoFinal = totalBrindadas + totalRecibidas;
+
+    if (saldoFinal < -3) saldoFinal = -3;
+
+    setSaldoHoras(saldoFinal);
+
+    localStorage.setItem("saldoHoras", saldoFinal);
+  }, [horasBrindadas, horasRecibidas]);
+
   const guardarRegistros = (data) => {
     localStorage.setItem("horasRegistradas", JSON.stringify(data));
   };
@@ -70,9 +80,9 @@ const PanelHoras = ({ dniActual }) => {
     window.dispatchEvent(new CustomEvent("notificaciones-actualizadas"));
   };
 
-  // ------------------------------
-  // REGISTRAR HORAS COMO INSTRUCTOR
-  // ------------------------------
+  // -----------------------------------------------------
+  // 🔥 REGISTRAR HORAS + VALIDAR LIMITE NEGATIVO (-3)
+  // -----------------------------------------------------
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -81,43 +91,63 @@ const PanelHoras = ({ dniActual }) => {
       return;
     }
 
+    const registros = JSON.parse(localStorage.getItem("horasRegistradas")) || [];
+
+    // horas recibidas por el alumno
+    const recibidasAlumno = registros
+      .filter((r) => Number(r.alumnoDni) === Number(alumnoDni))
+      .reduce((acc, r) => acc + Number(r.horas), 0);
+
+    // horas brindadas por el alumno
+    const brindadasAlumno = registros
+      .filter((r) => Number(r.instructorDni) === Number(alumnoDni))
+      .reduce((acc, r) => acc + Number(r.horas), 0);
+
+    // SALDO ACTUAL DEL ALUMNO
+    let saldoAlumno = brindadasAlumno - recibidasAlumno;
+
+    // si recibe estas horas, queda así:
+    const saldoConNuevasHoras = saldoAlumno - Number(horas);
+
+    // 🚫 BLOQUEAR SI QUEDA POR DEBAJO DE -3
+    if (saldoConNuevasHoras < -3) {
+      Swal.fire({
+        icon: "error",
+        title: "Límite superado ❌",
+        text: `El alumno no puede recibir más horas porque superaría el límite negativo (-3). 
+Saldo actual: ${saldoAlumno} hs  
+Saldo con estas horas: ${saldoConNuevasHoras} hs`,
+      });
+      return;
+    }
+
     const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
 
     const nuevoRegistro = {
       id: Date.now(),
-
       instructorDni: dniActual,
       instructorNombre: usuario.nombre,
       instructorApellido: usuario.apellido,
-
       alumnoNombre,
       alumnoApellido,
       alumnoDni,
-
-      horas,
+      horas: Number(horas),
       fecha,
       estado: "pendiente",
     };
 
-    const guardados =
-      JSON.parse(localStorage.getItem("horasRegistradas")) || [];
-
-    const actualizados = [...guardados, nuevoRegistro];
-
+    const actualizados = [...registros, nuevoRegistro];
     guardarRegistros(actualizados);
 
-    // Actualizar tablas
     setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));
     setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));
 
-    // Notificar al alumno
     guardarNotificacion(
       alumnoDni,
       `Recibiste ${horas} hora/s de ${usuario.nombre} ${usuario.apellido}.`,
       nuevoRegistro.id
     );
 
-    // Reset
     setAlumnoNombre("");
     setAlumnoApellido("");
     setAlumnoDni("");
@@ -129,9 +159,10 @@ const PanelHoras = ({ dniActual }) => {
 
   return (
     <>
-      {/* ---------------------- */}
-      {/* FORMULARIO INSTRUCTOR */}
-      {/* ---------------------- */}
+      <div className="saldo-horas-box">
+        <h3>💳 Saldo actual: {saldoHoras} hs</h3>
+      </div>
+
       <div className="panel-horas-wrapper">
         <div className="panel-horas-card">
           <h2 className="panel-horas-titulo">⏰ Registrar horas brindadas</h2>
@@ -177,9 +208,6 @@ const PanelHoras = ({ dniActual }) => {
         </div>
       </div>
 
-      {/* --------------------------- */}
-      {/* HORAS BRINDADAS (INSTRUCTOR) */}
-      {/* --------------------------- */}
       <div className="tabla-container">
         <h3>📘 Horas brindadas como instructor</h3>
 
@@ -201,17 +229,11 @@ const PanelHoras = ({ dniActual }) => {
               <tbody>
                 {horasBrindadas.map((r) => (
                   <tr key={r.id}>
-                    <td>
-                      {r.alumnoNombre} {r.alumnoApellido}
-                    </td>
+                    <td>{r.alumnoNombre} {r.alumnoApellido}</td>
                     <td>{r.alumnoDni}</td>
                     <td>{r.horas}</td>
                     <td>{r.fecha}</td>
-                    <td>
-                      {r.estado === "pendiente"
-                        ? "⏳ Pendiente"
-                        : "✔️ Aprobada"}
-                    </td>
+                    <td>{r.estado === "pendiente" ? "⏳ Pendiente" : "✔️ Aprobada"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -220,9 +242,6 @@ const PanelHoras = ({ dniActual }) => {
         )}
       </div>
 
-      {/* --------------------------- */}
-      {/* HORAS RECIBIDAS (ALUMNO) */}
-      {/* --------------------------- */}
       <div className="tabla-container">
         <h3>📗 Horas recibidas como alumno</h3>
 
@@ -252,11 +271,7 @@ const PanelHoras = ({ dniActual }) => {
                     </td>
                     <td>{r.horas}</td>
                     <td>{r.fecha}</td>
-                    <td>
-                      {r.estado === "pendiente"
-                        ? "⏳ Por aceptar"
-                        : "✔️ Aprobada"}
-                    </td>
+                    <td>{r.estado === "pendiente" ? "⏳ Por aceptar" : "✔️ Aprobada"}</td>
                   </tr>
                 ))}
               </tbody>
