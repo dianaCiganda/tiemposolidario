@@ -11,9 +11,6 @@ const PanelHoras = ({ dniActual }) => {
     );
   }
 
-  // ------------------------------
-  // ESTADOS
-  // ------------------------------
   const [alumnoNombre, setAlumnoNombre] = useState("");
   const [alumnoApellido, setAlumnoApellido] = useState("");
   const [alumnoDni, setAlumnoDni] = useState("");
@@ -24,30 +21,18 @@ const PanelHoras = ({ dniActual }) => {
   const [horasBrindadas, setHorasBrindadas] = useState([]);
   const [horasRecibidas, setHorasRecibidas] = useState([]);
 
-  // ------------------------------
-  // BILLETERA
-  // ------------------------------
   const [saldoHoras, setSaldoHoras] = useState(0);
 
-  // ------------------------------
-  // CARGAR REGISTROS
-  // ------------------------------
   useEffect(() => {
     const guardados = JSON.parse(localStorage.getItem("horasRegistradas")) || [];
 
-    // Horas dadas por este instructor
     const dadas = guardados.filter((r) => r.instructorDni === dniActual);
-
-    // Horas recibidas por este alumno
     const recibidas = guardados.filter((r) => r.alumnoDni === dniActual);
 
     setHorasBrindadas(dadas);
     setHorasRecibidas(recibidas);
   }, [dniActual]);
 
-  // ------------------------------
-  // CALCULAR SALDO DE BILLETERA
-  // ------------------------------
   useEffect(() => {
     const totalBrindadas = horasBrindadas.reduce(
       (acc, r) => acc + Number(r.horas),
@@ -61,18 +46,13 @@ const PanelHoras = ({ dniActual }) => {
 
     let saldoFinal = totalBrindadas + totalRecibidas;
 
-    // Límite mínimo -3
     if (saldoFinal < -3) saldoFinal = -3;
 
     setSaldoHoras(saldoFinal);
 
-    // Guardar en localStorage para la billetera
     localStorage.setItem("saldoHoras", saldoFinal);
   }, [horasBrindadas, horasRecibidas]);
 
-  // ------------------------------
-  // FUNCIONES AUXILIARES
-  // ------------------------------
   const guardarRegistros = (data) => {
     localStorage.setItem("horasRegistradas", JSON.stringify(data));
   };
@@ -100,85 +80,85 @@ const PanelHoras = ({ dniActual }) => {
     window.dispatchEvent(new CustomEvent("notificaciones-actualizadas"));
   };
 
-  // ------------------------------
-  // REGISTRAR HORAS COMO INSTRUCTOR
-  // ------------------------------
+  // -----------------------------------------------------
+  // 🔥 REGISTRAR HORAS + VALIDAR LIMITE NEGATIVO (-3)
+  // -----------------------------------------------------
   const handleSubmit = (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!alumnoNombre || !alumnoApellido || !alumnoDni || !horas || !fecha) {
-    Swal.fire("Por favor completa todos los campos.");
-    return;
-  }
+    if (!alumnoNombre || !alumnoApellido || !alumnoDni || !horas || !fecha) {
+      Swal.fire("Por favor completa todos los campos.");
+      return;
+    }
 
-  // ---------------------------------------------
-  // ⛔ VALIDAR SALDO DE BILLETERA DEL ALUMNO
-  // ---------------------------------------------
-  const billetera = JSON.parse(localStorage.getItem("billeteraHoras")) || [];
+    const registros = JSON.parse(localStorage.getItem("horasRegistradas")) || [];
 
-  const billeteraAlumno = billetera.find(
-    (b) => Number(b.dni) === Number(alumnoDni)
-  );
+    // horas recibidas por el alumno
+    const recibidasAlumno = registros
+      .filter((r) => Number(r.alumnoDni) === Number(alumnoDni))
+      .reduce((acc, r) => acc + Number(r.horas), 0);
 
-  if (billeteraAlumno && billeteraAlumno.saldo < 0) {
-    Swal.fire({
-      icon: "error",
-      title: "El alumno está en saldo negativo ❌",
-      text: "No se pueden agregar más horas hasta que el alumno regularice su billetera.",
-    });
-    return;
-  }
-  // ---------------------------------------------
+    // horas brindadas por el alumno
+    const brindadasAlumno = registros
+      .filter((r) => Number(r.instructorDni) === Number(alumnoDni))
+      .reduce((acc, r) => acc + Number(r.horas), 0);
 
-  const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
+    // SALDO ACTUAL DEL ALUMNO
+    let saldoAlumno = brindadasAlumno - recibidasAlumno;
 
-  const nuevoRegistro = {
-    id: Date.now(),
+    // si recibe estas horas, queda así:
+    const saldoConNuevasHoras = saldoAlumno - Number(horas);
 
-    instructorDni: dniActual,
-    instructorNombre: usuario.nombre,
-    instructorApellido: usuario.apellido,
+    // 🚫 BLOQUEAR SI QUEDA POR DEBAJO DE -3
+    if (saldoConNuevasHoras < -3) {
+      Swal.fire({
+        icon: "error",
+        title: "Límite superado ❌",
+        text: `El alumno no puede recibir más horas porque superaría el límite negativo (-3). 
+Saldo actual: ${saldoAlumno} hs  
+Saldo con estas horas: ${saldoConNuevasHoras} hs`,
+      });
+      return;
+    }
 
-    alumnoNombre,
-    alumnoApellido,
-    alumnoDni,
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
 
-    horas: Number(horas),
-    fecha,
-    estado: "pendiente",
+    const nuevoRegistro = {
+      id: Date.now(),
+      instructorDni: dniActual,
+      instructorNombre: usuario.nombre,
+      instructorApellido: usuario.apellido,
+      alumnoNombre,
+      alumnoApellido,
+      alumnoDni,
+      horas: Number(horas),
+      fecha,
+      estado: "pendiente",
+    };
+
+    const actualizados = [...registros, nuevoRegistro];
+    guardarRegistros(actualizados);
+
+    setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));
+    setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));
+
+    guardarNotificacion(
+      alumnoDni,
+      `Recibiste ${horas} hora/s de ${usuario.nombre} ${usuario.apellido}.`,
+      nuevoRegistro.id
+    );
+
+    setAlumnoNombre("");
+    setAlumnoApellido("");
+    setAlumnoDni("");
+    setHoras("");
+    setFecha("");
+
+    Swal.fire("Horas registradas correctamente.");
   };
-
-  const guardados =
-    JSON.parse(localStorage.getItem("horasRegistradas")) || [];
-
-  const actualizados = [...guardados, nuevoRegistro];
-
-  guardarRegistros(actualizados);
-
-  // Actualizar tablas
-  setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));
-  setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));
-
-  // Notificación
-  guardarNotificacion(
-    alumnoDni,
-    `Recibiste ${horas} hora/s de ${usuario.nombre} ${usuario.apellido}.`,
-    nuevoRegistro.id
-  );
-
-  // Reset
-  setAlumnoNombre("");
-  setAlumnoApellido("");
-  setAlumnoDni("");
-  setHoras("");
-  setFecha("");
-
-  Swal.fire("Horas registradas correctamente.");
-};
 
   return (
     <>
-      {/* SALDO EN PANEL */}
       <div className="saldo-horas-box">
         <h3>💳 Saldo actual: {saldoHoras} hs</h3>
       </div>
@@ -228,7 +208,6 @@ const PanelHoras = ({ dniActual }) => {
         </div>
       </div>
 
-      {/* HORAS BRINDADAS */}
       <div className="tabla-container">
         <h3>📘 Horas brindadas como instructor</h3>
 
@@ -250,17 +229,11 @@ const PanelHoras = ({ dniActual }) => {
               <tbody>
                 {horasBrindadas.map((r) => (
                   <tr key={r.id}>
-                    <td>
-                      {r.alumnoNombre} {r.alumnoApellido}
-                    </td>
+                    <td>{r.alumnoNombre} {r.alumnoApellido}</td>
                     <td>{r.alumnoDni}</td>
                     <td>{r.horas}</td>
                     <td>{r.fecha}</td>
-                    <td>
-                      {r.estado === "pendiente"
-                        ? "⏳ Pendiente"
-                        : "✔️ Aprobada"}
-                    </td>
+                    <td>{r.estado === "pendiente" ? "⏳ Pendiente" : "✔️ Aprobada"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -269,7 +242,6 @@ const PanelHoras = ({ dniActual }) => {
         )}
       </div>
 
-      {/* HORAS RECIBIDAS */}
       <div className="tabla-container">
         <h3>📗 Horas recibidas como alumno</h3>
 
@@ -299,11 +271,7 @@ const PanelHoras = ({ dniActual }) => {
                     </td>
                     <td>{r.horas}</td>
                     <td>{r.fecha}</td>
-                    <td>
-                      {r.estado === "pendiente"
-                        ? "⏳ Por aceptar"
-                        : "✔️ Aprobada"}
-                    </td>
+                    <td>{r.estado === "pendiente" ? "⏳ Por aceptar" : "✔️ Aprobada"}</td>
                   </tr>
                 ))}
               </tbody>
