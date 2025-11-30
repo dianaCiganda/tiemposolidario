@@ -3,24 +3,24 @@ import { Link } from "react-router-dom";
 import "../navbar/Navbar.css";
 import logo from "../../assets/logo.png";
 const Navbar = () => {
-  const [menuAbierto, setMenuAbierto] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);//por defecto el menu desplegable responsive aparece cerrado
   const [cantidadNotificaciones, setCantidadNotificaciones] = useState(0);
-  const toggleMenu = () => setMenuAbierto(!menuAbierto);
+  const toggleMenu = () => setMenuAbierto(!menuAbierto);//Si el menu esta cerrado lo abre y sino viceversa
   const cerrarMenu = () => setMenuAbierto(false);
-  // :campana: Cargar notificaciones no leídas
+
   const cargarNotificaciones = () => {
     const todas =
-      JSON.parse(localStorage.getItem("notificacionesUsuario")) || [];
-    const noLeidas = todas.filter((n) => n.leida === false);
-    setCantidadNotificaciones(noLeidas.length);
+      JSON.parse(localStorage.getItem("notificacionesUsuario")) || [];//guarda las notificaciones en la localStorage
+    const noLeidas = todas.filter((n) => n.leida === false);//guarda en una constante las notificaciones no leidas
+    setCantidadNotificaciones(noLeidas.length);//va a mostrar la cantidad de notificaciones no leidas
   };
   useEffect(() => {
     cargarNotificaciones();
-    // Cuando PanelHoras o el perfil actualicen notificaciones:
-    const handler = () => cargarNotificaciones();
+   
+    const handler = () => cargarNotificaciones();//funcion manejadora para cargar notificaciones cuando la ventana abre
     window.addEventListener("notificaciones-actualizadas", handler);
     return () => {
-      window.removeEventListener("notificaciones-actualizadas", handler);
+      window.removeEventListener("notificaciones-actualizadas", handler);//cuando abro las notificaciones y las leo me desaparece el contador
     };
   }, []);
   return (
@@ -56,7 +56,7 @@ const Navbar = () => {
             Mensajes
           </Link>
         </li>
-        {/* :campana: Notificaciones con punto rojo */}
+
         <li className="notificacion-li">
           <Link
             to="/notificaciones"
