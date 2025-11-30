@@ -1,7 +1,8 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "../footer/Footer.css";
 
-const Footer = () => {
+const Footer = () => {//este componente se repite en todas las paginas
   return (
     <footer className="footer">
       <div className="footer-contenido">
@@ -12,10 +13,10 @@ const Footer = () => {
       </div>
 
       <div className="footer-enlaces">
-        <a href="/">Inicio</a>
-        <a href="/sobre-nosotros">Sobre nosotros</a>
-        <a href="/contacto">Contacto</a>
-        <a href="/preguntas-frecuentes">Preguntas frecuentes</a>
+        <Link to="/">Inicio</Link>
+        <Link to="/sobre-nosotros">Sobre nosotros</Link>
+        <Link to="/contacto">Contacto</Link>
+        <Link to="/preguntas-frecuentes">Preguntas frecuentes</Link>
       </div>
 
       <div className="footer-copy">

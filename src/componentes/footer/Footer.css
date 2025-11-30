@@ -1,6 +1,5 @@
-/* ====== Estilos generales del footer ====== */
 .footer {
-  background-color: #4b2b77; /* tono violeta suave */
+  background-color: #4b2b77; 
   color: #ffffff;
   text-align: center;
   padding: 2rem 1rem;
@@ -11,7 +10,6 @@
   margin-top: auto;
 }
 
-/* ====== Contenido principal ====== */
 .footer-contenido {
   max-width: 600px;
 }
@@ -28,7 +26,6 @@
   color: #e6e6e6;
 }
 
-/* ====== Enlaces ====== */
 .footer-enlaces {
   display: flex;
   flex-wrap: wrap;
@@ -49,7 +46,6 @@
   transform: scale(1.05);
 }
 
-/* ====== Copyright ====== */
 .footer-copy {
   font-size: 0.9rem;
   color: #dcdcdc;
@@ -59,7 +55,6 @@
   max-width: 800px;
 }
 
-/* ====== Responsive ====== */
 @media (max-width: 768px) {
   .footer {
     padding: 1.5rem 1rem;
