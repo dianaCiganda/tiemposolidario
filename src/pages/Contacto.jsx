@@ -1,36 +1,61 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Swal from "sweetalert2";
 import "../stiles/Contacto.css";
 
 const Contacto = () => {
   const [formData, setFormData] = useState({
+    //formulario en forma de objeto con los siguientes campos en vacio
     nombre: "",
     correo: "",
     mensaje: "",
   });
-
-  const handleChange = (e) => {
+  
+  useEffect(() => {
+    const datosGuardados = JSON.parse(localStorage.getItem("contactoForm"));//guarda los datos en la localStorage
+    if (datosGuardados) {
+      setFormData(datosGuardados);}//actualiza datos guardados
+  }, []);
+ 
+  useEffect(() => {//guarda el formulario actualizado en la localStorage
+    localStorage.setItem("contactoForm", JSON.stringify(formData));
+  }, [formData]);
+  const handleChange = (e) => {//actualiza el formulario en memoria. Va cambiando a medida que ingresamos datos.
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
+    });//e.target.name (nombre, correo, mensaje), el value es el valor que va tomando el imput
+    console.log(formData);
+    
+  };
+  const handleSubmit = (e) => {//funcion manejadora para enviar
+    e.preventDefault();//evita que se refresque la pag al enviar
+   
+    if (!formData.nombre || !formData.correo || !formData.mensaje) {
+      Swal.fire({
+        icon: "warning",
+        title: "Campos incompletos",
+        text: "Por favor completa todos los campos antes de enviar.",
+      });
+      return;
+    }
+   
+    Swal.fire({
+      icon: "success",
+      title: "Mensaje enviado",
+      text: "Gracias por tu mensaje. Nos pondremos en contacto pronto.",
     });
-  };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert("Gracias por tu mensaje. Nos pondremos en contacto pronto.");
     setFormData({ nombre: "", correo: "", mensaje: "" });
+    //una vez enviado el mensaje, vacia los campos 
   };
-
   return (
-    <>
-       <section className="contact-section">
+    <section className="contact-section">
       <div className="contact-container">
         <h2>Contáctanos</h2>
         <p>
-          En <strong>Tiempo Solidario</strong> queremos escucharte. 
+          En <strong>Tiempo Solidario</strong> queremos escucharte.
           Si tienes dudas, ideas o deseas colaborar, envíanos un mensaje.
         </p>
-
         <form onSubmit={handleSubmit} className="contact-form">
           <div className="form-group">
             <label htmlFor="nombre">Nombre</label>
@@ -40,11 +65,9 @@ const Contacto = () => {
               name="nombre"
               value={formData.nombre}
               onChange={handleChange}
-              required
               placeholder="Tu nombre"
             />
           </div>
-
           <div className="form-group">
             <label htmlFor="correo">Correo electrónico</label>
             <input
@@ -53,11 +76,9 @@ const Contacto = () => {
               name="correo"
               value={formData.correo}
               onChange={handleChange}
-              required
               placeholder="tucorreo@ejemplo.com"
             />
           </div>
-
           <div className="form-group">
             <label htmlFor="mensaje">Mensaje</label>
             <textarea
@@ -65,18 +86,16 @@ const Contacto = () => {
               name="mensaje"
               value={formData.mensaje}
               onChange={handleChange}
-              required
               placeholder="Escribe tu mensaje aquí..."
               rows="5"
             />
           </div>
-
-          <button type="submit" className="btn-enviar">Enviar mensaje</button>
+          <button type="submit" className="btn-enviar">
+            Enviar mensaje
+          </button>
         </form>
       </div>
     </section>
-      </>
   );
 };
-
 export default Contacto;
