@@ -62,7 +62,7 @@ function App() {
 
       {/* RUTAS */}
       <Routes>
-        <Route path="/" element={<Inicio setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="/" element={<Inicio/>} />
         <Route path="/registro" element={<Registro setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/iniciarSesion" element={<InicioSesion setIsLoggedIn={setIsLoggedIn} />} />
 
@@ -83,7 +83,7 @@ function App() {
                   }
                 />
               )
-              : <Inicio setIsLoggedIn={setIsLoggedIn} />
+              : <Inicio />
           }
         />
 

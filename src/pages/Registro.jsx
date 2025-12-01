@@ -64,7 +64,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     return edad >= 18;
   };
 
-  // SUBMIT
+  // submit
   const handleSubmit = (e) => {
   e.preventDefault();
 
@@ -117,7 +117,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     return; // detiene el registro
   }
 
-  // CREAR USUARIO NUEVO
+  // crea un nuevo usuario
   const usuarioCompleto = {
     id: Date.now(),
     ...formData,
@@ -125,14 +125,14 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     foto: foto,
   };
 
-  // GUARDAR EN LISTA GENERAL
+  // guarda en lista general
   usuariosGuardados.push(usuarioCompleto);
   localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
 
-  // GUARDAR USUARIO LOGUEADO
+  // guarda usuario logueado
   localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioCompleto));
 
-  // ACTIVAR LOGIN
+  // activa el login
   setIsLoggedIn(true);
   localStorage.setItem("isLoggedIn", "true");
 
@@ -150,7 +150,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
         <div className="registro-card">
           <h2 className="registro-titulo">📋 Registro de Usuario</h2>
 
-          {/* FOTO */}
+          {/* foto*/}
           <div className="foto-container">
             <label htmlFor="foto-upload" className="foto-label">
               {fotoPreview ? (
@@ -170,7 +170,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
             <p className="foto-texto">(Subir foto)</p>
           </div>
 
-          {/* FORMULARIO */}
+          {/* formulario */}
           <form className="registro-form" onSubmit={handleSubmit}>
             <label>Nombre</label>
             <input type="text" placeholder="Nombre" name="nombre" value={formData.nombre} onChange={handleonChange} />
@@ -187,7 +187,6 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
             <label>Contraseña</label>
             <input type="password" placeholder="****" name="contrasenia" value={formData.contrasenia} onChange={handleonChange} />
 
-          {/* ⭐ FECHA DE NACIMIENTO (con límite hacia abajo) */}
 <label>Fecha de nacimiento</label>
 <input
   type="date"

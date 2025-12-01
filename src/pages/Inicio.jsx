@@ -4,38 +4,11 @@ import logo from "../assets/logo.png";
 import manos from "../assets/manosUnidas.jpg";
 import "../stiles/Inicio.css";
 
-function Inicio({ setIsLoggedIn }) {
-  const navigate = useNavigate();
-
-  const handleLogin = (e) => {
-    e.preventDefault();
-
-    const email = e.target.email.value;
-    const contrasenia = e.target.contrasenia.value;
-
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-
-    const userFound = usuarios.find(
-      (u) => u.email === email && u.contrasenia === contrasenia
-    );
-
-    if (!userFound) {
-      alert("Correo o contraseña incorrectos");
-      return;
-    }
-
-    // Guardar usuario logueado
-    localStorage.setItem("usuarioLogueado", JSON.stringify(userFound));
-
-    // 🔥 ACTIVAR SESIÓN
-    setIsLoggedIn(true);
-
-    navigate("/miperfil");
-  };
-
+function Inicio() {
+//este componente tiene un navabar especifico con inicio de sesion y registrarse
   return (
     <>
-      <section className="tiempo-solidario">
+      <section className="tiempo-solidario"> 
         <div className="contenido">
           <img src={logo} alt="Logo Tiempo Solidario" className="logo" />
 
