@@ -1,22 +1,22 @@
 import { useState } from "react";
 import ChatModal from "../componentes/chat/Chat";
 import "../stiles/Matcheo.css";
-
+//guarda el usuario logueado en la localstorage.Una vez guardado trae los demas usuarios
 const Matcheo = () => {
   const usuarioLogueado = JSON.parse(localStorage.getItem("usuarioLogueado"));
   const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
-  // Filtrar al usuario logueado
+  // Filtrar al usuario logueado, ya que no tiene que aparecer en la tarjeta de matcheo
   const usuariosFiltradosInicial = usuarios.filter(
     (u) => u.email !== usuarioLogueado.email
   );
 
-  const [indexActual, setIndexActual] = useState(0);
-  const [chatActivo, setChatActivo] = useState(null);
+  const [indexActual, setIndexActual] = useState(0); //estado que guarda el indice que corresponde a la persona que aparece en la tarjeta
+  const [chatActivo, setChatActivo] = useState(null); //el chat por defecto no se muestra, solo cuando se hace click
 
   const usuarioActual = usuariosFiltradosInicial[indexActual];
 
-  // 🔥 DESCARTAR USUARIO → pasa al siguiente
+  // te pasa al siguiente usuario 
   const descartar = () => {
     if (indexActual < usuariosFiltradosInicial.length - 1) {
       setIndexActual(indexActual + 1);
@@ -36,22 +36,21 @@ const Matcheo = () => {
 
       <div className="match-card">
 
-        {/* FOTO */}
+        
         <img
           src={usuarioActual.fotoPreview || usuarioActual.foto || "https://i.imgur.com/Xrl7lYV.png"}
           className="match-foto"
           alt={usuarioActual.nombre}
         />
 
-        {/* NOMBRE */}
         <h3>{usuarioActual.nombre} {usuarioActual.apellido}</h3>
 
-        {/* ACERCA DE MI */}
+        {/* descripcion de mi */}
         {usuarioActual.acercaDe && (
           <p className="match-about">{usuarioActual.acercaDe}</p>
         )}
 
-        {/* CURSOS */}
+        {/* cursos */}
         {usuarioActual.cursos && usuarioActual.cursos.length > 0 && (
           <div className="match-cursos">
             <h4>Cursos que dicta:</h4>
@@ -79,7 +78,7 @@ const Matcheo = () => {
 
       </div>
 
-      {/* CHAT MODAL */}
+      {/* chat modal o emergente */}
       {chatActivo && (
         <ChatModal email={chatActivo} cerrar={() => setChatActivo(null)} />
       )}

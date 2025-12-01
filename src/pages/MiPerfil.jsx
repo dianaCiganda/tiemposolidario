@@ -2,24 +2,24 @@ import { useEffect, useState } from "react";
 import "../stiles/MiPerfil.css";
 import CardMiPerfil from "../componentes/cardMiperfil/CardMiPerfil";
 
-const MiPerfil = () => {
+const MiPerfil = () => { //estado inicial en nulo para el usuario
   const [usuario, setUsuario] = useState(null);
 
   useEffect(() => {
-    try {
+    try { //traemos la info del usuario de la locastorage
       const data = localStorage.getItem("usuarioLogueado");
 
       if (!data) {
-        setUsuario(null);
+        setUsuario(null); //si no hay datos, se setea a nulo el usuario
         return;
       }
 
-      const usuarioLogueado = JSON.parse(data);
-      setUsuario(usuarioLogueado);
+      const usuarioLogueado = JSON.parse(data); // guarda el usuario logueado en formato json
+      setUsuario(usuarioLogueado); //actauliza el estado del usuario
 
-      console.log("Usuario cargado:", usuarioLogueado);
+      console.log("Usuario cargado:", usuarioLogueado); // si esta cargado
     } catch (error) {
-      console.error("Error al leer localStorage:", error);
+      console.error("Error al leer localStorage:", error); // si hay error lo manda al catch
       setUsuario(null);
     }
   }, []);
@@ -37,7 +37,7 @@ const MiPerfil = () => {
       </p>
 
       <div className="perfil-card-contenedor">
-        <CardMiPerfil usuario={usuario} />
+        <CardMiPerfil usuario={usuario} /> {/*carga el compponente CardMiPerfil que se lleva el usuario como prompt*/} 
       </div>
     </div>
   );

@@ -10,14 +10,14 @@ const MensajesLista = () => {
   const [historial, setHistorial] = useState([]);
   const [chatActivo, setChatActivo] = useState(null);
 
-  useEffect(() => {
+  useEffect(() => { //declaramos un objeto vacio para guardar los chats
     const chats = {};
 
-    mensajes.forEach((m) => {
+    mensajes.forEach((m) => { //recorre los mensajes
       const otro = m.from === usuarioLogueado.email ? m.to : m.from;
 
       if (!chats[otro] || chats[otro].fecha < m.fecha) {
-        chats[otro] = {
+        chats[otro] = { //detecta quien es la otra persona
           email: otro,
           ultimoMensaje: m.mensaje,
           fecha: m.fecha,
@@ -26,17 +26,17 @@ const MensajesLista = () => {
     });
 
     setHistorial(Object.values(chats).sort((a, b) => b.fecha - a.fecha));
-  }, []);
+  }, []); //actualiza el historial y ordena los mensajes por fecha y los guarda
 
   return (
     <div className="mensajes-lista-container">
       <h2>Mensajes</h2>
 
-      {historial.length === 0 ? (
+      {historial.length === 0 ? ( // recorre el historial de mensajes, si el largo del arreglo es =0 no hay mensaje
         <p className="sin-chats">No tenés chats todavía.</p>
       ) : (
-        historial.map((c, i) => {
-          const user = usuarios.find((u) => u.email === c.email);
+        historial.map((c, i) => { //recorre cada item del historial y un index. Usa un index para la key
+          const user = usuarios.find((u) => u.email === c.email);//find, hace una comparacion logica y busca en el  arreglo el primer elemento que conincida con la condicion
 
           return (
             <div
@@ -45,7 +45,7 @@ const MensajesLista = () => {
               onClick={() => setChatActivo(c.email)}
             >
               <img
-                src={
+                src={ //carga una que suba el usuario o una por defecto
                   user?.fotoPreview ||
                   user?.foto ||
                   "https://i.imgur.com/Xrl7lYV.png"
@@ -62,7 +62,7 @@ const MensajesLista = () => {
         })
       )}
 
-      {/* MODAL DEL CHAT */}
+      {/*chat modal o emergente*/}
       {chatActivo && (
         <ChatModal email={chatActivo} cerrar={() => setChatActivo(null)} />
       )}

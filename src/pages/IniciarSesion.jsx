@@ -49,7 +49,7 @@ function InicioSesion({ setIsLoggedIn }) {
   };
   return (
     <>
-      <form className="form-login" onSubmit={handleLogin}>
+      <form className="form-login" onSubmit={handleLogin}> {/**el evento onSubmit envia el formulario */}
         <h2>Inicia sesión</h2>
         <input type="email" name="email" placeholder="Correo" />
         <input
