@@ -23,7 +23,6 @@
   border-radius: 50%;
 }
 
-/* 🔹 Links */
 .navbar-links {
   display: flex;
   list-style: none;
@@ -46,7 +45,6 @@
   text-decoration: none;
 }
 
-/* 🔹 Botón hamburguesa (solo móviles) */
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -64,10 +62,6 @@
   border-radius: 5px;
   transition: all 0.3s ease;
 }
-
-/* ============================== */
-/* 📱 Responsive */
-/* ============================== */
 
 @media (max-width: 600px) {
   .menu-toggle {

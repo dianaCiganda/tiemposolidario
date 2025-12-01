@@ -6,17 +6,16 @@ const Billetera = () => {
 
   useEffect(() => {
     const s = Number(localStorage.getItem("saldoHoras")) || 0;
-    setSaldo(s);
+    setSaldo(s);//guarda saldo en localStorage y lo convierte a number, actualiza el saldo.
 
-    // Escucha actualizaciones
     const handler = () => {
       const nuevo = Number(localStorage.getItem("saldoHoras")) || 0;
-      setSaldo(nuevo);
+      setSaldo(nuevo);//handler se ejecuta cuando cambia algo en el localStorage. getItem"saldoHoras" busca el valor actualizado, lo convierte a numero, actualiza el estado.
     };
 
-    window.addEventListener("storage", handler);
+    window.addEventListener("storage", handler);//escucha el evento storage del navegador. 
     return () => window.removeEventListener("storage", handler);
-  }, []);
+  }, []);//Elimina el listener cuando el componente se desmonta.
 
   return (
     <>

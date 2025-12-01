@@ -8,7 +8,6 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
 
   const navigate = useNavigate();
 
-  // ESTADOS PRINCIPALES
   const [cursos, setCursos] = useState([]);
   const [nuevoCurso, setNuevoCurso] = useState("");
   const [foto, setFoto] = useState("");
@@ -24,18 +23,16 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     acercaDeMi: "",
   });
 
-  // MANEJAR INPUTS
   const handleonChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
-
-  // FOTO EN BASE64
+//foto en base 64 para que se pueda guardar correctamente
   const handleFoto = (e) => {
     const archivo = e.target.files[0];
     if (!archivo) return;
 
-    const reader = new FileReader();
+    const reader = new FileReader();//explorador de archivos de windows
     reader.onloadend = () => {
       setFoto(reader.result);
       setFotoPreview(reader.result);
@@ -83,9 +80,21 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   ) {
     Swal.fire("Debe rellenar todos los campos");
     return;
+    
   }
+  if(formData.contrasenia){
+   // Verifica al menos una mayúscula
+      if (!/[A-Z]/.test(formData.contrasenia)) {
+        Swal.fire({
+          icon: "warning",
+          title: "Contraseña inválida",
+          text: "La contraseña debe contener al menos una letra mayúscula.",
+        });
+        return;
+      }
+}
 
-  // ⭐ VALIDAR QUE SEA MAYOR DE 18
+  //mayor de 18
   if (!esMayorDe18(formData.fechaNacimiento)) {
     Swal.fire({
       icon: "error",
@@ -95,7 +104,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     return;
   }
 
-  // ❗ VALIDAR SI EL CORREO YA EXISTE
+  // validar si el correo existe
   const usuariosGuardados = JSON.parse(localStorage.getItem("usuarios")) || [];
   const correoExistente = usuariosGuardados.find(u => u.email === formData.email);
 
@@ -105,7 +114,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
       title: "Correo ya registrado",
       text: "Este email ya tiene una cuenta. Iniciá sesión.",
     });
-    return; // Detiene el registro
+    return; // detiene el registro
   }
 
   // CREAR USUARIO NUEVO
