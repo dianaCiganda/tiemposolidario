@@ -9,7 +9,7 @@
   margin-bottom: 50px;
 }
 
-/* CARD */
+
 .notificaciones-card {
   background-color: white;
   border: 2px solid #4b0049;
@@ -27,7 +27,7 @@
   box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.25);
 }
 
-/* HEADER */
+
 .notificaciones-header {
   display: flex;
   justify-content: center;
@@ -55,9 +55,6 @@
   line-height: 1.6;
 }
 
-/* ------------------------------------- */
-/*      ESTILO DE CADA NOTIFICACIÓN      */
-/* ------------------------------------- */
 
 .notificacion-item {
   background: #fce8ff;
@@ -77,8 +74,6 @@
   font-weight: 500;
   color: #4b0049;
 }
-
-/* BOTÓN */
 .boton {
   background: #A658FF;
   border: none;
@@ -88,17 +83,14 @@
   cursor: pointer;
   font-weight: bold;
   transition: 0.3s ease;
-  margin-top: 10px;      /* ✔ SEPARA DEL TEXTO */
-  display: inline-block; /* ✔ ALINEADO CORRECTAMENTE */
+  margin-top: 10px;     
+  display: inline-block; 
 }
 
 .boton:hover {
   background: #912FFF;
 }
 
-/* ---------------------------------------------------- */
-/*          MEDIA QUERIES RESPONSIVE                    */
-/* ---------------------------------------------------- */
 
 @media (max-width: 900px) {
   .notificaciones-card {

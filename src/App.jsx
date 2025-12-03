@@ -49,7 +49,7 @@ function App() {
 
   return (
     <>
-      {/* NAVBARS */}
+      {/*narvbar*/}
       {!hideNavbar && isLoggedIn && <Navbar />}
       {location.pathname === "/" && <NavbarInicio />}
       {[
@@ -60,13 +60,13 @@ function App() {
         "/preguntas-frecuentes",
       ].includes(location.pathname) && <NavbarSoloInicio />}
 
-      {/* RUTAS */}
+      {/*rutas*/}
       <Routes>
         <Route path="/" element={<Inicio/>} />
         <Route path="/registro" element={<Registro setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/iniciarSesion" element={<InicioSesion setIsLoggedIn={setIsLoggedIn} />} />
 
-        {/* RUTAS PROTEGIDAS */}
+        {/*rutas protegidas*/}
         <Route path="/billetera" element={isLoggedIn ? <Billeta /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/matcheo" element={isLoggedIn ? <Matcheo /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/mensaje" element={isLoggedIn ? <Mensaje /> : <Inicio setIsLoggedIn={setIsLoggedIn} />} />
@@ -92,7 +92,7 @@ function App() {
           element={isLoggedIn ? <Mensajes /> : <Inicio setIsLoggedIn={setIsLoggedIn} />}
         />
 
-        {/* RUTAS PÚBLICAS */}
+        {/*rutas publicas*/}
         <Route path="/sobre-nosotros" element={<SobreNosotros />} />
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/preguntas-frecuentes" element={<Preguntas />} />
