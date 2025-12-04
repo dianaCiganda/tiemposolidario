@@ -2,27 +2,41 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "../navbar/Navbar.css";
 import logo from "../../assets/logo.png";
+
 const Navbar = () => {
-  const [menuAbierto, setMenuAbierto] = useState(false);//por defecto el menu desplegable responsive aparece cerrado
+  const [menuAbierto, setMenuAbierto] = useState(false); //por defecto el menu desplegable responsive aparece cerrado
   const [cantidadNotificaciones, setCantidadNotificaciones] = useState(0);
-  const toggleMenu = () => setMenuAbierto(!menuAbierto);//Si el menu esta cerrado lo abre y sino viceversa
+
+  const toggleMenu = () => setMenuAbierto(!menuAbierto); //Si el menu esta cerrado lo abre y sino viceversa
   const cerrarMenu = () => setMenuAbierto(false);
 
   const cargarNotificaciones = () => {
+    // Obtiene el usuario actual
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
+    if (!usuario) return;
+
     const todas =
-      JSON.parse(localStorage.getItem("notificacionesUsuario")) || [];//guarda las notificaciones en la localStorage
-    const noLeidas = todas.filter((n) => n.leida === false);//guarda en una constante las notificaciones no leidas
-    setCantidadNotificaciones(noLeidas.length);//va a mostrar la cantidad de notificaciones no leidas
+      JSON.parse(localStorage.getItem("notificacionesUsuario")) || []; //guarda las notificaciones en la localStorage
+
+    // Filtra SOLO las notificaciones del usuario actual
+    const delUsuario = todas.filter(
+      (n) => n.dni === usuario.dni && n.leida === false
+    ); //guarda en una constante las notificaciones no leidas del usuario
+
+    setCantidadNotificaciones(delUsuario.length); //va a mostrar la cantidad de notificaciones no leidas para ese usuario
   };
+
   useEffect(() => {
     cargarNotificaciones();
-   
-    const handler = () => cargarNotificaciones();//funcion manejadora para cargar notificaciones cuando la ventana abre
+
+    const handler = () => cargarNotificaciones(); //funcion manejadora para cargar notificaciones cuando la ventana abre
     window.addEventListener("notificaciones-actualizadas", handler);
+
     return () => {
-      window.removeEventListener("notificaciones-actualizadas", handler);//cuando abro las notificaciones y las leo me desaparece el contador
+      window.removeEventListener("notificaciones-actualizadas", handler); //cuando abro las notificaciones y las leo me desaparece el contador
     };
   }, []);
+
   return (
     <nav className={`navbar ${menuAbierto ? "active" : ""}`}>
       <div className="navbar-logo">
@@ -30,6 +44,7 @@ const Navbar = () => {
           <img src={logo} alt="Logo" className="logo" />
         </Link>
       </div>
+
       <ul className={`navbar-links ${menuAbierto ? "show" : ""}`}>
         <li>
           <Link to="/miperfil" className="navbar-link" onClick={cerrarMenu}>
@@ -69,12 +84,14 @@ const Navbar = () => {
             )}
           </Link>
         </li>
+
         <li>
           <Link to="/" className="navbar-link" onClick={cerrarMenu}>
             Cerrar Sesión
           </Link>
         </li>
       </ul>
+
       <div className="menu-toggle" onClick={toggleMenu}>
         <div className={`bar ${menuAbierto ? "open" : ""}`}></div>
         <div className={`bar ${menuAbierto ? "open" : ""}`}></div>
@@ -83,4 +100,5 @@ const Navbar = () => {
     </nav>
   );
 };
+
 export default Navbar;
