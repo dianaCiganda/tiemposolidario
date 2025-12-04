@@ -11,9 +11,17 @@ const MensajesLista = () => {
   const [chatActivo, setChatActivo] = useState(null);
 
   useEffect(() => { //declaramos un objeto vacio para guardar los chats
+    
+    // fultra los mensajes donde participe el usuario logueado
+    const mensajesDelUsuario = mensajes.filter(
+      (m) =>
+        m.from === usuarioLogueado.email ||
+        m.to === usuarioLogueado.email
+    );
+
     const chats = {};
 
-    mensajes.forEach((m) => { //recorre los mensajes
+    mensajesDelUsuario.forEach((m) => { //recorre los mensajes
       const otro = m.from === usuarioLogueado.email ? m.to : m.from;
 
       if (!chats[otro] || chats[otro].fecha < m.fecha) {
