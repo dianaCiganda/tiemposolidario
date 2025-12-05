@@ -96,6 +96,11 @@
   align-items: center;
   margin-top: 25px;
 }
+.video{
+  width: 90%;
+  display: flex;
+  justify-content: center;
+}
 
 @media (max-width: 900px) {
   .tiempo-solidario {

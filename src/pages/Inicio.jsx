@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 import manos from "../assets/manosUnidas.jpg";
 import "../stiles/Inicio.css";
+import tiempoSolidario from "../videos/tiempoSolidario.mp4"
 
 function Inicio() {
 //este componente tiene un navabar especifico con inicio de sesion y registrarse
@@ -32,7 +33,7 @@ function Inicio() {
 </p>
 
 
-          <img src={manos} alt="Unión de manos" className="imagen" />
+          <video  autoPlay muted controls className="video" src={tiempoSolidario}></video>
         </div>
       </section>
     </>
