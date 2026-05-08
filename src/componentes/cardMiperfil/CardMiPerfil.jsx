@@ -2,130 +2,305 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import "../cardMiperfil/CardMiPerfil.css";
 
-const CardMiPerfil = ({ usuario }) => { //recibe un prompt usuario, si no existe retorna nulo
+const CardMiPerfil = ({ usuario }) => {
+
+  // =========================
+  // VALIDACIÓN
+  // =========================
+
   if (!usuario) return null;
 
-  const [cursos, setCursos] = useState(usuario.cursos || []); //crea un estado para cursos, cargado con el curso que el usuario registra o si no deja el array vacio
-  const [nuevoCurso, setNuevoCurso] = useState(""); //crea un estado para nuevos cursos, que por defecto esta vacio
+  // =========================
+  // STATES
+  // =========================
 
-  const guardarCambios = (nuevosCursos) => { //deja acentado el curso que el usuario registro 
+  const [cursos, setCursos] =
+    useState(usuario.cursos || []);
+
+  const [nuevoCurso, setNuevoCurso] =
+    useState("");
+
+  // =========================
+  // GUARDAR CAMBIOS
+  // =========================
+
+  const guardarCambios = (
+    nuevosCursos
+  ) => {
+
     const usuarioActualizado = {
       ...usuario,
       cursos: nuevosCursos,
     };
 
-    localStorage.setItem("usuarioLogueado", JSON.stringify(usuarioActualizado));
-    setCursos(nuevosCursos); //guarda en el localStorage el usuario actualizado y setea nuevos cursos
+    localStorage.setItem(
+      "usuarioLogueado",
+      JSON.stringify(usuarioActualizado)
+    );
+
+    setCursos(nuevosCursos);
+
+    console.log(usuarioActualizado);
   };
 
-  const agregarCurso = () => { // el trim quita los espacios en blanco al inicio y final de un texto
-    if (nuevoCurso.trim().length < 2) return; //comprueba que escribas un curso real
+  // =========================
+  // AGREGAR CURSO
+  // =========================
 
-    const nuevosCursos = [...cursos, nuevoCurso];  //actualiza los nuevos cursos
+  const agregarCurso = () => {
+
+    if (
+      nuevoCurso.trim().length < 2
+    ) return;
+
+    const nuevosCursos = [
+      ...cursos,
+      {
+        nombre_curso:
+          nuevoCurso,
+      },
+    ];
+
     guardarCambios(nuevosCursos);
+
     setNuevoCurso("");
   };
 
-const editarCurso = async (index) => { //edita y guarda cursos
-  const result = await Swal.fire({
-    title: "Editar curso",
-    input: "text",
-    inputValue: cursos[index],
-    showCancelButton: true,
-    confirmButtonText: "Guardar",
-    cancelButtonText: "Cancelar",
-  });
+  // =========================
+  // EDITAR CURSO
+  // =========================
 
-  if (!result.isConfirmed) return;
+  const editarCurso = async (
+    index
+  ) => {
 
-  const nuevoNombre = result.value.trim(); //guarda el nombre de un nuevo curso
-  if (nuevoNombre.length < 2) return;
+    const result =
+      await Swal.fire({
+        title: "Editar curso",
+        input: "text",
 
-  guardarCambios(
-    cursos.map((curso, i) => (i === index ? nuevoNombre : curso))
-  );
-};
+        inputValue:
+          cursos[index]
+            .nombre_curso,
 
-  const eliminarCurso = (index) => {  //elimina cursos y deja uno
+        showCancelButton: true,
+
+        confirmButtonText:
+          "Guardar",
+
+        cancelButtonText:
+          "Cancelar",
+      });
+
+    if (!result.isConfirmed)
+      return;
+
+    const nuevoNombre =
+      result.value.trim();
+
+    if (
+      nuevoNombre.length < 2
+    ) return;
+
+    const nuevosCursos =
+      cursos.map((curso, i) =>
+
+        i === index
+          ? {
+              ...curso,
+
+              nombre_curso:
+                nuevoNombre,
+            }
+          : curso
+      );
+
+    guardarCambios(
+      nuevosCursos
+    );
+  };
+
+  // =========================
+  // ELIMINAR CURSO
+  // =========================
+
+  const eliminarCurso = (
+    index
+  ) => {
+
     if (cursos.length === 1) {
+
       Swal.fire({
         icon: "warning",
-        title: "No puedes eliminar todos los cursos",
-        text: "Debes dejar al menos uno.",
+
+        title:
+          "No puedes eliminar todos los cursos",
+
+        text:
+          "Debes dejar al menos uno.",
       });
+
       return;
     }
 
-    Swal.fire({       //es un alert para confirmar que lo vas a elminar
-      title: "¿Eliminar curso?",
-      text: "Esta acción no se puede revertir.",
+    Swal.fire({
+      title:
+        "¿Eliminar curso?",
+
+      text:
+        "Esta acción no se puede revertir.",
+
       icon: "warning",
+
       showCancelButton: true,
-      confirmButtonColor: "#d33",
-      confirmButtonText: "Eliminar",
-      cancelButtonText: "Cancelar",
+
+      confirmButtonColor:
+        "#d33",
+
+      confirmButtonText:
+        "Eliminar",
+
+      cancelButtonText:
+        "Cancelar",
     }).then((result) => {
+
       if (result.isConfirmed) {
-        const nuevosCursos = cursos.filter((_, i) => i !== index);
-        guardarCambios(nuevosCursos);
+
+        const nuevosCursos =
+          cursos.filter(
+            (_, i) =>
+              i !== index
+          );
+
+        guardarCambios(
+          nuevosCursos
+        );
       }
     });
   };
 
+  // =========================
+  // RENDER
+  // =========================
+
   return (
+
     <div className="perfil-card">
 
       <div className="perfil-header">
+
         {usuario.foto && (
-          <img src={usuario.foto} alt="Foto de perfil" className="perfil-foto" />
+
+          <img
+            src={usuario.foto}
+            alt="Foto de perfil"
+            className="perfil-foto"
+          />
         )}
 
         <div>
-          <h3 className="perfil-nombre">{usuario.nombre}</h3>
-          <p className="perfil-email">{usuario.email}</p>
+
+          <h3 className="perfil-nombre">
+            {usuario.nombre}
+          </h3>
+
+          <p className="perfil-email">
+            {usuario.email}
+          </p>
+
         </div>
+
       </div>
 
       {usuario.acercaDeMi && (
         <>
-          <h3>Acerca de mí</h3>
-          <p className="descripcion">{usuario.acercaDeMi}</p>
+          <h3>
+            Acerca de mí
+          </h3>
+
+          <p className="descripcion">
+            {usuario.acercaDeMi}
+          </p>
         </>
       )}
 
       <div className="curso-input-perfil">
+
         <input
           type="text"
           placeholder="Agregar curso..."
           value={nuevoCurso}
-          onChange={(e) => setNuevoCurso(e.target.value)}
+          onChange={(e) =>
+            setNuevoCurso(
+              e.target.value
+            )
+          }
         />
-        <button className="boton" onClick={agregarCurso}>Agregar</button>
+
+        <button
+          className="boton"
+          onClick={
+            agregarCurso
+          }
+        >
+          Agregar
+        </button>
+
       </div>
 
       <div className="perfil-cursos">
-        <h3>Cursos que dicta</h3>
+
+        <h3>
+          Cursos que dicta
+        </h3>
 
         <div className="cursos-grid">
-          {cursos.map((curso, index) => (
-            <div className="curso-chip" key={index}>
-              {curso}
 
-              <div className="acciones">
-                <button className="boton" onClick={() => editarCurso(index)}>
-                  Editar
-                </button>
+          {cursos.map(
+            (
+              curso,
+              index
+            ) => (
 
-                <button
-                  className="boton eliminar"
-                  onClick={() => eliminarCurso(index)}
-                >
-                  Eliminar
-                </button>
+              <div
+                className="curso-chip"
+                key={index}
+              >
+
+                {curso.nombre_curso}
+
+                <div className="acciones">
+
+                  <button
+                    className="boton"
+                    onClick={() =>
+                      editarCurso(
+                        index
+                      )
+                    }
+                  >
+                    Editar
+                  </button>
+
+                  <button
+                    className="boton eliminar"
+                    onClick={() =>
+                      eliminarCurso(
+                        index
+                      )
+                    }
+                  >
+                    Eliminar
+                  </button>
+
+                </div>
+
               </div>
-            </div>
-          ))}
+            )
+          )}
+
         </div>
+
       </div>
 
     </div>

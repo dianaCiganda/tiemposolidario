@@ -10,6 +10,7 @@ const PanelHoras = ({ dniActual }) => { //recibe el dni del usuario logeado
       </div>
     );
   }
+
 //los estados para todas las variables que utilizamos
   const [alumnoNombre, setAlumnoNombre] = useState("");
   const [alumnoApellido, setAlumnoApellido] = useState("");
@@ -18,17 +19,16 @@ const PanelHoras = ({ dniActual }) => { //recibe el dni del usuario logeado
   const [horas, setHoras] = useState("");
   const [fecha, setFecha] = useState("");
 
-  const [horasBrindadas, setHorasBrindadas] = useState([]);
+  const [horasBrindadas, setHorasBrindadas] = useState([0]);
   const [horasRecibidas, setHorasRecibidas] = useState([]);
-
   const [saldoHoras, setSaldoHoras] = useState(0);
-
+  
   useEffect(() => { //guarda en la local las horas resgistradas
     const guardados = JSON.parse(localStorage.getItem("horasRegistradas")) || [];
-
+    
     const dadas = guardados.filter((r) => r.instructorDni === dniActual);//compara el dni del instructor con el actual
     const recibidas = guardados.filter((r) => r.alumnoDni === dniActual);//compara el dni del alumno con el actual
-
+    
     setHorasBrindadas(dadas);
     setHorasRecibidas(recibidas);
   }, [dniActual]);
@@ -38,30 +38,30 @@ const PanelHoras = ({ dniActual }) => { //recibe el dni del usuario logeado
       (acc, r) => acc + Number(r.horas),
       0
     );
- //acc es un acumulador, suma todos los numeros y arranca desde cero
+//acc es un acumulador, suma todos los numeros y arranca desde cero
     const totalRecibidas = horasRecibidas.reduce(
       (acc, r) => acc - Number(r.horas),
       0
     );
-
+    
     let saldoFinal = totalBrindadas + totalRecibidas;
-
-    if (saldoFinal < -3) saldoFinal = -3; // admitimos solo -3 horas en negativo, para los usuarios que consumdn y no enseñan
-
+      
+    if (saldoFinal < -3) saldoFinal = -3; // admitimos solo -3 horas en negativo
+    
     setSaldoHoras(saldoFinal); //actualiza el saldo de horas
-
+    
     localStorage.setItem("saldoHoras", saldoFinal);
-  }, [horasBrindadas, horasRecibidas]); // horas brindadas y recibidas van a cambiar y a medida que lo hagan, cambia el sentido del useefect
+  }, [horasBrindadas, horasRecibidas]);
 
   const guardarRegistros = (data) => {
     localStorage.setItem("horasRegistradas", JSON.stringify(data));
   }; //gusrad las horas registradas en la localStorage
-
+  
   const guardarNotificacion = (dni, mensaje, idRegistro) => {
-    const todas = //guarda las notificaciones
-      JSON.parse(localStorage.getItem("notificacionesUsuario")) || [];
-
-    const nueva = { //nuevas notificaciones y sus parametros
+    const todas =
+    JSON.parse(localStorage.getItem("notificacionesUsuario")) || [];
+    
+    const nueva = {
       id: Date.now(),
       dni,
       mensaje,
@@ -71,7 +71,7 @@ const PanelHoras = ({ dniActual }) => { //recibe el dni del usuario logeado
       tipo: "horas",
       aprobada: false,
     };
-
+    
     localStorage.setItem(
       "notificacionesUsuario",
       JSON.stringify([...todas, nueva])
@@ -79,17 +79,27 @@ const PanelHoras = ({ dniActual }) => { //recibe el dni del usuario logeado
 
     window.dispatchEvent(new CustomEvent("notificaciones-actualizadas"));
   };
-
+  
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    
     if (!alumnoNombre || !alumnoApellido || !alumnoDni || !horas || !fecha) {
       Swal.fire("Por favor completa todos los campos.");
       return;
     }
 
+    // ✔ VALIDACIÓN AGREGADA (solo permite horas mayores a 0)
+    if (Number(horas) <= 0) {
+      Swal.fire({
+        icon: "error",
+        title: "Horas inválidas",
+        text: "Las horas deben ser mayores que 0.",
+      });
+      return;
+    }
+    
     const registros = JSON.parse(localStorage.getItem("horasRegistradas")) || [];
-
+    
     // horas recibidas por el alumno
     const recibidasAlumno = registros
       .filter((r) => Number(r.alumnoDni) === Number(alumnoDni))
@@ -99,27 +109,27 @@ const PanelHoras = ({ dniActual }) => { //recibe el dni del usuario logeado
     const brindadasAlumno = registros
       .filter((r) => Number(r.instructorDni) === Number(alumnoDni))
       .reduce((acc, r) => acc + Number(r.horas), 0);
-
+    
     // Saldo actual
     let saldoAlumno = brindadasAlumno - recibidasAlumno;
-
+    
     // si recibe estas horas, queda así:
     const saldoConNuevasHoras = saldoAlumno - Number(horas);
-
-    // se limita el uso por fata de horas
+    
+    // se limita el uso por falta de horas
     if (saldoConNuevasHoras < -3) {
       Swal.fire({
         icon: "error",
         title: "Límite superado ❌",
         text: `El alumno no puede recibir más horas porque superaría el límite negativo (-3). 
-Saldo actual: ${saldoAlumno} hs  
-Saldo con estas horas: ${saldoConNuevasHoras} hs`,
+        Saldo actual: ${saldoAlumno} hs  
+        Saldo con estas horas: ${saldoConNuevasHoras} hs`,
       });
       return;
     }
-
+    
     const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
-
+    
     const nuevoRegistro = {
       id: Date.now(),
       instructorDni: dniActual,
@@ -132,25 +142,26 @@ Saldo con estas horas: ${saldoConNuevasHoras} hs`,
       fecha,
       estado: "pendiente",
     };
-
-    const actualizados = [...registros, nuevoRegistro]; //a los registros le agrega los nuevos registros
+    
+    const actualizados = [...registros, nuevoRegistro];
     guardarRegistros(actualizados);
-
-    setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));//actauliza las horas brindadas por el instructor
-    setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));//actualiza las horas recibidas como alumno
-
+    
+    setHorasBrindadas(actualizados.filter((r) => r.instructorDni === dniActual));
+    setHorasRecibidas(actualizados.filter((r) => r.alumnoDni === dniActual));
+    
     guardarNotificacion(
       alumnoDni,
       `Recibiste ${horas} hora/s de ${usuario.nombre} ${usuario.apellido}.`,
-      nuevoRegistro.id //mensaje que avisa horas recibidas
+      nuevoRegistro.id
     );
-    //setea todos los valores del formulario por defecto a vacio
+
+    //limpiar formulario
     setAlumnoNombre("");
     setAlumnoApellido("");
     setAlumnoDni("");
     setHoras("");
     setFecha("");
-
+    
     Swal.fire("Horas registradas correctamente.");
   };
 

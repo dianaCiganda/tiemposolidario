@@ -2,43 +2,118 @@ import { useEffect, useState } from "react";
 import "../stiles/MiPerfil.css";
 import CardMiPerfil from "../componentes/cardMiperfil/CardMiPerfil";
 
-const MiPerfil = () => { //estado inicial en nulo para el usuario
+const MiPerfil = () => {
+
   const [usuario, setUsuario] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    try { //traemos la info del usuario de la locastorage
-      const data = localStorage.getItem("usuarioLogueado");
 
-      if (!data) {
-        setUsuario(null); //si no hay datos, se setea a nulo el usuario
-        return;
+    const cargarUsuario = async () => {
+
+      try {
+
+        const data =
+          localStorage.getItem(
+            "usuarioLogueado"
+          );
+
+        console.log("LOCAL:", data);
+
+        if (!data) {
+          setError("No hay usuario logueado");
+          setLoading(false);
+          return;
+        }
+
+        const usuarioLocal =
+          JSON.parse(data);
+
+        console.log(
+          "USUARIO LOCAL:",
+          usuarioLocal
+        );
+
+        const response = await fetch(
+          `http://localhost:3000/usuarios/${usuarioLocal.id}`
+        );
+
+        console.log(
+          "STATUS:",
+          response.status
+        );
+
+      if (!response.ok) {
+
+  const errorText =
+    await response.text();
+
+  console.log(
+    "ERROR BACK:",
+    errorText
+  );
+
+  throw new Error(errorText);
+}
+        const usuarioBackend =
+          await response.json();
+
+        console.log(
+          "USUARIO BACK:",
+          usuarioBackend
+        );
+
+        setUsuario(usuarioBackend);
+
+      } catch (error) {
+
+        console.error(error);
+
+        setError(error.message);
+
+      } finally {
+
+        setLoading(false);
       }
+    };
 
-      const usuarioLogueado = JSON.parse(data); // guarda el usuario logueado en formato json
-      setUsuario(usuarioLogueado); //actauliza el estado del usuario
+    cargarUsuario();
 
-      console.log("Usuario cargado:", usuarioLogueado); // si esta cargado
-    } catch (error) {
-      console.error("Error al leer localStorage:", error); // si hay error lo manda al catch
-      setUsuario(null);
-    }
   }, []);
 
-  if (!usuario) {
-    return <p className="perfil-cargando">Cargando perfil...</p>;
+  if (loading) {
+
+    return (
+      <p className="perfil-cargando">
+        Cargando perfil...
+      </p>
+    );
+  }
+
+  if (error) {
+
+    return (
+      <p className="perfil-cargando">
+        Error: {error}
+      </p>
+    );
   }
 
   return (
-    <div className="perfil-container">
-      <h2 className="perfil-titulo">✨ Bienvenid@, {usuario.nombre}</h2>
 
-      <p className="perfil-subtitulo">
-        Aquí puedes revisar tu información personal, tus cursos y tu progreso.
-      </p>
+    <div className="perfil-container">
+
+      <h2 className="perfil-titulo">
+        ✨ Bienvenid@, {usuario.nombre}
+      </h2>
 
       <div className="perfil-card-contenedor">
-        <CardMiPerfil usuario={usuario} /> {/*carga el compponente CardMiPerfil que se lleva el usuario como prompt*/} 
+
+        <CardMiPerfil usuario={usuario} />
+
       </div>
+
     </div>
   );
 };
