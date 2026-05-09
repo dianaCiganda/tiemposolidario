@@ -23,7 +23,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     correo: "",
     contrasenia: "",
     fecha_de_nacimiento: "",
-    acerca_de_mi: "",
+    acercaDeMi: "",
   });
 
   // =========================
@@ -132,7 +132,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
       !formData.correo ||
       !formData.contrasenia ||
       !formData.fecha_de_nacimiento ||
-      !formData.acerca_de_mi ||
+      !formData.acercaDeMi ||
       !foto ||
       cursos.length === 0
     ) {
@@ -196,8 +196,8 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
             contrasenia: formData.contrasenia,
             fecha_de_nacimiento:
               formData.fecha_de_nacimiento,
-            acerca_de_mi:
-              formData.acerca_de_mi,
+            acercaDeMi:
+              formData.acercaDeMi,
             foto: foto,
           }),
         }
@@ -226,26 +226,26 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
       // CREAR CURSOS
       // =========================
 
-    const cursosFormateados = cursos.map(
-  (curso) => ({
-    nombre_curso: curso,
-  })
-);
+      const cursosFormateados = cursos.map(
+        (curso) => ({
+          nombre_curso: curso,
+        })
+      );
 
-const responseCursos = await fetch(
-  `http://localhost:3000/cursos/${usuarioCreado.id}`,
-  {
-    method: "POST",
+      const responseCursos = await fetch(
+        `http://localhost:3000/cursos/${usuarioCreado.id}`,
+        {
+          method: "POST",
 
-    headers: {
-      "Content-Type": "application/json",
-    },
+          headers: {
+            "Content-Type": "application/json",
+          },
 
-    body: JSON.stringify({
-      cursos: cursosFormateados,
-    }),
-  }
-);
+          body: JSON.stringify({
+            cursos: cursosFormateados,
+          }),
+        }
+      );
 
       // =========================
       // ERROR CURSOS
@@ -430,8 +430,8 @@ const responseCursos = await fetch(
             <textarea
               placeholder="Escribí algo sobre vos..."
               rows="3"
-              name="acerca_de_mi"
-              value={formData.acerca_de_mi}
+              name="acercaDeMi"
+              value={formData.acercaDeMi}
               onChange={handleonChange}
             />
 

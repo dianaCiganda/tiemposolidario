@@ -1,67 +1,115 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "../stiles/Inicio.css";
 import Swal from "sweetalert2";
 
 function InicioSesion({ setIsLoggedIn }) {
-  const navigate = useNavigate();//hook para navegar entre secciones
-  const handleLogin = (e) => {
-    e.preventDefault();//evita que se refresque la pag al enviar
-    const email = e.target.email.value;
-    const contrasenia = e.target.contrasenia.value;
-    //captura los valores de email y contraseña imput
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-   
-    // Verifica contraseña >= 6 caracteres
-    if (contrasenia.length < 6) {
+
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+
+    e.preventDefault();
+
+    const correo =
+      e.target.correo.value;
+
+    const contrasenia =
+      e.target.contrasenia.value;
+
+    try {
+
+      const response =
+        await fetch(
+          "http://localhost:3000/usuarios/login",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+            body: JSON.stringify({
+              correo,
+              contrasenia,
+            }),
+          }
+        );
+
+      if (!response.ok) {
+
+        const errorText =
+          await response.text();
+
+        throw new Error(errorText);
+      }
+
+      const usuario =
+        await response.json();
+
+      console.log(
+        "USUARIO LOGIN:",
+        usuario
+      );
+
+      // 🔥 GUARDA EL USUARIO REAL
+
+      localStorage.setItem(
+        "usuarioLogueado",
+        JSON.stringify(usuario)
+      );
+
+      setIsLoggedIn(true);
+
       Swal.fire({
-        icon: "warning",
-        title: "Contraseña muy corta",
-        text: "La contraseña debe tener al menos 6 caracteres.",
+        icon: "success",
+        title: "Bienvenido",
+        timer: 1500,
+        showConfirmButton: false,
       });
-      return;
-    }
-   
-    // Busca usuario registrado
-    const userFound = usuarios.find(
-      (u) => u.email === email && u.contrasenia === contrasenia
-    );
-    // Si no coincide email o contraseña lanza cartel de error
-    if (!userFound) {
+
+      navigate("/miperfil");
+
+    } catch (error) {
+
+      console.error(error);
+
       Swal.fire({
         icon: "error",
-        title: "Datos incorrectos",
-        text: "Correo o contraseña incorrectos.",
+        title: "Error",
+        text: "Correo o contraseña incorrectos",
       });
-      return;
     }
-    //guarda el usuario logueado en localStorage 
-    localStorage.setItem("usuarioLogueado", JSON.stringify(userFound));
-    setIsLoggedIn(true);
-    Swal.fire({
-      icon: "success",
-      title: "Bienvenido",
-      text: "Inicio de sesión exitoso.",
-      timer: 1500,
-      showConfirmButton: false,
-    });
-    navigate("/miperfil");
   };
+
   return (
-    <>
-      <form className="form-login" onSubmit={handleLogin}> {/**el evento onSubmit envia el formulario */}
-        <h2>Inicia sesión</h2>
-        <input type="email" name="email" placeholder="Correo" />
-        <input
-          type="password"
-          name="contrasenia"
-          placeholder="Contraseña"
-        />
-        <button type="submit" className="boton-secundario">
-          Iniciar sesión
-        </button>
-      </form>
-    </>
+
+ <form
+  className="form-login"
+  onSubmit={handleLogin}
+>
+
+  <h2>Inicia sesión</h2>
+
+  <input
+    type="email"
+    name="correo"
+    placeholder="Correo"
+  />
+
+  <input
+    type="password"
+    name="contrasenia"
+    placeholder="Contraseña"
+  />
+
+  <button
+    type="submit"
+    className="boton-secundario"
+  >
+    Ingresar
+  </button>
+
+</form>
   );
 }
+
 export default InicioSesion;

@@ -189,40 +189,47 @@ const CardMiPerfil = ({ usuario }) => {
 
       <div className="perfil-header">
 
-        {usuario.foto && (
-
-          <img
-            src={usuario.foto}
-            alt="Foto de perfil"
-            className="perfil-foto"
-          />
-        )}
+        <img
+          src={
+            usuario.foto &&
+            usuario.foto.trim() !== ""
+              ? usuario.foto
+              : "https://i.imgur.com/Xrl7lYV.png"
+          }
+          alt="Foto de perfil"
+          className="perfil-foto"
+        />
 
         <div>
 
           <h3 className="perfil-nombre">
-            {usuario.nombre}
+            {usuario.nombre} {usuario.apellido}
           </h3>
 
           <p className="perfil-email">
-            {usuario.email}
+            {usuario.correo}
           </p>
 
         </div>
 
       </div>
 
-      {usuario.acercaDeMi && (
-        <>
-          <h3>
-            Acerca de mí
-          </h3>
+      <div className="perfil-acerca">
 
-          <p className="descripcion">
-            {usuario.acercaDeMi}
-          </p>
-        </>
-      )}
+        <h3>
+          Acerca de mí
+        </h3>
+
+        <p className="descripcion">
+
+          {usuario.acercaDeMi &&
+          usuario.acercaDeMi.trim() !== ""
+            ? usuario.acercaDeMi
+            : "Este usuario todavía no agregó una descripción."}
+
+        </p>
+
+      </div>
 
       <div className="curso-input-perfil">
 
@@ -256,47 +263,57 @@ const CardMiPerfil = ({ usuario }) => {
 
         <div className="cursos-grid">
 
-          {cursos.map(
-            (
-              curso,
-              index
-            ) => (
+          {cursos.length > 0 ? (
 
-              <div
-                className="curso-chip"
-                key={index}
-              >
+            cursos.map(
+              (
+                curso,
+                index
+              ) => (
 
-                {curso.nombre_curso}
+                <div
+                  className="curso-chip"
+                  key={index}
+                >
 
-                <div className="acciones">
+                  {curso.nombre_curso}
 
-                  <button
-                    className="boton"
-                    onClick={() =>
-                      editarCurso(
-                        index
-                      )
-                    }
-                  >
-                    Editar
-                  </button>
+                  <div className="acciones">
 
-                  <button
-                    className="boton eliminar"
-                    onClick={() =>
-                      eliminarCurso(
-                        index
-                      )
-                    }
-                  >
-                    Eliminar
-                  </button>
+                    <button
+                      className="boton"
+                      onClick={() =>
+                        editarCurso(
+                          index
+                        )
+                      }
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      className="boton eliminar"
+                      onClick={() =>
+                        eliminarCurso(
+                          index
+                        )
+                      }
+                    >
+                      Eliminar
+                    </button>
+
+                  </div>
 
                 </div>
-
-              </div>
+              )
             )
+
+          ) : (
+
+            <p>
+              No hay cursos cargados.
+            </p>
+
           )}
 
         </div>

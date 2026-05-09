@@ -1,58 +1,76 @@
 import { useState, useEffect, useRef } from "react";
 import "../chat/Chat.css";
 
-const ChatModal = ({ email, cerrar }) => { //recibe 2 prompts, uno es el email y otro cerrar porque es una ventana emergente. Estos dos prompts se pasan en Mensaje.jsx
-  const usuarioLogueado = JSON.parse(localStorage.getItem("usuarioLogueado")); // guarda el usuario logueado en la localStorage.
-  const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];//trae los usuarios de la localStorage o un arreglo vacio si no existieran.
-  const usuarioChat = usuarios.find((u) => u.email === email);//devuelve el elemento que coincide con la comparacion. Guarda en usuarioChat el email del usuario actual 
+const ChatModal = ({ usuario, cerrar }) => {
 
-  const [texto, setTexto] = useState(""); //texto del chat en principio vacio
-  const [mensajes, setMensajes] = useState([]);// mensajes del chat en principio como un arreglo vacio.
-  const ref = useRef();//aqui guardamos un valor que no cambia entre renderizados.
+  const usuarioLogueado = JSON.parse(
+    localStorage.getItem("usuarioLogueado")
+  );
 
-  useEffect(() => {//es un hook de react que sirve para ejecutar codigo cuando el componente se monta, se actualiza, y se desmonta. 
-    cargar();
-  }, [email]);//es un array de dependencia. Si esta vacio se ejecuta solo una vez, sino cada vez que la variable cambia.
+  const [texto, setTexto] = useState("");
+  const [mensajes, setMensajes] = useState([]);
+  const ref = useRef();
 
   useEffect(() => {
-    const int = setInterval(cargar, 400);//llama a la funcion cargar en un determinado tiempo
-    return () => clearInterval(int);//detiene el intervalo
-  }, []);//Este bloque se ejecuta una vez porque el array de dependencia esta vacio
+    if (!usuario) return;
+    cargar();
+  }, [usuario]);
 
-  const cargar = () => {
-    const todos = JSON.parse(localStorage.getItem("mensajes")) || []; //guarda en la localStorage
+  const cargar = async () => {
+    if (!usuario) return;
 
-    const propios = todos.filter(
-      (m) =>
-        (m.from === usuarioLogueado.email && m.to === email) ||
-        (m.from === email && m.to === usuarioLogueado.email)
-    );//filtra los mensajes del usuario logueado y la otra persona. "From" es la clave del objeto y se refiere a quien envia y "to" es otra clave y es hacia quien se envia.
+    try {
+      const res = await fetch(
+        `http://localhost:3000/mensajes/${usuarioLogueado.id}`
+      );
 
-    setMensajes(propios);//actualiza estado de los mensajes (tanto del usuario logueado como de la otra persona).
+      const data = await res.json();
 
-    setTimeout(() => {
-      if (ref.current) ref.current.scrollTop = ref.current.scrollHeight;
-    }, 100);//scroll automatico al enviar mensajes
+      const filtrados = data.filter((m) =>
+        (m.emisor.id === usuarioLogueado.id &&
+          m.receptor.id === usuario.id) ||
+        (m.emisor.id === usuario.id &&
+          m.receptor.id === usuarioLogueado.id)
+      );
+
+      // 🔥 ORDEN CORRECTO (viejo -> nuevo)
+      const ordenados = filtrados.sort(
+        (a, b) => new Date(a.fecha) - new Date(b.fecha)
+      );
+
+      setMensajes(ordenados);
+
+      setTimeout(() => {
+        if (ref.current) {
+          ref.current.scrollTop = ref.current.scrollHeight;
+        }
+      }, 50);
+
+    } catch (err) {
+      console.error(err);
+    }
   };
 
-  const enviar = () => {
-    if (!texto.trim()) return;//si no hay texto sale. El trim trunca los espacios en blanco adelante y atras del texto
+  const enviar = async () => {
+    if (!texto.trim()) return;
 
-    const todos = JSON.parse(localStorage.getItem("mensajes")) || [];//guarda los mensajes en la localStorage.
-
-    todos.push({ //a todos los mensajes guardados le agrega estas propiedades
-      from: usuarioLogueado.email,
-      to: email,
-      mensaje: texto,
-      fecha: Date.now(),//fecha actual automatica
+    await fetch("http://localhost:3000/mensajes", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        emisorId: usuarioLogueado.id,
+        receptorId: usuario.id,
+        mensaje: texto,
+      }),
     });
 
-    localStorage.setItem("mensajes", JSON.stringify(todos));
     setTexto("");
     cargar();
-    console.log(todos);
-    
   };
+
+  if (!usuario) return null;
 
   return (
     <div className="chat-overlay">
@@ -61,24 +79,25 @@ const ChatModal = ({ email, cerrar }) => { //recibe 2 prompts, uno es el email y
         <div className="chat-header">
           <div className="chat-user-info">
             <img
-              src={//muestra la foto cargada, sino muestra una de la web por defecto (operador ternario es el signo de pregunta)
-                usuarioChat?.fotoPreview ||
-                usuarioChat?.foto ||
-                "https://i.imgur.com/Xrl7lYV.png"
-              }
+              src={usuario.foto || "https://i.imgur.com/Xrl7lYV.png"}
               className="chat-user-img"
+              alt="foto"
             />
-            <span>{usuarioChat?.nombre}</span>
+            <span>{usuario.nombre}</span>
           </div>
 
-          <button className="chat-close" onClick={cerrar}>×</button>
+          <button className="chat-close" onClick={cerrar}>
+            ×
+          </button>
         </div>
 
         <div className="chat-body" ref={ref}>
           {mensajes.map((m, i) => (
             <div
               key={i}
-              className={`chat-msg ${m.from === usuarioLogueado.email ? "yo" : "otro"}`}
+              className={`chat-msg ${
+                m.emisor.id === usuarioLogueado.id ? "yo" : "otro"
+              }`}
             >
               {m.mensaje}
             </div>
@@ -91,6 +110,7 @@ const ChatModal = ({ email, cerrar }) => { //recibe 2 prompts, uno es el email y
             onChange={(e) => setTexto(e.target.value)}
             placeholder="Escribí un mensaje..."
           />
+
           <button onClick={enviar}>Enviar</button>
         </div>
 
