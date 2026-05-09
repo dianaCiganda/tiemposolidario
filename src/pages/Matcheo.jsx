@@ -1,87 +1,258 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ChatModal from "../componentes/chat/Chat";
 import "../stiles/Matcheo.css";
-//guarda el usuario logueado en la localstorage.Una vez guardado trae los demas usuarios
+
 const Matcheo = () => {
-  const usuarioLogueado = JSON.parse(localStorage.getItem("usuarioLogueado"));
-  const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
-  // Filtrar al usuario logueado, ya que no tiene que aparecer en la tarjeta de matcheo
-  const usuariosFiltradosInicial = usuarios.filter(
-    (u) => u.email !== usuarioLogueado.email
-  );
+  // =========================
+  // STATES
+  // =========================
 
-  const [indexActual, setIndexActual] = useState(0); //estado que guarda el indice que corresponde a la persona que aparece en la tarjeta
-  const [chatActivo, setChatActivo] = useState(null); //el chat por defecto no se muestra, solo cuando se hace click
+  const [usuarios, setUsuarios] =
+    useState([]);
 
-  const usuarioActual = usuariosFiltradosInicial[indexActual];
+  const [loading, setLoading] =
+    useState(true);
 
-  // te pasa al siguiente usuario 
+  const [error, setError] =
+    useState("");
+
+  const [indexActual, setIndexActual] =
+    useState(0);
+
+  const [chatActivo, setChatActivo] =
+    useState(null);
+
+  // =========================
+  // USUARIO LOGUEADO
+  // =========================
+
+  const usuarioLogueado =
+    JSON.parse(
+      localStorage.getItem(
+        "usuarioLogueado"
+      )
+    );
+
+  // =========================
+  // CARGAR USUARIOS
+  // =========================
+
+  useEffect(() => {
+
+    const cargarUsuarios =
+      async () => {
+
+        try {
+
+          const response =
+            await fetch(
+              "http://localhost:3000/usuarios"
+            );
+
+          if (!response.ok) {
+
+            const errorText =
+              await response.text();
+
+            throw new Error(
+              errorText
+            );
+          }
+
+          const usuariosBackend =
+            await response.json();
+
+          // FILTRAR USUARIO LOGUEADO
+
+          const usuariosFiltrados =
+            usuariosBackend.filter(
+              (u) =>
+                u.id !==
+                usuarioLogueado.id
+            );
+
+          setUsuarios(
+            usuariosFiltrados
+          );
+
+        } catch (error) {
+
+          console.error(error);
+
+          setError(
+            error.message
+          );
+
+        } finally {
+
+          setLoading(false);
+        }
+      };
+
+    cargarUsuarios();
+
+  }, []);
+
+  // =========================
+  // USUARIO ACTUAL
+  // =========================
+
+  const usuarioActual =
+    usuarios[indexActual];
+
+  // =========================
+  // DESCARTAR
+  // =========================
+
   const descartar = () => {
-    if (indexActual < usuariosFiltradosInicial.length - 1) {
-      setIndexActual(indexActual + 1);
+
+    if (
+      indexActual <
+      usuarios.length - 1
+    ) {
+
+      setIndexActual(
+        indexActual + 1
+      );
+
     } else {
-      setIndexActual(null); // No hay más usuarios
+
+      setIndexActual(null);
     }
   };
 
-  if (!usuarioActual) {
-    return <h2 className="sin-matches">No hay más personas para mostrar</h2>;
+  // =========================
+  // LOADING
+  // =========================
+
+  if (loading) {
+
+    return (
+      <h2 className="sin-matches">
+        Cargando usuarios...
+      </h2>
+    );
   }
 
+  // =========================
+  // ERROR
+  // =========================
+
+  if (error) {
+
+    return (
+      <h2 className="sin-matches">
+        Error: {error}
+      </h2>
+    );
+  }
+
+
+  if (!usuarioActual) {
+
+    return (
+      <h2 className="sin-matches">
+        No hay más personas para mostrar
+      </h2>
+    );
+  }
+
+  // =========================
+  // RENDER
+  // =========================
+
   return (
+
     <div className="matcheo-container">
 
-      <h2>Personas para conectar</h2>
+      <h2>
+        Personas para conectar
+      </h2>
 
       <div className="match-card">
 
-        
         <img
-          src={usuarioActual.fotoPreview || usuarioActual.foto || "https://i.imgur.com/Xrl7lYV.png"}
+          src={
+            usuarioActual.foto
+              ? usuarioActual.foto
+              : "https://i.imgur.com/Xrl7lYV.png"
+          }
           className="match-foto"
           alt={usuarioActual.nombre}
         />
 
-        <h3>{usuarioActual.nombre} {usuarioActual.apellido}</h3>
+        <h3>
+          {usuarioActual.nombre}{" "}
+          {usuarioActual.apellido}
+        </h3>
 
-        {/* descripcion de mi */}
-        {usuarioActual.acercaDe && (
-          <p className="match-about">{usuarioActual.acercaDe}</p>
+        {usuarioActual.acercaDeMi && (
+
+          <p className="match-about">
+
+            {usuarioActual.acercaDeMi}
+
+          </p>
         )}
 
-        {/* cursos */}
-        {usuarioActual.cursos && usuarioActual.cursos.length > 0 && (
-          <div className="match-cursos">
-            <h4>Cursos que dicta:</h4>
-            <ul>
-              {usuarioActual.cursos.map((c, i) => (
-                <li key={i}>{c}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {usuarioActual.cursos &&
+          usuarioActual.cursos.length > 0 && (
 
-        {/* Botones */}
+            <div className="match-cursos">
+
+              <h4>
+                Cursos que dicta:
+              </h4>
+
+              <ul>
+
+                {usuarioActual.cursos.map(
+                  (curso, i) => (
+
+                    <li key={i}>
+
+                      {curso.nombre_curso}
+
+                    </li>
+                  )
+                )}
+
+              </ul>
+
+            </div>
+          )}
+
         <div className="match-buttons">
-          <button className="btn-descartar" onClick={descartar}>
+
+          <button
+            className="btn-descartar"
+            onClick={descartar}
+          >
             Descartar
           </button>
 
           <button
             className="btn-contactar"
-            onClick={() => setChatActivo(usuarioActual.email)}
+            onClick={() =>
+              setChatActivo(usuarioActual)
+            }
+
           >
             Contactar
           </button>
+
         </div>
 
       </div>
 
-      {/* chat modal o emergente */}
       {chatActivo && (
-        <ChatModal email={chatActivo} cerrar={() => setChatActivo(null)} />
+        <ChatModal
+          usuario={chatActivo}
+          cerrar={() => setChatActivo(null)}
+        />
       )}
+
     </div>
   );
 };
