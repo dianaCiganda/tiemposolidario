@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import "../cardMiperfil/CardMiPerfil.css";
+
+const API_URL = "http://localhost:3000/cursos";
 
 const CardMiPerfil = ({ usuario }) => {
 
@@ -14,119 +16,176 @@ const CardMiPerfil = ({ usuario }) => {
   // STATES
   // =========================
 
-  const [cursos, setCursos] =
-    useState(usuario.cursos || []);
-
-  const [nuevoCurso, setNuevoCurso] =
-    useState("");
+  const [cursos, setCursos] = useState([]);
+  const [nuevoCurso, setNuevoCurso] = useState("");
 
   // =========================
-  // GUARDAR CAMBIOS
+  // CARGAR CURSOS
   // =========================
 
-  const guardarCambios = (
-    nuevosCursos
-  ) => {
-
-    const usuarioActualizado = {
-      ...usuario,
-      cursos: nuevosCursos,
-    };
-
-    localStorage.setItem(
-      "usuarioLogueado",
-      JSON.stringify(usuarioActualizado)
-    );
-
-    setCursos(nuevosCursos);
-
-    console.log(usuarioActualizado);
-  };
+  useEffect(() => {
+    if (usuario.cursos) {
+      setCursos(usuario.cursos);
+    }
+  }, [usuario]);
 
   // =========================
   // AGREGAR CURSO
   // =========================
 
-  const agregarCurso = () => {
+  const agregarCurso = async () => {
 
-    if (
-      nuevoCurso.trim().length < 2
-    ) return;
+    if (nuevoCurso.trim().length < 2) {
 
-    const nuevosCursos = [
-      ...cursos,
-      {
-        nombre_curso:
-          nuevoCurso,
-      },
-    ];
+      Swal.fire({
+        icon: "warning",
+        title: "Curso inválido",
+        text: "Debe tener al menos 2 caracteres",
+      });
 
-    guardarCambios(nuevosCursos);
+      return;
+    }
 
-    setNuevoCurso("");
+    try {
+
+      const response = await fetch(
+        `${API_URL}/${usuario.id}`,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            cursos: [
+              {
+                nombre_curso: nuevoCurso,
+              },
+            ],
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Error al agregar curso"
+        );
+      }
+
+      setCursos([
+        ...cursos,
+        ...data,
+      ]);
+
+      setNuevoCurso("");
+
+      Swal.fire({
+        icon: "success",
+        title: "Curso agregado",
+      });
+
+    } catch (error) {
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: error.message,
+      });
+    }
   };
 
   // =========================
   // EDITAR CURSO
   // =========================
 
-  const editarCurso = async (
-    index
-  ) => {
+  const editarCurso = async (curso) => {
 
-    const result =
-      await Swal.fire({
-        title: "Editar curso",
-        input: "text",
+    const result = await Swal.fire({
+      title: "Editar curso",
 
-        inputValue:
-          cursos[index]
-            .nombre_curso,
+      input: "text",
 
-        showCancelButton: true,
+      inputValue: curso.nombre_curso,
 
-        confirmButtonText:
-          "Guardar",
+      showCancelButton: true,
 
-        cancelButtonText:
-          "Cancelar",
-      });
+      confirmButtonText: "Guardar",
 
-    if (!result.isConfirmed)
-      return;
+      cancelButtonText: "Cancelar",
+    });
+
+    if (!result.isConfirmed) return;
 
     const nuevoNombre =
       result.value.trim();
 
-    if (
-      nuevoNombre.length < 2
-    ) return;
+    if (nuevoNombre.length < 2) {
 
-    const nuevosCursos =
-      cursos.map((curso, i) =>
+      Swal.fire({
+        icon: "warning",
+        title: "Nombre inválido",
+      });
 
-        i === index
-          ? {
-              ...curso,
+      return;
+    }
 
-              nombre_curso:
-                nuevoNombre,
-            }
-          : curso
+    try {
+
+      const response = await fetch(
+        `${API_URL}/${curso.id}`,
+        {
+          method: "PUT",
+
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            nombre_curso: nuevoNombre,
+          }),
+        }
       );
 
-    guardarCambios(
-      nuevosCursos
-    );
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Error al editar"
+        );
+      }
+
+      const nuevosCursos =
+        cursos.map((c) =>
+          c.id === curso.id
+            ? data
+            : c
+        );
+
+      setCursos(nuevosCursos);
+
+      Swal.fire({
+        icon: "success",
+        title: "Curso actualizado",
+      });
+
+    } catch (error) {
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: error.message,
+      });
+    }
   };
 
   // =========================
   // ELIMINAR CURSO
   // =========================
 
-  const eliminarCurso = (
-    index
-  ) => {
+  const eliminarCurso = async (curso) => {
 
     if (cursos.length === 1) {
 
@@ -143,9 +202,8 @@ const CardMiPerfil = ({ usuario }) => {
       return;
     }
 
-    Swal.fire({
-      title:
-        "¿Eliminar curso?",
+    const result = await Swal.fire({
+      title: "¿Eliminar curso?",
 
       text:
         "Esta acción no se puede revertir.",
@@ -154,29 +212,55 @@ const CardMiPerfil = ({ usuario }) => {
 
       showCancelButton: true,
 
-      confirmButtonColor:
-        "#d33",
+      confirmButtonColor: "#d33",
 
-      confirmButtonText:
-        "Eliminar",
+      confirmButtonText: "Eliminar",
 
-      cancelButtonText:
-        "Cancelar",
-    }).then((result) => {
+      cancelButtonText: "Cancelar",
+    });
 
-      if (result.isConfirmed) {
+    if (!result.isConfirmed) return;
 
-        const nuevosCursos =
-          cursos.filter(
-            (_, i) =>
-              i !== index
-          );
+    try {
 
-        guardarCambios(
-          nuevosCursos
+      const response = await fetch(
+        `${API_URL}/${curso.id}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      if (!response.ok) {
+
+        const data =
+          await response.json();
+
+        throw new Error(
+          data.message ||
+            "Error al eliminar"
         );
       }
-    });
+
+      const nuevosCursos =
+        cursos.filter(
+          (c) => c.id !== curso.id
+        );
+
+      setCursos(nuevosCursos);
+
+      Swal.fire({
+        icon: "success",
+        title: "Curso eliminado",
+      });
+
+    } catch (error) {
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: error.message,
+      });
+    }
   };
 
   // =========================
@@ -246,9 +330,7 @@ const CardMiPerfil = ({ usuario }) => {
 
         <button
           className="boton"
-          onClick={
-            agregarCurso
-          }
+          onClick={agregarCurso}
         >
           Agregar
         </button>
@@ -265,48 +347,43 @@ const CardMiPerfil = ({ usuario }) => {
 
           {cursos.length > 0 ? (
 
-            cursos.map(
-              (
-                curso,
-                index
-              ) => (
+            cursos.map((curso) => (
 
-                <div
-                  className="curso-chip"
-                  key={index}
-                >
+              <div
+                className="curso-chip"
+                key={curso.id}
+              >
 
-                  {curso.nombre_curso}
+                {curso.nombre_curso}
 
-                  <div className="acciones">
+                <div className="acciones">
 
-                    <button
-                      className="boton"
-                      onClick={() =>
-                        editarCurso(
-                          index
-                        )
-                      }
-                    >
-                      Editar
-                    </button>
+                  <button
+                    className="boton"
+                    onClick={() =>
+                      editarCurso(
+                        curso
+                      )
+                    }
+                  >
+                    Editar
+                  </button>
 
-                    <button
-                      className="boton eliminar"
-                      onClick={() =>
-                        eliminarCurso(
-                          index
-                        )
-                      }
-                    >
-                      Eliminar
-                    </button>
-
-                  </div>
+                  <button
+                    className="boton eliminar"
+                    onClick={() =>
+                      eliminarCurso(
+                        curso
+                      )
+                    }
+                  >
+                    Eliminar
+                  </button>
 
                 </div>
-              )
-            )
+
+              </div>
+            ))
 
           ) : (
 

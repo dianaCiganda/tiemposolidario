@@ -149,4 +149,27 @@
   .notificaciones-final {
     font-size: 0.95rem;
   }
+  .header-flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
+
+.contador-notificaciones {
+  background: red;
+  color: white;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.no-leida {
+  border-left: 4px solid #8b5cf6;
+  background: rgba(139, 92, 246, 0.08);
+}
+}
+
