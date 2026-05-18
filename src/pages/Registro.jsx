@@ -20,6 +20,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   const [formData, setFormData] = useState({
     nombre: "",
     apellido: "",
+    dni: "",
     correo: "",
     contrasenia: "",
     fecha_de_nacimiento: "",
@@ -129,6 +130,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     if (
       !formData.nombre ||
       !formData.apellido ||
+      !formData.dni ||
       !formData.correo ||
       !formData.contrasenia ||
       !formData.fecha_de_nacimiento ||
@@ -146,15 +148,33 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
     }
 
     // =========================
+    // VALIDAR DNI
+    // =========================
+
+    if (formData.dni.length < 7) {
+
+      Swal.fire({
+        icon: "warning",
+        title: "DNI inválido",
+        text: "Ingrese un DNI válido",
+      });
+
+      return;
+    }
+
+    // =========================
     // CONTRASEÑA
     // =========================
 
-    if (!/[A-Z]/.test(formData.contrasenia)) {
+    if (
+      formData.contrasenia.length < 6 ||
+      !/[A-Z]/.test(formData.contrasenia)
+    ) {
 
       Swal.fire({
         icon: "warning",
         title: "Contraseña inválida",
-        text: "Debe contener al menos una mayúscula",
+        text: "Debe contener al menos 6 caracteres y una mayúscula",
       });
 
       return;
@@ -192,6 +212,7 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
           body: JSON.stringify({
             nombre: formData.nombre,
             apellido: formData.apellido,
+            dni: formData.dni,
             correo: formData.correo,
             contrasenia: formData.contrasenia,
             fecha_de_nacimiento:
@@ -388,6 +409,16 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
               placeholder="Apellido"
               name="apellido"
               value={formData.apellido}
+              onChange={handleonChange}
+            />
+
+            <label>DNI</label>
+
+            <input
+              type="number"
+              placeholder="DNI"
+              name="dni"
+              value={formData.dni}
               onChange={handleonChange}
             />
 
