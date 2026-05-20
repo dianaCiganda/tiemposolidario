@@ -1,132 +1,213 @@
-import React, { useEffect, useState } from "react";
+import React, {
+  useEffect,
+  useState,
+} from "react";
+
 import "../stiles/Notificaciones.css";
+
+import Swal from "sweetalert2";
 
 const API_URL =
   "http://localhost:3000/notificaciones";
 
 const Notificaciones = () => {
 
-  const [notificaciones, setNotificaciones] =
-    useState([]);
+  const [
+    notificaciones,
+    setNotificaciones,
+  ] = useState([]);
 
-  const [cantidadNoLeidas, setCantidadNoLeidas] =
-    useState(0);
-
-  const usuario = JSON.parse(
-    localStorage.getItem(
-      "usuarioLogueado"
-    )
-  );
+  const [
+    cantidadNoLeidas,
+    setCantidadNoLeidas,
+  ] = useState(0);
 
   // =========================
   // CARGAR NOTIFICACIONES
   // =========================
 
-  useEffect(() => {
-
-    if (!usuario?.id) return;
-
-    const cargarNotificaciones =
-      async () => {
-
-        try {
-
-          const response =
-            await fetch(
-              `${API_URL}/usuario/${usuario.id}`
-            );
-
-          const data =
-            await response.json();
-
-          if (!response.ok) {
-            throw new Error(
-              "Error al cargar notificaciones"
-            );
-          }
-
-          setNotificaciones(data);
-
-          // 🔥 contador
-          const noLeidas =
-            data.filter(
-              (n) => !n.leida
-            ).length;
-
-          setCantidadNoLeidas(noLeidas);
-
-          localStorage.setItem(
-            "notificacionesNoLeidas",
-            noLeidas
-          );
-
-          window.dispatchEvent(
-            new Event("notificaciones-actualizadas")
-          );
-
-          // 🔥 marcar como leídas
-          await fetch(
-            `${API_URL}/leidas/${usuario.id}`,
-            {
-              method: "PUT",
-            }
-          );
-
-        } catch (error) {
-
-          console.error(error);
-        }
-      };
-
-    cargarNotificaciones();
-
-  }, [usuario?.id]);
-
-  // =========================
-  // APROBAR HORAS
-  // =========================
-
-  const aprobarHoras = async (
-    idRegistro,
-    idNotificacion
-  ) => {
+  const cargarNotificaciones =
+    async () => {
 
     try {
 
-      // 🔥 aprobar en backend
-      await fetch(
-        `${API_URL}/aprobar/${idNotificacion}`,
-        {
-          method: "PUT",
-        }
-      );
+      // =========================
+      // LEER USUARIO
+      // =========================
 
-      // 🔥 actualizar local
-      const nuevas =
-        notificaciones.map((n) =>
-
-          n.id === idNotificacion
-            ? {
-              ...n,
-              aprobada: true,
-              mensaje:
-                "Horas aprobadas correctamente.",
-            }
-            : n
+      const local =
+        localStorage.getItem(
+          "usuarioLogueado"
         );
 
-      setNotificaciones(nuevas);
+      if (!local) {
 
-      // 🔥 avisar componentes
-      window.dispatchEvent(
-        new CustomEvent(
-          "horas-actualizadas"
-        )
+        console.log(
+          "NO EXISTE USUARIO"
+        );
+
+        return;
+      }
+
+      const usuario =
+        JSON.parse(local);
+
+      console.log(
+        "USUARIO:",
+        usuario
+      );
+
+      if (!usuario?.id) {
+        return;
+      }
+
+      // =========================
+      // FETCH
+      // =========================
+
+      const response =
+        await fetch(
+          `${API_URL}/usuario/${usuario.id}`
+        );
+
+      if (!response.ok) {
+
+        throw new Error(
+          "Error al cargar notificaciones"
+        );
+      }
+
+      const data =
+        await response.json();
+
+      console.log(
+        "NOTIFICACIONES:",
+        data
+      );
+
+      const lista =
+        Array.isArray(data)
+          ? data
+          : [];
+
+      setNotificaciones(
+        lista
+      );
+
+      const noLeidas =
+        lista.filter(
+          (n) => !n.leida
+        ).length;
+
+      setCantidadNoLeidas(
+        noLeidas
       );
 
     } catch (error) {
 
       console.error(error);
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text:
+          "No se pudieron cargar notificaciones",
+      });
+    }
+  };
+
+  // =========================
+  // USE EFFECT
+  // =========================
+
+  useEffect(() => {
+
+    const timeout =
+      setTimeout(() => {
+
+        cargarNotificaciones();
+
+      }, 1000);
+
+    return () =>
+      clearTimeout(timeout);
+
+  }, []);
+
+  // =========================
+  // APROBAR HORAS
+  // =========================
+
+  const aprobarHoras =
+    async (notificacion) => {
+
+    try {
+
+      const response =
+        await fetch(
+          `${API_URL}/aprobar/${notificacion.id}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+          }
+        );
+
+      if (!response.ok) {
+
+        throw new Error(
+          "Error al aprobar"
+        );
+      }
+
+      await response.json();
+
+      Swal.fire({
+        icon: "success",
+        title:
+          "Horas aprobadas",
+        timer: 1500,
+        showConfirmButton:
+          false,
+      });
+
+      // =========================
+      // ACTUALIZAR
+      // =========================
+
+      setNotificaciones(
+        (prev) =>
+          prev.map((n) =>
+            n.id ===
+            notificacion.id
+              ? {
+                  ...n,
+                  aprobada: true,
+                  leida: true,
+                }
+              : n
+          )
+      );
+
+      setCantidadNoLeidas(
+        (prev) =>
+          prev > 0
+            ? prev - 1
+            : 0
+      );
+
+    } catch (error) {
+
+      console.error(error);
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text:
+          "No se pudieron aprobar las horas",
+      });
     }
   };
 
@@ -136,118 +217,138 @@ const Notificaciones = () => {
 
   return (
 
-    <div className="notificaciones-container">
+    <div className=
+      "notificaciones-container"
+    >
 
-      <div className="notificaciones-card">
+      <div className=
+        "notificaciones-card"
+      >
 
-        <div className="notificaciones-header">
+        {/* HEADER */}
 
-          <div className="header-flex">
+        <div className=
+          "notificaciones-header"
+        >
 
-            <span className="notificaciones-icon">
-              🔔
-            </span>
+          <div className=
+            "header-flex"
+          >
 
             <h2>
               Notificaciones
             </h2>
 
-          </div>
+            <div className=
+              "contador-notificaciones"
+            >
 
-          {/* 🔥 CONTADOR */}
-          {cantidadNoLeidas > 0 && (
-
-            <div className="contador-notificaciones">
-
-              {cantidadNoLeidas}
+              {
+                cantidadNoLeidas
+              }
 
             </div>
 
-          )}
+          </div>
 
         </div>
 
+        {/* SIN NOTIFICACIONES */}
+
         {notificaciones.length === 0 ? (
 
-          <p className="sin-notificaciones">
-            No tenés notificaciones.
+          <p>
+            No hay notificaciones
           </p>
 
         ) : (
 
-          <ul className="lista-notificaciones">
+          <>
+            {notificaciones.map(
+              (
+                notificacion
+              ) => (
 
-            {notificaciones.map((n) => (
+                <div
+                  key={
+                    notificacion.id
+                  }
 
-              <li
-                key={n.id}
-                className={`notificacion-item ${!n.leida
-                  ? "no-leida"
-                  : ""
+                  className={`notificacion-item ${
+                    notificacion.leida
+                      ? ""
+                      : "no-leida"
                   }`}
-              >
+                >
 
-                <strong>
-                  {n.fecha}
-                </strong>
-
-                {/* 🔥 QUIÉN REGISTRÓ */}
-                <p>
-
-                  {/* 🔥 QUIÉN REGISTRÓ */}
                   <p>
 
                     <strong>
-                      {n.emisor?.nombre}{" "}
-                      {n.emisor?.apellido}
-                    </strong>{" "}
-                    te registró horas.
+
+                      {
+                        notificacion
+                          .emisor
+                          ?.nombre ||
+                        "Usuario"
+                      }
+
+                    </strong>
 
                   </p>
-
-                </p>
-
-                {n.mensaje.includes("aprobó") ? (
 
                   <p>
-                    ✅ <strong>
-                      {n.emisor?.nombre}{" "}
-                      {n.emisor?.apellido}
-                    </strong>{" "}
-                    aprobó tus horas.
-                  </p>
 
-                ) : (
-
-                  <p>
-                    ⏳ <strong>
-                      {n.emisor?.nombre}{" "}
-                      {n.emisor?.apellido}
-                    </strong>{" "}
-                    te registró horas.
-                  </p>
-
-                )}
-                {!n.aprobada && (
-
-                  <button
-                    className="boton"
-                    onClick={() =>
-                      aprobarHoras(
-                        n.idRegistro,
-                        n.id
-                      )
+                    {
+                      notificacion.mensaje
                     }
-                  >
-                    ✔️ Aprobar horas
-                  </button>
 
-                )}
+                  </p>
 
-              </li>
-            ))}
+                  {notificacion.aprobada ? (
 
-          </ul>
+                    <span className=
+                      "aprobada"
+                    >
+
+                      ✅ Horas aprobadas
+
+                    </span>
+
+                  ) : (
+
+                    <button
+                      className=
+                        "boton"
+
+                      onClick={() =>
+                        aprobarHoras(
+                          notificacion
+                        )
+                      }
+                    >
+
+                      Aprobar horas
+
+                    </button>
+
+                  )}
+
+                </div>
+              )
+            )}
+
+            <p className=
+              "notificaciones-final"
+            >
+
+              Total de notificaciones:
+              {" "}
+              {
+                notificaciones.length
+              }
+
+            </p>
+          </>
         )}
 
       </div>
