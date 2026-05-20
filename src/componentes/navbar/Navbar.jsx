@@ -1,6 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, {
+  useState,
+  useEffect,
+} from "react";
+
+import {
+  Link,
+} from "react-router-dom";
+
 import "../navbar/Navbar.css";
+
 import logo from "../../assets/logo.png";
 
 const API_URL =
@@ -8,8 +16,10 @@ const API_URL =
 
 const Navbar = () => {
 
-  const [menuAbierto, setMenuAbierto] =
-    useState(false);
+  const [
+    menuAbierto,
+    setMenuAbierto,
+  ] = useState(false);
 
   const [
     cantidadNotificaciones,
@@ -21,7 +31,9 @@ const Navbar = () => {
   // =========================
 
   const toggleMenu = () =>
-    setMenuAbierto(!menuAbierto);
+    setMenuAbierto(
+      !menuAbierto
+    );
 
   const cerrarMenu = () =>
     setMenuAbierto(false);
@@ -35,31 +47,46 @@ const Navbar = () => {
 
       try {
 
-        const usuario = JSON.parse(
+        const local =
           localStorage.getItem(
             "usuarioLogueado"
-          )
-        );
+          );
 
-        if (!usuario?.id) return;
+        if (!local) {
+          return;
+        }
+
+        const usuario =
+          JSON.parse(local);
+
+        if (!usuario?.id) {
+          return;
+        }
 
         const response =
           await fetch(
             `${API_URL}/usuario/${usuario.id}`
           );
 
-        const data =
-          await response.json();
-
         if (!response.ok) {
+
           throw new Error(
             "Error al cargar notificaciones"
           );
         }
 
+        const data =
+          await response.json();
+
+        const lista =
+          Array.isArray(data)
+            ? data
+            : [];
+
         // 🔥 SOLO NO LEÍDAS
+
         const noLeidas =
-          data.filter(
+          lista.filter(
             (n) => !n.leida
           );
 
@@ -84,9 +111,12 @@ const Navbar = () => {
 
     cargarNotificaciones();
 
-    // 🔥 ACTUALIZAR EN TIEMPO REAL
+    // 🔥 EVENTO PERSONALIZADO
+
     const actualizar = () => {
+
       cargarNotificaciones();
+
     };
 
     window.addEventListener(
@@ -94,11 +124,24 @@ const Navbar = () => {
       actualizar
     );
 
+    // 🔥 ACTUALIZAR CADA 5 SEGUNDOS
+
+    const intervalo =
+      setInterval(() => {
+
+        cargarNotificaciones();
+
+      }, 5000);
+
     return () => {
 
       window.removeEventListener(
         "notificaciones-actualizadas",
         actualizar
+      );
+
+      clearInterval(
+        intervalo
       );
     };
 
@@ -119,12 +162,19 @@ const Navbar = () => {
     >
 
       {/* LOGO */}
-      <div className="navbar-logo">
+
+      <div className=
+        "navbar-logo"
+      >
 
         <Link
           to="/"
-          className="navbar-link"
-          onClick={cerrarMenu}
+          className=
+            "navbar-link"
+
+          onClick={
+            cerrarMenu
+          }
         >
 
           <img
@@ -138,6 +188,7 @@ const Navbar = () => {
       </div>
 
       {/* LINKS */}
+
       <ul
         className={`navbar-links ${
           menuAbierto
@@ -150,10 +201,16 @@ const Navbar = () => {
 
           <Link
             to="/miperfil"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
+
             Mi Perfil
+
           </Link>
 
         </li>
@@ -162,10 +219,16 @@ const Navbar = () => {
 
           <Link
             to="/matcheo"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
+
             Matchear
+
           </Link>
 
         </li>
@@ -174,10 +237,16 @@ const Navbar = () => {
 
           <Link
             to="/panelhoras"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
+
             Panel Horas
+
           </Link>
 
         </li>
@@ -186,10 +255,16 @@ const Navbar = () => {
 
           <Link
             to="/billetera"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
+
             Billetera
+
           </Link>
 
         </li>
@@ -198,21 +273,34 @@ const Navbar = () => {
 
           <Link
             to="/mensaje"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
+
             Mensajes
+
           </Link>
 
         </li>
 
         {/* 🔥 NOTIFICACIONES */}
-        <li className="notificacion-li">
+
+        <li className=
+          "notificacion-li"
+        >
 
           <Link
             to="/notificaciones"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
 
             🔔 Notificaciones
@@ -220,7 +308,9 @@ const Navbar = () => {
             {cantidadNotificaciones >
               0 && (
 
-              <span className="notificacion-dot">
+              <span className=
+                "notificacion-dot"
+              >
 
                 {
                   cantidadNotificaciones
@@ -238,10 +328,16 @@ const Navbar = () => {
 
           <Link
             to="/"
-            className="navbar-link"
-            onClick={cerrarMenu}
+            className=
+              "navbar-link"
+
+            onClick={
+              cerrarMenu
+            }
           >
+
             Cerrar Sesión
+
           </Link>
 
         </li>
@@ -249,9 +345,14 @@ const Navbar = () => {
       </ul>
 
       {/* MENU MOBILE */}
+
       <div
-        className="menu-toggle"
-        onClick={toggleMenu}
+        className=
+          "menu-toggle"
+
+        onClick={
+          toggleMenu
+        }
       >
 
         <div

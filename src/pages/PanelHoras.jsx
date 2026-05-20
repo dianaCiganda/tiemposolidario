@@ -3,11 +3,6 @@ import "../stiles/PanelHoras.css";
 import Swal from "sweetalert2";
 
 const PanelHoras = ({ dniActual }) => {
-
-  // =========================
-  // VALIDAR DNI
-  // =========================
-
   if (!dniActual) {
     return (
       <div className="error-dni">
@@ -16,275 +11,132 @@ const PanelHoras = ({ dniActual }) => {
     );
   }
 
-  // =========================
-  // STATES
-  // =========================
-
   const [alumnoNombre, setAlumnoNombre] = useState("");
   const [alumnoApellido, setAlumnoApellido] = useState("");
   const [alumnoDni, setAlumnoDni] = useState("");
-
   const [horas, setHoras] = useState("");
   const [fecha, setFecha] = useState("");
 
   const [horasBrindadas, setHorasBrindadas] = useState([]);
   const [horasRecibidas, setHorasRecibidas] = useState([]);
-  const [saldoHoras, setSaldoHoras] = useState(0);
+
+  // 🔥 IMPORTANTE: undefined evita mostrar 0 falso
+  const [saldoBilletera, setSaldoBilletera] = useState(undefined);
+
+  const usuario = JSON.parse(
+    localStorage.getItem("usuarioLogueado")
+  );
 
   // =========================
-  // TRAER HORAS BACKEND
+  // HORAS
   // =========================
-
   const obtenerHoras = async () => {
+    try {
+      if (!usuario?.id) return;
 
-  try {
-
-    const usuario = JSON.parse(
-      localStorage.getItem("usuarioLogueado")
-    );
-
-    if (!usuario?.id) return;
-
-    const response = await fetch(
-      `http://localhost:3000/registro-horas/${usuario.id}`
-    );
-
-    // SI NO EXISTEN HORAS
-    if (response.status === 404) {
-
-      setHorasBrindadas([]);
-      setHorasRecibidas([]);
-
-      return;
-    }
-
-    if (!response.ok) {
-
-      console.log(
-        "Error backend:",
-        response.status
+      const response = await fetch(
+        `http://localhost:3000/registro-horas/${usuario.id}`
       );
 
-      setHorasBrindadas([]);
-      setHorasRecibidas([]);
+      if (!response.ok) {
+        setHorasBrindadas([]);
+        setHorasRecibidas([]);
+        return;
+      }
 
-      return;
+      const data = await response.json();
+
+      setHorasBrindadas(data.brindadas || []);
+      setHorasRecibidas(data.recibidas || []);
+    } catch (error) {
+      console.error(error);
     }
-
-    const data = await response.json();
-
-    console.log(data);
-
-    setHorasBrindadas(
-      data.brindadas || []
-    );
-
-    setHorasRecibidas(
-      data.recibidas || []
-    );
-
-  } catch (error) {
-
-    console.error(error);
-
-    // NO MOSTRAR SWAL
-    // SOLO LIMPIAR
-
-    setHorasBrindadas([]);
-    setHorasRecibidas([]);
-  }
-};
+  };
 
   // =========================
-  // CARGAR DATOS
+  // BILLETERA REAL
   // =========================
+  const obtenerBilletera = async () => {
+    try {
+      if (!usuario?.id) return;
 
+      const response = await fetch(
+        `http://localhost:3000/billetera/usuario/${usuario.id}`
+      );
+
+      if (!response.ok) return;
+
+      const data = await response.json();
+
+      // 🔥 SOLO SET SI ES VALIDO
+      if (typeof data?.saldo === "number") {
+        setSaldoBilletera(data.saldo);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  // =========================
+  // EFFECT
+  // =========================
   useEffect(() => {
-
     obtenerHoras();
+    obtenerBilletera();
 
+    const actualizar = () => {
+      obtenerHoras();
+      obtenerBilletera();
+    };
+
+    window.addEventListener("horas-actualizadas", actualizar);
+
+    return () =>
+      window.removeEventListener("horas-actualizadas", actualizar);
   }, []);
-
-  // =========================
-  // CALCULAR SALDO
-  // =========================
-
-  useEffect(() => {
-
-    const totalBrindadas =
-      horasBrindadas.reduce(
-        (acc, r) =>
-          acc + Number(r.horas),
-        0
-      );
-
-    const totalRecibidas =
-      horasRecibidas.reduce(
-        (acc, r) =>
-          acc - Number(r.horas),
-        0
-      );
-
-    let saldoFinal =
-      totalBrindadas +
-      totalRecibidas;
-
-    if (saldoFinal < -3) {
-      saldoFinal = -3;
-    }
-
-    setSaldoHoras(saldoFinal);
-
-  }, [
-    horasBrindadas,
-    horasRecibidas,
-  ]);
 
   // =========================
   // SUBMIT
   // =========================
-
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
-    // =========================
-    // VALIDACIONES
-    // =========================
-
-    if (
-      !alumnoNombre ||
-      !alumnoApellido ||
-      !alumnoDni ||
-      !horas ||
-      !fecha
-    ) {
-
-      Swal.fire({
-        icon: "warning",
-        title: "Completa todos los campos",
-      });
-
-      return;
-    }
-
-    if (Number(horas) <= 0) {
-
-      Swal.fire({
-        icon: "error",
-        title: "Horas inválidas",
-        text:
-          "Las horas deben ser mayores a 0",
-      });
-
-      return;
-    }
-
     try {
-
-      const usuario = JSON.parse(
-        localStorage.getItem("usuarioLogueado")
+      const responseUsuario = await fetch(
+        `http://localhost:3000/usuarios/dni/${alumnoDni}`
       );
 
-      // =========================
-      // BUSCAR RECEPTOR POR DNI
-      // =========================
+      const receptor = await responseUsuario.json();
 
-      const responseUsuario =
-        await fetch(
-          `http://localhost:3000/usuarios/dni/${alumnoDni}`
-        );
-
-      if (!responseUsuario.ok) {
-
-        throw new Error(
-          "No existe un usuario con ese DNI"
-        );
-      }
-
-      const receptor =
-        await responseUsuario.json();
-
-      // =========================
-      // BODY DTO
-      // =========================
-
-      const bodyData = {
-
-        fecha,
-
-        horas: Number(horas),
-
-        emisor_id: Number(
-          usuario.id
-        ),
-
-        receptor_id: Number(
-          receptor.id
-        ),
-      };
-
-      console.log(bodyData);
-
-      // =========================
-      // ENVIAR
-      // =========================
-
-      const response = await fetch(
-        "http://localhost:3000/registro-horas",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-
-          body: JSON.stringify(
-            bodyData
-          ),
-        }
-      );
-
-      if (!response.ok) {
-
-        const errorData =
-          await response.json();
-
-        console.log(errorData);
-
-        throw new Error(
-          errorData.message ||
-          "Error al registrar horas"
-        );
-      }
-
-      // =========================
-      // RECARGAR
-      // =========================
+      await fetch("http://localhost:3000/registro-horas", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fecha,
+          horas: Number(horas),
+          emisor_id: Number(usuario.id),
+          receptor_id: Number(receptor.id),
+        }),
+      });
 
       await obtenerHoras();
+      await obtenerBilletera();
 
-      // =========================
-      // LIMPIAR
-      // =========================
+      window.dispatchEvent(new Event("horas-actualizadas"));
+
+      Swal.fire({
+        icon: "success",
+        title: "Horas registradas",
+      });
 
       setAlumnoNombre("");
       setAlumnoApellido("");
       setAlumnoDni("");
       setHoras("");
       setFecha("");
-
-      Swal.fire({
-        icon: "success",
-        title:
-          "Horas registradas correctamente",
-      });
-
     } catch (error) {
-
-      console.error(error);
-
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -293,104 +145,60 @@ const PanelHoras = ({ dniActual }) => {
     }
   };
 
+  // =========================
+  // RENDER
+  // =========================
   return (
     <>
       <div className="saldo-horas-box">
         <h3>
-          💳 Saldo actual:
-          {" "}
-          {saldoHoras}
-          {" "}
-          hs
+          💳 Saldo real (billetera):{" "}
+          {saldoBilletera === undefined
+            ? ""   // 🔥 NO 0, NO CARGA FALSA
+            : `${saldoBilletera} hs`}
         </h3>
       </div>
 
       <div className="panel-horas-wrapper">
-
         <div className="panel-horas-card">
+          <h2>⏰ Registrar horas</h2>
 
-          <h2 className="panel-horas-titulo">
-            ⏰ Registrar horas brindadas
-          </h2>
-
-          <form
-            className="panel-form"
-            onSubmit={handleSubmit}
-          >
-
-            <label>
-              Nombre del alumno
-            </label>
-
+          <form onSubmit={handleSubmit} className="panel-form">
             <input
+              placeholder="Nombre"
               value={alumnoNombre}
-              onChange={(e) =>
-                setAlumnoNombre(
-                  e.target.value
-                )
-              }
+              onChange={(e) => setAlumnoNombre(e.target.value)}
             />
 
-            <label>
-              Apellido del alumno
-            </label>
-
             <input
+              placeholder="Apellido"
               value={alumnoApellido}
-              onChange={(e) =>
-                setAlumnoApellido(
-                  e.target.value
-                )
-              }
+              onChange={(e) => setAlumnoApellido(e.target.value)}
             />
 
-            <label>
-              DNI del alumno
-            </label>
-
             <input
+              placeholder="DNI"
               value={alumnoDni}
-              onChange={(e) =>
-                setAlumnoDni(
-                  e.target.value
-                )
-              }
-              type="number"
+              onChange={(e) => setAlumnoDni(e.target.value)}
             />
 
-            <label>Horas</label>
-
             <input
+              placeholder="Horas"
+              type="number"
               value={horas}
-              onChange={(e) =>
-                setHoras(
-                  e.target.value
-                )
-              }
-              type="number"
+              onChange={(e) => setHoras(e.target.value)}
             />
-
-            <label>Fecha</label>
 
             <input
-              value={fecha}
-              onChange={(e) =>
-                setFecha(
-                  e.target.value
-                )
-              }
               type="date"
+              value={fecha}
+              onChange={(e) => setFecha(e.target.value)}
             />
 
-            <button
-              type="submit"
-              className="agregar-btn"
-            >
+            <button type="submit" className="agregar-btn">
               ➕ Registrar horas
             </button>
-
           </form>
-
         </div>
       </div>
     </>

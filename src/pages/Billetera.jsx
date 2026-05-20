@@ -1,109 +1,63 @@
 import "../stiles/Billetera.css";
 import { useEffect, useState } from "react";
 
-const API_URL =
-  "http://localhost:3000/billetera";
+const API_URL = "http://localhost:3000/billetera";
 
 const Billetera = () => {
+  const [saldo, setSaldo] = useState(null);
 
-  const [saldo, setSaldo] =
-    useState(0);
+  const cargarSaldo = async () => {
+    try {
+      const raw = localStorage.getItem("usuarioLogueado");
+      if (!raw) return;
 
-  // =========================
-  // USUARIO LOGUEADO
-  // =========================
+      const usuario = JSON.parse(raw);
+      if (!usuario?.id) return;
 
-  const usuarioLogueado =
-    JSON.parse(
-      localStorage.getItem(
-        "usuarioLogueado"
-      )
-    );
+      const response = await fetch(
+        `${API_URL}/usuario/${usuario.id}`
+      );
 
-  // =========================
-  // CARGAR SALDO
-  // =========================
+      if (!response.ok) return;
+
+      const data = await response.json();
+
+      setSaldo(Number(data?.saldo));
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   useEffect(() => {
+    cargarSaldo();
 
-    const cargarSaldo =
-      async () => {
+    const actualizar = () => cargarSaldo();
 
-        try {
+    window.addEventListener("horas-actualizadas", actualizar);
 
-          const response =
-            await fetch(
-              `${API_URL}/usuario/${usuarioLogueado.id}`
-            );
-
-          const data =
-            await response.json();
-
-          if (!response.ok) {
-            throw new Error(
-              "No se pudo cargar la billetera"
-            );
-          }
-
-          setSaldo(data.saldo);
-
-        } catch (error) {
-
-          console.error(error);
-        }
-      };
-
-    if (usuarioLogueado?.id) {
-      cargarSaldo();
-    }
-
+    return () =>
+      window.removeEventListener("horas-actualizadas", actualizar);
   }, []);
 
-  // =========================
-  // RENDER
-  // =========================
-
   return (
-
-    <>
-
-      <div className="billetera-container">
-
-        <div className="billetera-card">
-
-          <div className="billetera-header">
-
-            <span className="billetera-icon">
-              ⏰
-            </span>
-
-            <h2>
-              Billetera de Horas
-            </h2>
-
-          </div>
-
-          <div className="billetera-body">
-
-            <p>
-              Saldo disponible
-            </p>
-
-            <div className="billetera-saldo">
-
-              <strong>
-                {saldo} h
-              </strong>
-
-            </div>
-
-          </div>
-
+    <div className="billetera-container">
+      <div className="billetera-card">
+        <div className="billetera-header">
+          <span className="billetera-icon">⏰</span>
+          <h2>Billetera de Horas</h2>
         </div>
 
-      </div>
+        <div className="billetera-body">
+          <p>Saldo disponible</p>
 
-    </>
+          <div className="billetera-saldo">
+            <strong>
+              {saldo !== null ? `${saldo} h` : ""}
+            </strong>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
