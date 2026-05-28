@@ -29,92 +29,69 @@ const Notificaciones = () => {
   const cargarNotificaciones =
     async () => {
 
-    try {
+      try {
 
-      // =========================
-      // LEER USUARIO
-      // =========================
+        const local =
+          localStorage.getItem(
+            "usuarioLogueado"
+          );
 
-      const local =
-        localStorage.getItem(
-          "usuarioLogueado"
+        if (!local) {
+          return;
+        }
+
+        const usuario =
+          JSON.parse(local);
+
+        if (!usuario?.id) {
+          return;
+        }
+
+        const response =
+          await fetch(
+            `${API_URL}/usuario/${usuario.id}`
+          );
+
+        if (!response.ok) {
+
+          throw new Error(
+            "Error al cargar notificaciones"
+          );
+        }
+
+        const data =
+          await response.json();
+
+        const lista =
+          Array.isArray(data)
+            ? data
+            : [];
+
+        setNotificaciones(
+          lista
         );
 
-      if (!local) {
+        const noLeidas =
+          lista.filter(
+            (n) => !n.leida
+          ).length;
 
-        console.log(
-          "NO EXISTE USUARIO"
+        setCantidadNoLeidas(
+          noLeidas
         );
 
-        return;
+      } catch (error) {
+
+        console.error(error);
+
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text:
+            "No se pudieron cargar notificaciones",
+        });
       }
-
-      const usuario =
-        JSON.parse(local);
-
-      console.log(
-        "USUARIO:",
-        usuario
-      );
-
-      if (!usuario?.id) {
-        return;
-      }
-
-      // =========================
-      // FETCH
-      // =========================
-
-      const response =
-        await fetch(
-          `${API_URL}/usuario/${usuario.id}`
-        );
-
-      if (!response.ok) {
-
-        throw new Error(
-          "Error al cargar notificaciones"
-        );
-      }
-
-      const data =
-        await response.json();
-
-      console.log(
-        "NOTIFICACIONES:",
-        data
-      );
-
-      const lista =
-        Array.isArray(data)
-          ? data
-          : [];
-
-      setNotificaciones(
-        lista
-      );
-
-      const noLeidas =
-        lista.filter(
-          (n) => !n.leida
-        ).length;
-
-      setCantidadNoLeidas(
-        noLeidas
-      );
-
-    } catch (error) {
-
-      console.error(error);
-
-      Swal.fire({
-        icon: "error",
-        title: "Error",
-        text:
-          "No se pudieron cargar notificaciones",
-      });
-    }
-  };
+    };
 
   // =========================
   // USE EFFECT
@@ -122,15 +99,38 @@ const Notificaciones = () => {
 
   useEffect(() => {
 
-    const timeout =
-      setTimeout(() => {
+    cargarNotificaciones();
 
+    // 🔥 ESCUCHAR ACTUALIZACIONES
+
+    const actualizar =
+      () => {
         cargarNotificaciones();
+      };
 
-      }, 1000);
+    window.addEventListener(
+      "horas-actualizadas",
+      actualizar
+    );
 
-    return () =>
-      clearTimeout(timeout);
+    // 🔥 AUTO REFRESH
+
+    const interval =
+      setInterval(() => {
+        cargarNotificaciones();
+      }, 4000);
+
+    return () => {
+
+      window.removeEventListener(
+        "horas-actualizadas",
+        actualizar
+      );
+
+      clearInterval(
+        interval
+      );
+    };
 
   }, []);
 
@@ -141,75 +141,71 @@ const Notificaciones = () => {
   const aprobarHoras =
     async (notificacion) => {
 
-    try {
+      try {
 
-      const response =
-        await fetch(
-          `${API_URL}/aprobar/${notificacion.id}`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-          }
+        const response =
+          await fetch(
+            `${API_URL}/aprobar/${notificacion.id}`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type":
+                  "application/json",
+              },
+            }
+          );
+
+        if (!response.ok) {
+
+          throw new Error(
+            "Error al aprobar"
+          );
+        }
+
+        await response.json();
+
+        Swal.fire({
+          icon: "success",
+          title:
+            "Horas aprobadas",
+          timer: 1500,
+          showConfirmButton:
+            false,
+        });
+
+        setNotificaciones(
+          (prev) =>
+            prev.map((n) =>
+              n.id ===
+              notificacion.id
+                ? {
+                    ...n,
+                    aprobada: true,
+                    leida: true,
+                  }
+                : n
+            )
         );
 
-      if (!response.ok) {
-
-        throw new Error(
-          "Error al aprobar"
+        setCantidadNoLeidas(
+          (prev) =>
+            prev > 0
+              ? prev - 1
+              : 0
         );
+
+      } catch (error) {
+
+        console.error(error);
+
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text:
+            "No se pudieron aprobar las horas",
+        });
       }
-
-      await response.json();
-
-      Swal.fire({
-        icon: "success",
-        title:
-          "Horas aprobadas",
-        timer: 1500,
-        showConfirmButton:
-          false,
-      });
-
-      // =========================
-      // ACTUALIZAR
-      // =========================
-
-      setNotificaciones(
-        (prev) =>
-          prev.map((n) =>
-            n.id ===
-            notificacion.id
-              ? {
-                  ...n,
-                  aprobada: true,
-                  leida: true,
-                }
-              : n
-          )
-      );
-
-      setCantidadNoLeidas(
-        (prev) =>
-          prev > 0
-            ? prev - 1
-            : 0
-      );
-
-    } catch (error) {
-
-      console.error(error);
-
-      Swal.fire({
-        icon: "error",
-        title: "Error",
-        text:
-          "No se pudieron aprobar las horas",
-      });
-    }
-  };
+    };
 
   // =========================
   // RENDER
@@ -225,8 +221,6 @@ const Notificaciones = () => {
         "notificaciones-card"
       >
 
-        {/* HEADER */}
-
         <div className=
           "notificaciones-header"
         >
@@ -236,7 +230,7 @@ const Notificaciones = () => {
           >
 
             <h2>
-              Notificaciones
+              🔔 Notificaciones
             </h2>
 
             <div className=
@@ -253,12 +247,10 @@ const Notificaciones = () => {
 
         </div>
 
-        {/* SIN NOTIFICACIONES */}
-
         {notificaciones.length === 0 ? (
 
           <p>
-            No hay notificaciones
+            📭 No hay notificaciones
           </p>
 
         ) : (
@@ -285,7 +277,7 @@ const Notificaciones = () => {
 
                     <strong>
 
-                      {
+                      👤 {
                         notificacion
                           .emisor
                           ?.nombre ||
@@ -298,7 +290,7 @@ const Notificaciones = () => {
 
                   <p>
 
-                    {
+                    🕒 {
                       notificacion.mensaje
                     }
 
@@ -327,7 +319,7 @@ const Notificaciones = () => {
                       }
                     >
 
-                      Aprobar horas
+                      ✔️ Aprobar horas
 
                     </button>
 
@@ -341,7 +333,7 @@ const Notificaciones = () => {
               "notificaciones-final"
             >
 
-              Total de notificaciones:
+              📌 Total de notificaciones:
               {" "}
               {
                 notificaciones.length
