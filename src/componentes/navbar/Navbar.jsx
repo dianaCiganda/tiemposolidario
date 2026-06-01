@@ -87,13 +87,14 @@ const Navbar = () => {
 
         const noLeidas =
           lista.filter(
-            (n) => !n.leida
+            (n) =>
+              !n.leida &&
+              !n.aprobada
           );
 
         setCantidadNotificaciones(
           noLeidas.length
         );
-
       } catch (error) {
 
         console.error(
@@ -154,11 +155,10 @@ const Navbar = () => {
   return (
 
     <nav
-      className={`navbar ${
-        menuAbierto
+      className={`navbar ${menuAbierto
           ? "active"
           : ""
-      }`}
+        }`}
     >
 
       {/* LOGO */}
@@ -170,7 +170,7 @@ const Navbar = () => {
         <Link
           to="/"
           className=
-            "navbar-link"
+          "navbar-link"
 
           onClick={
             cerrarMenu
@@ -190,11 +190,10 @@ const Navbar = () => {
       {/* LINKS */}
 
       <ul
-        className={`navbar-links ${
-          menuAbierto
+        className={`navbar-links ${menuAbierto
             ? "show"
             : ""
-        }`}
+          }`}
       >
 
         <li>
@@ -202,7 +201,7 @@ const Navbar = () => {
           <Link
             to="/miperfil"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -220,7 +219,7 @@ const Navbar = () => {
           <Link
             to="/matcheo"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -238,7 +237,7 @@ const Navbar = () => {
           <Link
             to="/panelhoras"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -256,7 +255,7 @@ const Navbar = () => {
           <Link
             to="/billetera"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -274,7 +273,7 @@ const Navbar = () => {
           <Link
             to="/mensaje"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -296,7 +295,7 @@ const Navbar = () => {
           <Link
             to="/notificaciones"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -308,17 +307,17 @@ const Navbar = () => {
             {cantidadNotificaciones >
               0 && (
 
-              <span className=
-                "notificacion-dot"
-              >
+                <span className=
+                  "notificacion-dot"
+                >
 
-                {
-                  cantidadNotificaciones
-                }
+                  {
+                    cantidadNotificaciones
+                  }
 
-              </span>
+                </span>
 
-            )}
+              )}
 
           </Link>
 
@@ -329,7 +328,7 @@ const Navbar = () => {
           <Link
             to="/"
             className=
-              "navbar-link"
+            "navbar-link"
 
             onClick={
               cerrarMenu
@@ -348,7 +347,7 @@ const Navbar = () => {
 
       <div
         className=
-          "menu-toggle"
+        "menu-toggle"
 
         onClick={
           toggleMenu
@@ -356,27 +355,24 @@ const Navbar = () => {
       >
 
         <div
-          className={`bar ${
-            menuAbierto
+          className={`bar ${menuAbierto
               ? "open"
               : ""
-          }`}
+            }`}
         ></div>
 
         <div
-          className={`bar ${
-            menuAbierto
+          className={`bar ${menuAbierto
               ? "open"
               : ""
-          }`}
+            }`}
         ></div>
 
         <div
-          className={`bar ${
-            menuAbierto
+          className={`bar ${menuAbierto
               ? "open"
               : ""
-          }`}
+            }`}
         ></div>
 
       </div>

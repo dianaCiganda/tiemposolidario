@@ -49,3 +49,5 @@ npm run dev
 
 
 https://github.com/dianaCiganda/tiemposolidario.git
+ //utilizamos la pagina xilex para diseñar y nos tiro css puro
+ 

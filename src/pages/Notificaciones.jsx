@@ -26,7 +26,88 @@ const Notificaciones = () => {
   // CARGAR NOTIFICACIONES
   // =========================
 
-  const cargarNotificaciones =
+  const aprobarHoras =
+  async (notificacion) => {
+
+    try {
+
+      const response =
+        await fetch(
+          `${API_URL}/aprobar/${notificacion.id}`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+          }
+        );
+
+      if (!response.ok) {
+
+        throw new Error(
+          "Error al aprobar"
+        );
+      }
+
+      await response.json();
+
+      const nuevasNotificaciones =
+        notificaciones.map(
+          (n) =>
+            n.id ===
+            notificacion.id
+              ? {
+                  ...n,
+                  aprobada: true,
+                  leida: true,
+                }
+              : n
+        );
+
+      setNotificaciones(
+        nuevasNotificaciones
+      );
+
+      const cantidad =
+        nuevasNotificaciones.filter(
+          (n) =>
+            !n.leida &&
+            !n.aprobada
+        ).length;
+
+      setCantidadNoLeidas(
+        cantidad
+      );
+
+      window.dispatchEvent(
+        new Event(
+          "notificaciones-actualizadas"
+        )
+      );
+
+      Swal.fire({
+        icon: "success",
+        title:
+          "Horas aprobadas",
+        timer: 1500,
+        showConfirmButton:
+          false,
+      });
+
+    } catch (error) {
+
+      console.error(error);
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text:
+          "No se pudieron aprobar las horas",
+      });
+    }
+  };
+const cargarNotificaciones =
     async () => {
 
       try {
@@ -133,79 +214,6 @@ const Notificaciones = () => {
     };
 
   }, []);
-
-  // =========================
-  // APROBAR HORAS
-  // =========================
-
-  const aprobarHoras =
-    async (notificacion) => {
-
-      try {
-
-        const response =
-          await fetch(
-            `${API_URL}/aprobar/${notificacion.id}`,
-            {
-              method: "PUT",
-              headers: {
-                "Content-Type":
-                  "application/json",
-              },
-            }
-          );
-
-        if (!response.ok) {
-
-          throw new Error(
-            "Error al aprobar"
-          );
-        }
-
-        await response.json();
-
-        Swal.fire({
-          icon: "success",
-          title:
-            "Horas aprobadas",
-          timer: 1500,
-          showConfirmButton:
-            false,
-        });
-
-        setNotificaciones(
-          (prev) =>
-            prev.map((n) =>
-              n.id ===
-              notificacion.id
-                ? {
-                    ...n,
-                    aprobada: true,
-                    leida: true,
-                  }
-                : n
-            )
-        );
-
-        setCantidadNoLeidas(
-          (prev) =>
-            prev > 0
-              ? prev - 1
-              : 0
-        );
-
-      } catch (error) {
-
-        console.error(error);
-
-        Swal.fire({
-          icon: "error",
-          title: "Error",
-          text:
-            "No se pudieron aprobar las horas",
-        });
-      }
-    };
 
   // =========================
   // RENDER
