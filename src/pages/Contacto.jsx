@@ -3,7 +3,7 @@ import Swal from "sweetalert2";
 import "../stiles/Contacto.css";
 
 const Contacto = () => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({ //formdata te guarda las propiedades del form, es un objeto que tiene las propiedades 
     //formulario en forma de objeto con los siguientes campos en vacio
     nombre: "",
     correo: "",
@@ -15,13 +15,13 @@ const Contacto = () => {
     if (datosGuardados) {
       setFormData(datosGuardados);}//actualiza datos guardados
   }, []);
- 
+
   useEffect(() => {//guarda el formulario actualizado en la localStorage
     localStorage.setItem("contactoForm", JSON.stringify(formData));
-  }, [formData]);
+  }, [formData]); // el usse se va a cargar las veces que se cargue y no refrescar la pagina constantemente
   const handleChange = (e) => {//actualiza el formulario en memoria. Va cambiando a medida que ingresamos datos.
     setFormData({
-      ...formData,
+      ...formData, //los 3 puntos agrega el nombre, correo, mensaje
       [e.target.name]: e.target.value,
     });//e.target.name (nombre, correo, mensaje), el value es el valor que va tomando el imput
     console.log(formData);
@@ -29,7 +29,7 @@ const Contacto = () => {
   };
   const handleSubmit = (e) => {//funcion manejadora para enviar
     e.preventDefault();//evita que se refresque la pag al enviar
-   
+  
     if (!formData.nombre || !formData.correo || !formData.mensaje) {
       Swal.fire({
         icon: "warning",
@@ -38,7 +38,7 @@ const Contacto = () => {
       });
       return;
     }
-   
+  
     Swal.fire({
       icon: "success",
       title: "Mensaje enviado",
