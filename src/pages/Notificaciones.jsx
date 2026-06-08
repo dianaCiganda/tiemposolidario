@@ -22,92 +22,107 @@ const Notificaciones = () => {
     setCantidadNoLeidas,
   ] = useState(0);
 
+  const token =
+    localStorage.getItem(
+      "token"
+    );
+
+  const authHeaders = {
+    Authorization:
+      `Bearer ${token}`,
+    "Content-Type":
+      "application/json",
+  };
+
+  // =========================
+  // APROBAR HORAS
+  // =========================
+
+  const aprobarHoras =
+    async (notificacion) => {
+
+      try {
+
+        const response =
+          await fetch(
+            `${API_URL}/aprobar/${notificacion.id}`,
+            {
+              method: "PUT",
+              headers:
+                authHeaders,
+            }
+          );
+
+        if (!response.ok) {
+
+          throw new Error(
+            "Error al aprobar"
+          );
+        }
+
+        await response.json();
+
+        const nuevasNotificaciones =
+          notificaciones.map(
+            (n) =>
+              n.id ===
+              notificacion.id
+                ? {
+                    ...n,
+                    aprobada: true,
+                    leida: true,
+                  }
+                : n
+          );
+
+        setNotificaciones(
+          nuevasNotificaciones
+        );
+
+        const cantidad =
+          nuevasNotificaciones.filter(
+            (n) =>
+              !n.leida &&
+              !n.aprobada
+          ).length;
+
+        setCantidadNoLeidas(
+          cantidad
+        );
+
+        window.dispatchEvent(
+          new Event(
+            "notificaciones-actualizadas"
+          )
+        );
+
+        Swal.fire({
+          icon: "success",
+          title:
+            "Horas aprobadas",
+          timer: 1500,
+          showConfirmButton:
+            false,
+        });
+
+      } catch (error) {
+
+        console.error(error);
+
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text:
+            "No se pudieron aprobar las horas",
+        });
+      }
+    };
+
   // =========================
   // CARGAR NOTIFICACIONES
   // =========================
 
-  const aprobarHoras =
-  async (notificacion) => {
-
-    try {
-
-      const response =
-        await fetch(
-          `${API_URL}/aprobar/${notificacion.id}`,
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-          }
-        );
-
-      if (!response.ok) {
-
-        throw new Error(
-          "Error al aprobar"
-        );
-      }
-
-      await response.json();
-
-      const nuevasNotificaciones =
-        notificaciones.map(
-          (n) =>
-            n.id ===
-            notificacion.id
-              ? {
-                  ...n,
-                  aprobada: true,
-                  leida: true,
-                }
-              : n
-        );
-
-      setNotificaciones(
-        nuevasNotificaciones
-      );
-
-      const cantidad =
-        nuevasNotificaciones.filter(
-          (n) =>
-            !n.leida &&
-            !n.aprobada
-        ).length;
-
-      setCantidadNoLeidas(
-        cantidad
-      );
-
-      window.dispatchEvent(
-        new Event(
-          "notificaciones-actualizadas"
-        )
-      );
-
-      Swal.fire({
-        icon: "success",
-        title:
-          "Horas aprobadas",
-        timer: 1500,
-        showConfirmButton:
-          false,
-      });
-
-    } catch (error) {
-
-      console.error(error);
-
-      Swal.fire({
-        icon: "error",
-        title: "Error",
-        text:
-          "No se pudieron aprobar las horas",
-      });
-    }
-  };
-const cargarNotificaciones =
+  const cargarNotificaciones =
     async () => {
 
       try {
@@ -130,10 +145,23 @@ const cargarNotificaciones =
 
         const response =
           await fetch(
-            `${API_URL}/usuario/${usuario.id}`
+            `${API_URL}/usuario/${usuario.id}`,
+            {
+              headers:
+                authHeaders,
+            }
           );
 
         if (!response.ok) {
+
+          if (
+            response.status === 401
+          ) {
+
+            throw new Error(
+              "Sesión vencida"
+            );
+          }
 
           throw new Error(
             "Error al cargar notificaciones"
@@ -169,6 +197,7 @@ const cargarNotificaciones =
           icon: "error",
           title: "Error",
           text:
+            error.message ||
             "No se pudieron cargar notificaciones",
         });
       }
@@ -182,8 +211,6 @@ const cargarNotificaciones =
 
     cargarNotificaciones();
 
-    // 🔥 ESCUCHAR ACTUALIZACIONES
-
     const actualizar =
       () => {
         cargarNotificaciones();
@@ -194,7 +221,10 @@ const cargarNotificaciones =
       actualizar
     );
 
-    // 🔥 AUTO REFRESH
+    window.addEventListener(
+      "notificaciones-actualizadas",
+      actualizar
+    );
 
     const interval =
       setInterval(() => {
@@ -205,6 +235,11 @@ const cargarNotificaciones =
 
       window.removeEventListener(
         "horas-actualizadas",
+        actualizar
+      );
+
+      window.removeEventListener(
+        "notificaciones-actualizadas",
         actualizar
       );
 
@@ -221,28 +256,33 @@ const cargarNotificaciones =
 
   return (
 
-    <div className=
-      "notificaciones-container"
+    <div
+      className=
+        "notificaciones-container"
     >
 
-      <div className=
-        "notificaciones-card"
+      <div
+        className=
+          "notificaciones-card"
       >
 
-        <div className=
-          "notificaciones-header"
+        <div
+          className=
+            "notificaciones-header"
         >
 
-          <div className=
-            "header-flex"
+          <div
+            className=
+              "header-flex"
           >
 
             <h2>
               🔔 Notificaciones
             </h2>
 
-            <div className=
-              "contador-notificaciones"
+            <div
+              className=
+                "contador-notificaciones"
             >
 
               {
@@ -264,6 +304,7 @@ const cargarNotificaciones =
         ) : (
 
           <>
+
             {notificaciones.map(
               (
                 notificacion
@@ -306,8 +347,9 @@ const cargarNotificaciones =
 
                   {notificacion.aprobada ? (
 
-                    <span className=
-                      "aprobada"
+                    <span
+                      className=
+                        "aprobada"
                     >
 
                       ✅ Horas aprobadas
@@ -337,8 +379,9 @@ const cargarNotificaciones =
               )
             )}
 
-            <p className=
-              "notificaciones-final"
+            <p
+              className=
+                "notificaciones-final"
             >
 
               📌 Total de notificaciones:
@@ -348,7 +391,9 @@ const cargarNotificaciones =
               }
 
             </p>
+
           </>
+
         )}
 
       </div>

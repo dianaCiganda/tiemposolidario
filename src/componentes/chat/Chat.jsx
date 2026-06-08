@@ -7,114 +7,227 @@ const ChatModal = ({ usuario, cerrar }) => {
     localStorage.getItem("usuarioLogueado")
   );
 
-  const [texto, setTexto] = useState("");
-  const [mensajes, setMensajes] = useState([]);
+  const token =
+    localStorage.getItem("token");
+
+  const [texto, setTexto] =
+    useState("");
+
+  const [mensajes, setMensajes] =
+    useState([]);
+
   const ref = useRef();
 
   useEffect(() => {
+
     if (!usuario) return;
+
     cargar();
+
   }, [usuario]);
 
   const cargar = async () => {
+
     if (!usuario) return;
 
     try {
+
       const res = await fetch(
-        `http://localhost:3000/mensajes/${usuarioLogueado.id}`
+        `http://localhost:3000/mensajes/${usuarioLogueado.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
-      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(
+          await res.text()
+        );
+      }
 
-      const filtrados = data.filter((m) =>
-        (m.emisor.id === usuarioLogueado.id &&
-          m.receptor.id === usuario.id) ||
-        (m.emisor.id === usuario.id &&
-          m.receptor.id === usuarioLogueado.id)
+      const data =
+        await res.json();
+
+      const filtrados =
+        data.filter(
+          (m) =>
+            (
+              m.emisor.id ===
+                usuarioLogueado.id &&
+              m.receptor.id ===
+                usuario.id
+            ) ||
+            (
+              m.emisor.id ===
+                usuario.id &&
+              m.receptor.id ===
+                usuarioLogueado.id
+            )
+        );
+
+      const ordenados =
+        filtrados.sort(
+          (a, b) =>
+            new Date(a.fecha) -
+            new Date(b.fecha)
+        );
+
+      setMensajes(
+        ordenados
       );
-
-      // 🔥 ORDEN CORRECTO (viejo -> nuevo)
-      const ordenados = filtrados.sort(
-        (a, b) => new Date(a.fecha) - new Date(b.fecha)
-      );
-
-      setMensajes(ordenados);
 
       setTimeout(() => {
+
         if (ref.current) {
-          ref.current.scrollTop = ref.current.scrollHeight;
+
+          ref.current.scrollTop =
+            ref.current.scrollHeight;
         }
+
       }, 50);
 
     } catch (err) {
-      console.error(err);
+
+      console.error(
+        "Error cargando mensajes:",
+        err
+      );
     }
   };
 
   const enviar = async () => {
+
     if (!texto.trim()) return;
 
-    await fetch("http://localhost:3000/mensajes", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        emisorId: usuarioLogueado.id,
-        receptorId: usuario.id,
-        mensaje: texto,
-      }),
-    });
+    try {
 
-    setTexto("");
-    cargar();
+      const response =
+        await fetch(
+          "http://localhost:3000/mensajes",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type":
+                "application/json",
+              Authorization:
+                `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              emisorId:
+                usuarioLogueado.id,
+              receptorId:
+                usuario.id,
+              mensaje: texto,
+            }),
+          }
+        );
+
+      if (!response.ok) {
+
+        throw new Error(
+          await response.text()
+        );
+      }
+
+      setTexto("");
+
+      await cargar();
+
+    } catch (error) {
+
+      console.error(
+        "Error enviando mensaje:",
+        error
+      );
+    }
   };
 
   if (!usuario) return null;
 
   return (
+
     <div className="chat-overlay">
+
       <div className="chat-box">
 
         <div className="chat-header">
+
           <div className="chat-user-info">
+
             <img
-              src={usuario.foto || "https://i.imgur.com/Xrl7lYV.png"}
+              src={
+                usuario.foto ||
+                "https://i.imgur.com/Xrl7lYV.png"
+              }
               className="chat-user-img"
               alt="foto"
             />
-            <span>{usuario.nombre}</span>
+
+            <span>
+              {usuario.nombre}
+            </span>
+
           </div>
 
-          <button className="chat-close" onClick={cerrar}>
+          <button
+            className="chat-close"
+            onClick={cerrar}
+          >
             ×
           </button>
+
         </div>
 
-        <div className="chat-body" ref={ref}>
-          {mensajes.map((m, i) => (
-            <div
-              key={i}
-              className={`chat-msg ${
-                m.emisor.id === usuarioLogueado.id ? "yo" : "otro"
-              }`}
-            >
-              {m.mensaje}
-            </div>
-          ))}
+        <div
+          className="chat-body"
+          ref={ref}
+        >
+
+          {mensajes.map(
+            (m, i) => (
+
+              <div
+                key={i}
+                className={`chat-msg ${
+                  m.emisor.id ===
+                  usuarioLogueado.id
+                    ? "yo"
+                    : "otro"
+                }`}
+              >
+
+                {m.mensaje}
+
+              </div>
+            )
+          )}
+
         </div>
 
         <div className="chat-input-area">
+
           <input
             value={texto}
-            onChange={(e) => setTexto(e.target.value)}
+            onChange={(e) =>
+              setTexto(
+                e.target.value
+              )
+            }
             placeholder="Escribí un mensaje..."
           />
 
-          <button onClick={enviar}>Enviar</button>
+          <button
+            onClick={enviar}
+          >
+            Enviar
+          </button>
+
         </div>
 
       </div>
+
     </div>
   );
 };

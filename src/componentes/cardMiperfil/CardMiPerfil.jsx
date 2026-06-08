@@ -6,27 +6,21 @@ const API_URL = "http://localhost:3000/cursos";
 
 const CardMiPerfil = ({ usuario }) => {
 
-  // =========================
-  // VALIDACIÓN
-  // =========================
-
   if (!usuario) return null;
-
-  // =========================
-  // STATES
-  // =========================
 
   const [cursos, setCursos] = useState([]);
   const [nuevoCurso, setNuevoCurso] = useState("");
 
-  // =========================
-  // CARGAR CURSOS
-  // =========================
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
+
     if (usuario.cursos) {
+
       setCursos(usuario.cursos);
+
     }
+
   }, [usuario]);
 
   // =========================
@@ -54,6 +48,7 @@ const CardMiPerfil = ({ usuario }) => {
           method: "POST",
 
           headers: {
+            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
 
@@ -70,14 +65,21 @@ const CardMiPerfil = ({ usuario }) => {
       const data = await response.json();
 
       if (!response.ok) {
+
         throw new Error(
           data.message || "Error al agregar curso"
         );
+
       }
 
-      setCursos([
-        ...cursos,
-        ...data,
+      const cursosNuevos =
+        Array.isArray(data)
+          ? data
+          : [data];
+
+      setCursos((prev) => [
+        ...prev,
+        ...cursosNuevos,
       ]);
 
       setNuevoCurso("");
@@ -94,6 +96,7 @@ const CardMiPerfil = ({ usuario }) => {
         title: "Error",
         text: error.message,
       });
+
     }
   };
 
@@ -105,15 +108,10 @@ const CardMiPerfil = ({ usuario }) => {
 
     const result = await Swal.fire({
       title: "Editar curso",
-
       input: "text",
-
       inputValue: curso.nombre_curso,
-
       showCancelButton: true,
-
       confirmButtonText: "Guardar",
-
       cancelButtonText: "Cancelar",
     });
 
@@ -140,6 +138,7 @@ const CardMiPerfil = ({ usuario }) => {
           method: "PUT",
 
           headers: {
+            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
 
@@ -152,9 +151,11 @@ const CardMiPerfil = ({ usuario }) => {
       const data = await response.json();
 
       if (!response.ok) {
+
         throw new Error(
           data.message || "Error al editar"
         );
+
       }
 
       const nuevosCursos =
@@ -178,6 +179,7 @@ const CardMiPerfil = ({ usuario }) => {
         title: "Error",
         text: error.message,
       });
+
     }
   };
 
@@ -191,10 +193,8 @@ const CardMiPerfil = ({ usuario }) => {
 
       Swal.fire({
         icon: "warning",
-
         title:
           "No puedes eliminar todos los cursos",
-
         text:
           "Debes dejar al menos uno.",
       });
@@ -204,18 +204,12 @@ const CardMiPerfil = ({ usuario }) => {
 
     const result = await Swal.fire({
       title: "¿Eliminar curso?",
-
       text:
         "Esta acción no se puede revertir.",
-
       icon: "warning",
-
       showCancelButton: true,
-
       confirmButtonColor: "#d33",
-
       confirmButtonText: "Eliminar",
-
       cancelButtonText: "Cancelar",
     });
 
@@ -227,6 +221,10 @@ const CardMiPerfil = ({ usuario }) => {
         `${API_URL}/${curso.id}`,
         {
           method: "DELETE",
+
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
@@ -260,12 +258,9 @@ const CardMiPerfil = ({ usuario }) => {
         title: "Error",
         text: error.message,
       });
+
     }
   };
-
-  // =========================
-  // RENDER
-  // =========================
 
   return (
 
@@ -300,9 +295,7 @@ const CardMiPerfil = ({ usuario }) => {
 
       <div className="perfil-acerca">
 
-        <h3>
-          Acerca de mí
-        </h3>
+        <h3>Acerca de mí</h3>
 
         <p className="descripcion">
 
@@ -383,6 +376,7 @@ const CardMiPerfil = ({ usuario }) => {
                 </div>
 
               </div>
+
             ))
 
           ) : (
