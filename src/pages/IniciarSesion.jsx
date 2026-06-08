@@ -20,7 +20,7 @@ function InicioSesion({ setIsLoggedIn }) {
 
       const response =
         await fetch(
-          "http://localhost:3000/usuarios/login",
+          "http://localhost:3000/auth/login",
           {
             method: "POST",
             headers: {
@@ -42,20 +42,18 @@ function InicioSesion({ setIsLoggedIn }) {
         throw new Error(errorText);
       }
 
-      const usuario =
-        await response.json();
+      const data =
+  await response.json();
 
-      console.log(
-        "USUARIO LOGIN:",
-        usuario
-      );
+localStorage.setItem(
+  "token",
+  data.access_token
+);
 
-      // 🔥 GUARDA EL USUARIO REAL
-
-      localStorage.setItem(
-        "usuarioLogueado",
-        JSON.stringify(usuario)
-      );
+localStorage.setItem(
+  "usuarioLogueado",
+  JSON.stringify(data.usuario)
+);
 
       setIsLoggedIn(true);
 
@@ -82,33 +80,33 @@ function InicioSesion({ setIsLoggedIn }) {
 
   return (
 
- <form
-  className="form-login"
-  onSubmit={handleLogin}
->
+    <form
+      className="form-login"
+      onSubmit={handleLogin}
+    >
 
-  <h2>Inicia sesión</h2>
+      <h2>Inicia sesión</h2>
 
-  <input
-    type="email"
-    name="correo"
-    placeholder="Correo"
-  />
+      <input
+        type="email"
+        name="correo"
+        placeholder="Correo"
+      />
 
-  <input
-    type="password"
-    name="contrasenia"
-    placeholder="Contraseña"
-  />
+      <input
+        type="password"
+        name="contrasenia"
+        placeholder="Contraseña"
+      />
 
-  <button
-    type="submit"
-    className="boton-secundario"
-  >
-    Ingresar
-  </button>
+      <button
+        type="submit"
+        className="boton-secundario"
+      >
+        Ingresar
+      </button>
 
-</form>
+    </form>
   );
 }
 
