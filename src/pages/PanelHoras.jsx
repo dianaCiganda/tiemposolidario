@@ -11,17 +11,6 @@ const PanelHoras = ({
   dniActual,
 }) => {
 
-  if (!dniActual) {
-
-    return (
-
-      <div className="error-dni">
-
-        ⚠️ Error: No se recibió el DNI del usuario actual.
-
-      </div>
-    );
-  }
 
   const [
     alumnoNombre,
@@ -70,6 +59,18 @@ const PanelHoras = ({
       )
     );
 
+  const token =
+    localStorage.getItem(
+      "token"
+    );
+
+  const authHeaders = {
+    Authorization:
+      `Bearer ${token}`,
+    "Content-Type":
+      "application/json",
+  };
+
   // =========================
   // HORAS
   // =========================
@@ -83,7 +84,11 @@ const PanelHoras = ({
 
         const response =
           await fetch(
-            `http://localhost:3000/registro-horas/${usuario.id}`
+            `http://localhost:3000/registro-horas/${usuario.id}`,
+            {
+              headers:
+                authHeaders,
+            }
           );
 
         if (!response.ok) {
@@ -124,7 +129,11 @@ const PanelHoras = ({
 
         const response =
           await fetch(
-            `http://localhost:3000/billetera/usuario/${usuario.id}`
+            `http://localhost:3000/billetera/usuario/${usuario.id}`,
+            {
+              headers:
+                authHeaders,
+            }
           );
 
         if (!response.ok) return;
@@ -191,7 +200,11 @@ const PanelHoras = ({
 
         const responseUsuario =
           await fetch(
-            `http://localhost:3000/usuarios/dni/${alumnoDni}`
+            `http://localhost:3000/usuarios/dni/${alumnoDni}`,
+            {
+              headers:
+                authHeaders,
+            }
           );
 
         if (!responseUsuario.ok) {
@@ -210,10 +223,8 @@ const PanelHoras = ({
             {
               method: "POST",
 
-              headers: {
-                "Content-Type":
-                  "application/json",
-              },
+              headers:
+                authHeaders,
 
               body: JSON.stringify({
 
@@ -244,8 +255,6 @@ const PanelHoras = ({
 
         await obtenerHoras();
         await obtenerBilletera();
-
-        // 🔥 ACTUALIZAR TODO
 
         window.dispatchEvent(
           new Event(
@@ -285,9 +294,7 @@ const PanelHoras = ({
   return (
     <>
 
-      <div className=
-        "saldo-horas-box"
-      >
+      <div className="saldo-horas-box">
 
         <h3>
 
@@ -295,23 +302,16 @@ const PanelHoras = ({
 
           {saldoBilletera ===
           undefined
-
             ? ""
-
-            : `${saldoBilletera} hs`
-          }
+            : `${saldoBilletera} hs`}
 
         </h3>
 
       </div>
 
-      <div className=
-        "panel-horas-wrapper"
-      >
+      <div className="panel-horas-wrapper">
 
-        <div className=
-          "panel-horas-card"
-        >
+        <div className="panel-horas-card">
 
           <h2>
 
@@ -323,19 +323,14 @@ const PanelHoras = ({
             onSubmit={
               handleSubmit
             }
-
-            className=
-              "panel-form"
+            className="panel-form"
           >
 
             <input
-              placeholder=
-                "Nombre"
-
+              placeholder="Nombre"
               value={
                 alumnoNombre
               }
-
               onChange={(e) =>
                 setAlumnoNombre(
                   e.target.value
@@ -344,13 +339,10 @@ const PanelHoras = ({
             />
 
             <input
-              placeholder=
-                "Apellido"
-
+              placeholder="Apellido"
               value={
                 alumnoApellido
               }
-
               onChange={(e) =>
                 setAlumnoApellido(
                   e.target.value
@@ -360,11 +352,9 @@ const PanelHoras = ({
 
             <input
               placeholder="DNI"
-
               value={
                 alumnoDni
               }
-
               onChange={(e) =>
                 setAlumnoDni(
                   e.target.value
@@ -373,15 +363,11 @@ const PanelHoras = ({
             />
 
             <input
-              placeholder=
-                "Horas"
-
+              placeholder="Horas"
               type="number"
-
               value={
                 horas
               }
-
               onChange={(e) =>
                 setHoras(
                   e.target.value
@@ -391,11 +377,9 @@ const PanelHoras = ({
 
             <input
               type="date"
-
               value={
                 fecha
               }
-
               onChange={(e) =>
                 setFecha(
                   e.target.value
@@ -405,9 +389,7 @@ const PanelHoras = ({
 
             <button
               type="submit"
-
-              className=
-                "agregar-btn"
+              className="agregar-btn"
             >
 
               ➕ Registrar horas

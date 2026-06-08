@@ -26,10 +26,6 @@ const Navbar = () => {
     setCantidadNotificaciones,
   ] = useState(0);
 
-  // =========================
-  // MENU
-  // =========================
-
   const toggleMenu = () =>
     setMenuAbierto(
       !menuAbierto
@@ -37,10 +33,6 @@ const Navbar = () => {
 
   const cerrarMenu = () =>
     setMenuAbierto(false);
-
-  // =========================
-  // CARGAR NOTIFICACIONES
-  // =========================
 
   const cargarNotificaciones =
     async () => {
@@ -52,7 +44,12 @@ const Navbar = () => {
             "usuarioLogueado"
           );
 
-        if (!local) {
+        const token =
+          localStorage.getItem(
+            "token"
+          );
+
+        if (!local || !token) {
           return;
         }
 
@@ -65,14 +62,25 @@ const Navbar = () => {
 
         const response =
           await fetch(
-            `${API_URL}/usuario/${usuario.id}`
+            `${API_URL}/usuario/${usuario.id}`,
+            {
+              headers: {
+                Authorization:
+                  `Bearer ${token}`,
+                "Content-Type":
+                  "application/json",
+              },
+            }
           );
 
         if (!response.ok) {
 
-          throw new Error(
-            "Error al cargar notificaciones"
+          console.error(
+            "Error:",
+            response.status
           );
+
+          return;
         }
 
         const data =
@@ -82,8 +90,6 @@ const Navbar = () => {
           Array.isArray(data)
             ? data
             : [];
-
-        // 🔥 SOLO NO LEÍDAS
 
         const noLeidas =
           lista.filter(
@@ -95,6 +101,7 @@ const Navbar = () => {
         setCantidadNotificaciones(
           noLeidas.length
         );
+
       } catch (error) {
 
         console.error(
@@ -104,28 +111,26 @@ const Navbar = () => {
       }
     };
 
-  // =========================
-  // EFFECT
-  // =========================
-
   useEffect(() => {
 
     cargarNotificaciones();
 
-    // 🔥 EVENTO PERSONALIZADO
+    const actualizar =
+      () => {
 
-    const actualizar = () => {
+        cargarNotificaciones();
 
-      cargarNotificaciones();
-
-    };
+      };
 
     window.addEventListener(
       "notificaciones-actualizadas",
       actualizar
     );
 
-    // 🔥 ACTUALIZAR CADA 5 SEGUNDOS
+    window.addEventListener(
+      "horas-actualizadas",
+      actualizar
+    );
 
     const intervalo =
       setInterval(() => {
@@ -141,6 +146,11 @@ const Navbar = () => {
         actualizar
       );
 
+      window.removeEventListener(
+        "horas-actualizadas",
+        actualizar
+      );
+
       clearInterval(
         intervalo
       );
@@ -148,33 +158,36 @@ const Navbar = () => {
 
   }, []);
 
-  // =========================
-  // RENDER
-  // =========================
+  const cerrarSesion =
+    () => {
+
+      localStorage.removeItem(
+        "token"
+      );
+
+      localStorage.removeItem(
+        "usuarioLogueado"
+      );
+
+      cerrarMenu();
+    };
 
   return (
 
     <nav
-      className={`navbar ${menuAbierto
+      className={`navbar ${
+        menuAbierto
           ? "active"
           : ""
-        }`}
+      }`}
     >
 
-      {/* LOGO */}
-
-      <div className=
-        "navbar-logo"
-      >
+      <div className="navbar-logo">
 
         <Link
           to="/"
-          className=
-          "navbar-link"
-
-          onClick={
-            cerrarMenu
-          }
+          className="navbar-link"
+          onClick={cerrarMenu}
         >
 
           <img
@@ -187,25 +200,20 @@ const Navbar = () => {
 
       </div>
 
-      {/* LINKS */}
-
       <ul
-        className={`navbar-links ${menuAbierto
+        className={`navbar-links ${
+          menuAbierto
             ? "show"
             : ""
-          }`}
+        }`}
       >
 
         <li>
 
           <Link
             to="/miperfil"
-            className=
-            "navbar-link"
-
-            onClick={
-              cerrarMenu
-            }
+            className="navbar-link"
+            onClick={cerrarMenu}
           >
 
             Mi Perfil
@@ -218,12 +226,8 @@ const Navbar = () => {
 
           <Link
             to="/matcheo"
-            className=
-            "navbar-link"
-
-            onClick={
-              cerrarMenu
-            }
+            className="navbar-link"
+            onClick={cerrarMenu}
           >
 
             Matchear
@@ -236,12 +240,8 @@ const Navbar = () => {
 
           <Link
             to="/panelhoras"
-            className=
-            "navbar-link"
-
-            onClick={
-              cerrarMenu
-            }
+            className="navbar-link"
+            onClick={cerrarMenu}
           >
 
             Panel Horas
@@ -254,12 +254,8 @@ const Navbar = () => {
 
           <Link
             to="/billetera"
-            className=
-            "navbar-link"
-
-            onClick={
-              cerrarMenu
-            }
+            className="navbar-link"
+            onClick={cerrarMenu}
           >
 
             Billetera
@@ -272,12 +268,8 @@ const Navbar = () => {
 
           <Link
             to="/mensaje"
-            className=
-            "navbar-link"
-
-            onClick={
-              cerrarMenu
-            }
+            className="navbar-link"
+            onClick={cerrarMenu}
           >
 
             Mensajes
@@ -286,20 +278,12 @@ const Navbar = () => {
 
         </li>
 
-        {/* 🔥 NOTIFICACIONES */}
-
-        <li className=
-          "notificacion-li"
-        >
+        <li className="notificacion-li">
 
           <Link
             to="/notificaciones"
-            className=
-            "navbar-link"
-
-            onClick={
-              cerrarMenu
-            }
+            className="navbar-link"
+            onClick={cerrarMenu}
           >
 
             🔔 Notificaciones
@@ -307,17 +291,17 @@ const Navbar = () => {
             {cantidadNotificaciones >
               0 && (
 
-                <span className=
-                  "notificacion-dot"
-                >
+              <span
+                className="notificacion-dot"
+              >
 
-                  {
-                    cantidadNotificaciones
-                  }
+                {
+                  cantidadNotificaciones
+                }
 
-                </span>
+              </span>
 
-              )}
+            )}
 
           </Link>
 
@@ -327,11 +311,9 @@ const Navbar = () => {
 
           <Link
             to="/"
-            className=
-            "navbar-link"
-
+            className="navbar-link"
             onClick={
-              cerrarMenu
+              cerrarSesion
             }
           >
 
@@ -343,36 +325,35 @@ const Navbar = () => {
 
       </ul>
 
-      {/* MENU MOBILE */}
-
       <div
-        className=
-        "menu-toggle"
-
+        className="menu-toggle"
         onClick={
           toggleMenu
         }
       >
 
         <div
-          className={`bar ${menuAbierto
+          className={`bar ${
+            menuAbierto
               ? "open"
               : ""
-            }`}
+          }`}
         ></div>
 
         <div
-          className={`bar ${menuAbierto
+          className={`bar ${
+            menuAbierto
               ? "open"
               : ""
-            }`}
+          }`}
         ></div>
 
         <div
-          className={`bar ${menuAbierto
+          className={`bar ${
+            menuAbierto
               ? "open"
               : ""
-            }`}
+          }`}
         ></div>
 
       </div>

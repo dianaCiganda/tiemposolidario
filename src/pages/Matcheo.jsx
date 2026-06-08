@@ -4,10 +4,6 @@ import "../stiles/Matcheo.css";
 
 const Matcheo = () => {
 
-  // =========================
-  // STATES
-  // =========================
-
   const [usuarios, setUsuarios] =
     useState([]);
 
@@ -23,10 +19,6 @@ const Matcheo = () => {
   const [chatActivo, setChatActivo] =
     useState(null);
 
-  // =========================
-  // USUARIO LOGUEADO
-  // =========================
-
   const usuarioLogueado =
     JSON.parse(
       localStorage.getItem(
@@ -34,9 +26,8 @@ const Matcheo = () => {
       )
     );
 
-  // =========================
-  // CARGAR USUARIOS
-  // =========================
+  const token =
+    localStorage.getItem("token");
 
   useEffect(() => {
 
@@ -45,9 +36,23 @@ const Matcheo = () => {
 
         try {
 
+          if (!usuarioLogueado) {
+            throw new Error(
+              "No hay usuario logueado"
+            );
+          }
+
           const response =
             await fetch(
-              "http://localhost:3000/usuarios"
+              "http://localhost:3000/usuarios",
+              {
+                headers: {
+                  Authorization:
+                    `Bearer ${token}`,
+                  "Content-Type":
+                    "application/json",
+                },
+              }
             );
 
           if (!response.ok) {
@@ -62,8 +67,6 @@ const Matcheo = () => {
 
           const usuariosBackend =
             await response.json();
-
-          // FILTRAR USUARIO LOGUEADO
 
           const usuariosFiltrados =
             usuariosBackend.filter(
@@ -94,16 +97,8 @@ const Matcheo = () => {
 
   }, []);
 
-  // =========================
-  // USUARIO ACTUAL
-  // =========================
-
   const usuarioActual =
     usuarios[indexActual];
-
-  // =========================
-  // DESCARTAR
-  // =========================
 
   const descartar = () => {
 
@@ -113,7 +108,7 @@ const Matcheo = () => {
     ) {
 
       setIndexActual(
-        indexActual + 1
+        prev => prev + 1
       );
 
     } else {
@@ -121,10 +116,6 @@ const Matcheo = () => {
       setIndexActual(null);
     }
   };
-
-  // =========================
-  // LOADING
-  // =========================
 
   if (loading) {
 
@@ -135,10 +126,6 @@ const Matcheo = () => {
     );
   }
 
-  // =========================
-  // ERROR
-  // =========================
-
   if (error) {
 
     return (
@@ -148,7 +135,6 @@ const Matcheo = () => {
     );
   }
 
-
   if (!usuarioActual) {
 
     return (
@@ -157,10 +143,6 @@ const Matcheo = () => {
       </h2>
     );
   }
-
-  // =========================
-  // RENDER
-  // =========================
 
   return (
 
@@ -174,7 +156,8 @@ const Matcheo = () => {
 
         <img
           src={
-            usuarioActual.foto
+            usuarioActual.foto &&
+            usuarioActual.foto.trim() !== ""
               ? usuarioActual.foto
               : "https://i.imgur.com/Xrl7lYV.png"
           }
@@ -190,38 +173,36 @@ const Matcheo = () => {
         {usuarioActual.acercaDeMi && (
 
           <p className="match-about">
-
             {usuarioActual.acercaDeMi}
-
           </p>
+
         )}
 
         {usuarioActual.cursos &&
           usuarioActual.cursos.length > 0 && (
 
-            <div className="match-cursos">
+          <div className="match-cursos">
 
-              <h4>
-                Cursos que dicta:
-              </h4>
+            <h4>
+              Cursos que dicta:
+            </h4>
 
-              <ul>
+            <ul>
 
-                {usuarioActual.cursos.map(
-                  (curso, i) => (
+              {usuarioActual.cursos.map(
+                (curso, i) => (
 
-                    <li key={i}>
+                  <li key={i}>
+                    {curso.nombre_curso}
+                  </li>
+                )
+              )}
 
-                      {curso.nombre_curso}
+            </ul>
 
-                    </li>
-                  )
-                )}
+          </div>
 
-              </ul>
-
-            </div>
-          )}
+        )}
 
         <div className="match-buttons">
 
@@ -235,9 +216,10 @@ const Matcheo = () => {
           <button
             className="btn-contactar"
             onClick={() =>
-              setChatActivo(usuarioActual)
+              setChatActivo(
+                usuarioActual
+              )
             }
-
           >
             Contactar
           </button>
@@ -247,10 +229,14 @@ const Matcheo = () => {
       </div>
 
       {chatActivo && (
+
         <ChatModal
           usuario={chatActivo}
-          cerrar={() => setChatActivo(null)}
+          cerrar={() =>
+            setChatActivo(null)
+          }
         />
+
       )}
 
     </div>
