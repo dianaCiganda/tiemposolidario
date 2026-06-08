@@ -19,11 +19,30 @@ const MiPerfil = () => {
             "usuarioLogueado"
           );
 
+  
+        const token =
+          localStorage.getItem(
+            "token"
+          );
+
         console.log("LOCAL:", data);
+        console.log("TOKEN:", token);
 
         if (!data) {
-          setError("No hay usuario logueado");
-          setLoading(false);
+
+          setError(
+            "No hay usuario logueado"
+          );
+
+          return;
+        }
+
+        if (!token) {
+
+          setError(
+            "No hay token de autenticación"
+          );
+
           return;
         }
 
@@ -35,27 +54,46 @@ const MiPerfil = () => {
           usuarioLocal
         );
 
-        const response = await fetch(
-          `http://localhost:3000/usuarios/${usuarioLocal.id}`
-        );
+        if (!usuarioLocal.id) {
+
+          setError(
+            "El usuario no tiene ID"
+          );
+
+          return;
+        }
+
+        const response =
+          await fetch(
+            `http://localhost:3000/usuarios/${usuarioLocal.id}`,
+            {
+              headers: {
+                Authorization:
+                  `Bearer ${token}`,
+              },
+            }
+          );
 
         console.log(
           "STATUS:",
           response.status
         );
 
-      if (!response.ok) {
+        if (!response.ok) {
 
-  const errorText =
-    await response.text();
+          const errorText =
+            await response.text();
 
-  console.log(
-    "ERROR BACK:",
-    errorText
-  );
+          console.log(
+            "ERROR BACK:",
+            errorText
+          );
 
-  throw new Error(errorText);
-}
+          throw new Error(
+            errorText
+          );
+        }
+
         const usuarioBackend =
           await response.json();
 
@@ -64,13 +102,17 @@ const MiPerfil = () => {
           usuarioBackend
         );
 
-        setUsuario(usuarioBackend);
+        setUsuario(
+          usuarioBackend
+        );
 
       } catch (error) {
 
         console.error(error);
 
-        setError(error.message);
+        setError(
+          error.message
+        );
 
       } finally {
 
