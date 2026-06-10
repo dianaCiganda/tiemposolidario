@@ -1,0 +1,133 @@
+.carrusel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 2rem auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px
+    rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+}
+
+.carrusel-imagen-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.carrusel-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carrusel-boton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color:
+    rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    transform 0.2s;
+  z-index: 2;
+}
+
+.carrusel-boton:hover {
+  background-color:
+    rgba(0, 0, 0, 0.75);
+  transform:
+    translateY(-50%)
+    scale(1.05);
+}
+
+.carrusel-boton-izquierdo {
+  left: 15px;
+}
+
+.carrusel-boton-derecho {
+  right: 15px;
+}
+
+.carrusel-indicadores {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform:
+    translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.indicador {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background-color:
+    rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    background-color 0.3s;
+}
+
+.indicador:hover {
+  transform: scale(1.2);
+}
+
+.indicador.activo {
+  background-color: white;
+  transform: scale(1.3);
+}
+
+@media (max-width: 768px) {
+  .carrusel {
+    border-radius: 15px;
+  }
+
+  .carrusel-boton {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .carrusel-boton-izquierdo {
+    left: 10px;
+  }
+
+  .carrusel-boton-derecho {
+    right: 10px;
+  }
+
+  .indicador {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carrusel {
+    margin: 1rem auto;
+  }
+
+  .carrusel-boton {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .carrusel-indicadores {
+    bottom: 10px;
+    gap: 8px;
+  }
+}
