@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../stiles/Registro.css";
 import Swal from "sweetalert2";
 
-const RegistroUsuario = ({ setIsLoggedIn }) => {
+const RegistroUsuario = () => {
 
   const navigate = useNavigate();
 
@@ -32,7 +32,6 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   // =========================
 
   const handleonChange = (e) => {
-
     const { name, value } = e.target;
 
     setFormData({
@@ -46,17 +45,13 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   // =========================
 
   const handleFoto = (e) => {
-
     const archivo = e.target.files[0];
-
     if (!archivo) return;
 
     const reader = new FileReader();
 
     reader.onloadend = () => {
-
       setFoto(reader.result);
-
       setFotoPreview(reader.result);
     };
 
@@ -68,21 +63,17 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   // =========================
 
   const agregarCurso = () => {
-
     if (nuevoCurso.trim() === "") return;
 
     if (cursos.length >= 10) {
-
       Swal.fire({
         icon: "warning",
         title: "Máximo 10 cursos",
       });
-
       return;
     }
 
     setCursos([...cursos, nuevoCurso]);
-
     setNuevoCurso("");
   };
 
@@ -91,23 +82,16 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   // =========================
 
   const esMayorDe18 = (fechaNac) => {
-
     const hoy = new Date();
-
     const nacimiento = new Date(fechaNac);
 
-    let edad =
-      hoy.getFullYear() - nacimiento.getFullYear();
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
 
-    const mes =
-      hoy.getMonth() - nacimiento.getMonth();
+    const mes = hoy.getMonth() - nacimiento.getMonth();
 
     if (
       mes < 0 ||
-      (
-        mes === 0 &&
-        hoy.getDate() < nacimiento.getDate()
-      )
+      (mes === 0 && hoy.getDate() < nacimiento.getDate())
     ) {
       edad--;
     }
@@ -120,193 +104,85 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
   // =========================
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
-    // =========================
-    // VALIDACIONES
-    // =========================
-
-    if (
-      !formData.nombre ||
-      !formData.apellido ||
-      !formData.dni ||
-      !formData.correo ||
-      !formData.contrasenia ||
-      !formData.fecha_de_nacimiento ||
-      !formData.acercaDeMi ||
-      !foto ||
-      cursos.length === 0
-    ) {
-
-      Swal.fire({
-        icon: "warning",
-        title: "Debe completar todos los campos",
-      });
-
-      return;
-    }
-
-    // =========================
-    // VALIDAR DNI
-    // =========================
-
-    if (formData.dni.length < 7) {
-
-      Swal.fire({
-        icon: "warning",
-        title: "DNI inválido",
-        text: "Ingrese un DNI válido",
-      });
-
-      return;
-    }
-
-    // =========================
-    // CONTRASEÑA
-    // =========================
-
-    if (
-      formData.contrasenia.length < 6 ||
-      !/[A-Z]/.test(formData.contrasenia)
-    ) {
-
-      Swal.fire({
-        icon: "warning",
-        title: "Contraseña inválida",
-        text: "Debe contener al menos 6 caracteres y una mayúscula",
-      });
-
-      return;
-    }
-
-    // =========================
-    // MAYOR DE EDAD
-    // =========================
-
-    if (!esMayorDe18(formData.fecha_de_nacimiento)) {
-
-      Swal.fire({
-        icon: "error",
-        title: "Debés ser mayor de 18 años",
-      });
-
-      return;
-    }
-
     try {
-
       // =========================
-      // CREAR USUARIO
+      // 1. CREAR USUARIO
       // =========================
+      const resUsuario = await fetch("http://localhost:3000/usuarios", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre: formData.nombre,
+          apellido: formData.apellido,
+          dni: formData.dni,
+          correo: formData.correo,
+          contrasenia: formData.contrasenia,
+          fecha_de_nacimiento: formData.fecha_de_nacimiento,
+          acercaDeMi: formData.acercaDeMi,
+          foto,
+        }),
+      });
 
-      const responseUsuario = await fetch(
-        "http://localhost:3000/usuarios",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json",
-          },
-
-          body: JSON.stringify({
-            nombre: formData.nombre,
-            apellido: formData.apellido,
-            dni: formData.dni,
-            correo: formData.correo,
-            contrasenia: formData.contrasenia,
-            fecha_de_nacimiento:
-              formData.fecha_de_nacimiento,
-            acercaDeMi:
-              formData.acercaDeMi,
-            foto: foto,
-          }),
-        }
-      );
-
-      // =========================
-      // ERROR BACKEND
-      // =========================
-
-      if (!responseUsuario.ok) {
-
-        const errorData =
-          await responseUsuario.json();
-
-        console.log(errorData);
-
-        throw new Error(
-          JSON.stringify(errorData)
-        );
+      if (!resUsuario.ok) {
+        throw new Error("Error creando usuario");
       }
 
-      const usuarioCreado =
-        await responseUsuario.json();
+      const usuarioCreado = await resUsuario.json();
 
       // =========================
-      // CREAR CURSOS
+      // 2. LOGIN AUTOMÁTICO
       // =========================
+      const resLogin = await fetch("http://localhost:3000/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          correo: formData.correo,
+          contrasenia: formData.contrasenia,
+        }),
+      });
 
-      const cursosFormateados = cursos.map(
-        (curso) => ({
-          nombre_curso: curso,
-        })
-      );
+      const loginData = await resLogin.json();
 
-      const responseCursos = await fetch(
-        `http://localhost:3000/cursos/${usuarioCreado.id}`,
-        {
-          method: "POST",
+      const token = loginData.access_token;
 
-          headers: {
-            "Content-Type": "application/json",
-          },
+      localStorage.setItem("token", token);
+      const res = await fetch("http://localhost:3000/auth/profile", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-          body: JSON.stringify({
-            cursos: cursosFormateados,
-          }),
-        }
-      );
+      const user = await res.json();
 
+      localStorage.setItem("usuarioLogueado", JSON.stringify(user));
       // =========================
-      // ERROR CURSOS
+      // 3. CREAR CURSOS (IMPORTANTE)
       // =========================
+      if (cursos.length > 0) {
+        const cursosFormateados = cursos.map((c) => ({
+          nombre_curso: c,
+        }));
 
-      if (!responseCursos.ok) {
-
-        const errorCursos =
-          await responseCursos.json();
-
-        console.log(errorCursos);
-
-        throw new Error(
-          JSON.stringify(errorCursos)
+        const resCursos = await fetch(
+          `http://localhost:3000/cursos/${usuarioCreado.id}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              cursos: cursosFormateados,
+            }),
+          }
         );
+
+        if (!resCursos.ok) {
+          throw new Error("Error creando cursos");
+        }
       }
-
-      const cursosGuardados =
-        await responseCursos.json();
-
-      // =========================
-      // GUARDAR LOGIN
-      // =========================
-
-      const usuarioCompleto = {
-        ...usuarioCreado,
-        cursos: cursosGuardados,
-      };
-
-      localStorage.setItem(
-        "usuarioLogueado",
-        JSON.stringify(usuarioCompleto)
-      );
-
-      localStorage.setItem(
-        "isLoggedIn",
-        "true"
-      );
-
-      setIsLoggedIn(true);
 
       Swal.fire({
         icon: "success",
@@ -314,26 +190,21 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
       });
 
       navigate("/miperfil");
-
     } catch (error) {
-
-      console.error(error);
-
       Swal.fire({
         icon: "error",
-        title: "Error backend",
+        title: "Error",
         text: error.message,
       });
     }
   };
+  // UI
+  // =========================
 
   return (
     <>
       <p className="texto-registro">
-        Creá tu perfil para enseñar,
-        aprender y conectar con otras personas.
-        <br />
-        ¡Registrate y empezá a intercambiar horas solidarias!
+        Creá tu perfil para enseñar, aprender y conectar con otras personas.
       </p>
 
       <div className="registro-wrapper">
@@ -345,28 +216,14 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
           </h2>
 
           {/* FOTO */}
-
           <div className="foto-container">
 
-            <label
-              htmlFor="foto-upload"
-              className="foto-label"
-            >
+            <label htmlFor="foto-upload" className="foto-label">
 
               {fotoPreview ? (
-
-                <img
-                  src={fotoPreview}
-                  alt="perfil"
-                  className="foto-preview"
-                />
-
+                <img src={fotoPreview} alt="perfil" className="foto-preview" />
               ) : (
-
-                <div className="foto-placeholder">
-                  🖼️
-                </div>
-
+                <div className="foto-placeholder">🖼️</div>
               )}
 
             </label>
@@ -379,139 +236,48 @@ const RegistroUsuario = ({ setIsLoggedIn }) => {
               className="foto-input"
             />
 
-            <p className="foto-texto">
-              (Subir foto)
-            </p>
-
           </div>
 
           {/* FORM */}
+          <form className="registro-form" onSubmit={handleSubmit}>
 
-          <form
-            className="registro-form"
-            onSubmit={handleSubmit}
-          >
-
-            <label>Nombre</label>
-
-            <input
-              type="text"
-              placeholder="Nombre"
-              name="nombre"
-              value={formData.nombre}
-              onChange={handleonChange}
-            />
-
-            <label>Apellido</label>
-
-            <input
-              type="text"
-              placeholder="Apellido"
-              name="apellido"
-              value={formData.apellido}
-              onChange={handleonChange}
-            />
-
-            <label>DNI</label>
-
-            <input
-              type="number"
-              placeholder="DNI"
-              name="dni"
-              value={formData.dni}
-              onChange={handleonChange}
-            />
-
-            <label>Correo</label>
-
-            <input
-              type="email"
-              placeholder="mail@ejemplo.com"
-              name="correo"
-              value={formData.correo}
-              onChange={handleonChange}
-            />
-
-            <label>Contraseña</label>
-
-            <input
-              type="password"
-              placeholder="****"
-              name="contrasenia"
-              value={formData.contrasenia}
-              onChange={handleonChange}
-            />
-
-            <label>Fecha de nacimiento</label>
-
-            <input
-              type="date"
-              name="fecha_de_nacimiento"
-              value={formData.fecha_de_nacimiento}
-              onChange={handleonChange}
-              max={
-                new Date()
-                  .toISOString()
-                  .split("T")[0]
-              }
-            />
-
-            <label>Acerca de mí</label>
+            <input name="nombre" placeholder="Nombre" value={formData.nombre} onChange={handleonChange} />
+            <input name="apellido" placeholder="Apellido" value={formData.apellido} onChange={handleonChange} />
+            <input name="dni" placeholder="DNI" value={formData.dni} onChange={handleonChange} />
+            <input type="email" name="correo" placeholder="Correo" value={formData.correo} onChange={handleonChange} />
+            <input type="password" name="contrasenia" placeholder="Contraseña" value={formData.contrasenia} onChange={handleonChange} />
+            <input type="date" name="fecha_de_nacimiento" value={formData.fecha_de_nacimiento} onChange={handleonChange} />
 
             <textarea
-              placeholder="Escribí algo sobre vos..."
-              rows="3"
               name="acercaDeMi"
+              placeholder="Acerca de mí"
               value={formData.acercaDeMi}
               onChange={handleonChange}
             />
 
             {/* CURSOS */}
-
-            <label>Cursos que brindás</label>
-
             <div className="curso-input-container">
 
               <input
-                type="text"
                 value={nuevoCurso}
-                onChange={(e) =>
-                  setNuevoCurso(e.target.value)
-                }
-                placeholder="Ej: Inglés"
+                onChange={(e) => setNuevoCurso(e.target.value)}
+                placeholder="Curso"
               />
 
-              <button
-                type="button"
-                className="agregar-curso-btn"
-                onClick={agregarCurso}
-              >
+              <button type="button" onClick={agregarCurso}>
                 ➕
               </button>
 
             </div>
 
-            {cursos.length > 0 && (
+            <ul>
+              {cursos.map((c, i) => (
+                <li key={i}>• {c}</li>
+              ))}
+            </ul>
 
-              <ul className="lista-cursos">
-
-                {cursos.map((curso, index) => (
-
-                  <li key={index}>
-                    • {curso}
-                  </li>
-
-                ))}
-
-              </ul>
-
-            )}
-
-            <button
-              type="submit"
-              className="registrarse-btn"
-            >
-              ✅ Registrarse
+            <button type="submit" className="registrarse-btn">
+              Registrarse
             </button>
 
           </form>

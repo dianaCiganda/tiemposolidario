@@ -43,17 +43,52 @@ function InicioSesion({ setIsLoggedIn }) {
       }
 
       const data =
-  await response.json();
+        await response.json();
 
-localStorage.setItem(
-  "token",
-  data.access_token
-);
+      console.log(
+        "LOGIN RESPONSE:",
+        data
+      );
 
-localStorage.setItem(
-  "usuarioLogueado",
-  JSON.stringify(data.usuario)
-);
+      const token =
+        data.access_token;
+
+      if (!token) {
+
+        throw new Error(
+          "No llegó token del backend"
+        );
+      }
+
+      // Guardar token
+      localStorage.setItem(
+        "token",
+        token
+      );
+
+      // Guardar usuario logueado
+      localStorage.setItem(
+        "usuarioLogueado",
+        JSON.stringify(
+          data.usuario
+        )
+      );
+
+      console.log(
+        "TOKEN GUARDADO:",
+        localStorage.getItem(
+          "token"
+        )
+      );
+
+      console.log(
+        "USUARIO GUARDADO:",
+        JSON.parse(
+          localStorage.getItem(
+            "usuarioLogueado"
+          )
+        )
+      );
 
       setIsLoggedIn(true);
 
@@ -73,7 +108,9 @@ localStorage.setItem(
       Swal.fire({
         icon: "error",
         title: "Error",
-        text: "Correo o contraseña incorrectos",
+        text:
+          error.message ||
+          "Correo o contraseña incorrectos",
       });
     }
   };
@@ -91,12 +128,14 @@ localStorage.setItem(
         type="email"
         name="correo"
         placeholder="Correo"
+        required
       />
 
       <input
         type="password"
         name="contrasenia"
         placeholder="Contraseña"
+        required
       />
 
       <button
