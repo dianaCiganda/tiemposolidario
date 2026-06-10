@@ -14,108 +14,53 @@ const MiPerfil = () => {
 
       try {
 
-        const data =
-          localStorage.getItem(
-            "usuarioLogueado"
-          );
+        // =========================
+        // TOKEN
+        // =========================
+        const token = localStorage.getItem("token");
 
-  
-        const token =
-          localStorage.getItem(
-            "token"
-          );
-
-        console.log("LOCAL:", data);
         console.log("TOKEN:", token);
 
-        if (!data) {
-
-          setError(
-            "No hay usuario logueado"
-          );
-
-          return;
-        }
-
         if (!token) {
-
-          setError(
-            "No hay token de autenticación"
-          );
-
+          setError("No hay sesión activa");
           return;
         }
 
-        const usuarioLocal =
-          JSON.parse(data);
+        // =========================
+        // PETICIÓN AL BACKEND
+        // =========================
 
-        console.log(
-          "USUARIO LOCAL:",
-          usuarioLocal
+        const response = await fetch(
+          "http://localhost:3000/auth/profile",
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          }
         );
 
-        if (!usuarioLocal.id) {
-
-          setError(
-            "El usuario no tiene ID"
-          );
-
-          return;
-        }
-
-        const response =
-          await fetch(
-            `http://localhost:3000/usuarios/${usuarioLocal.id}`,
-            {
-              headers: {
-                Authorization:
-                  `Bearer ${token}`,
-              },
-            }
-          );
-
-        console.log(
-          "STATUS:",
-          response.status
-        );
+        console.log("STATUS:", response.status);
 
         if (!response.ok) {
-
-          const errorText =
-            await response.text();
-
-          console.log(
-            "ERROR BACK:",
-            errorText
-          );
-
-          throw new Error(
-            errorText
-          );
+          const errorText = await response.text();
+          console.log("ERROR BACK:", errorText);
+          throw new Error(errorText);
         }
 
-        const usuarioBackend =
-          await response.json();
+        const usuarioBackend = await response.json();
 
-        console.log(
-          "USUARIO BACK:",
-          usuarioBackend
-        );
+        console.log("USUARIO BACK:", usuarioBackend);
 
-        setUsuario(
-          usuarioBackend
-        );
+        setUsuario(usuarioBackend);
 
       } catch (error) {
 
         console.error(error);
-
-        setError(
-          error.message
-        );
+        setError(error.message);
 
       } finally {
-
         setLoading(false);
       }
     };
@@ -124,8 +69,10 @@ const MiPerfil = () => {
 
   }, []);
 
+  // =========================
+  // LOADING
+  // =========================
   if (loading) {
-
     return (
       <p className="perfil-cargando">
         Cargando perfil...
@@ -133,8 +80,10 @@ const MiPerfil = () => {
     );
   }
 
+  // =========================
+  // ERROR
+  // =========================
   if (error) {
-
     return (
       <p className="perfil-cargando">
         Error: {error}
@@ -142,12 +91,14 @@ const MiPerfil = () => {
     );
   }
 
+  // =========================
+  // UI
+  // =========================
   return (
-
     <div className="perfil-container">
 
       <h2 className="perfil-titulo">
-        ✨ Bienvenid@, {usuario.nombre}
+        ✨ Bienvenid@, {usuario?.username || usuario?.nombre}
       </h2>
 
       <div className="perfil-card-contenedor">

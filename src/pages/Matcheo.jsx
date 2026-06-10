@@ -3,7 +3,6 @@ import ChatModal from "../componentes/chat/Chat";
 import "../stiles/Matcheo.css";
 
 const Matcheo = () => {
-
   const [usuarios, setUsuarios] =
     useState([]);
 
@@ -37,8 +36,16 @@ const Matcheo = () => {
         try {
 
           if (!usuarioLogueado) {
+
             throw new Error(
               "No hay usuario logueado"
+            );
+          }
+
+          if (!usuarioLogueado.id) {
+
+            throw new Error(
+              "El usuario logueado no tiene un ID válido"
             );
           }
 
@@ -68,16 +75,32 @@ const Matcheo = () => {
           const usuariosBackend =
             await response.json();
 
+          console.log(
+            "Usuario logueado:",
+            usuarioLogueado
+          );
+
+          console.log(
+            "Usuarios del backend:",
+            usuariosBackend
+          );
+
           const usuariosFiltrados =
             usuariosBackend.filter(
               (u) =>
-                u.id !==
-                usuarioLogueado.id
+                Number(u.id) !==
+                Number(
+                  usuarioLogueado.id
+                )
             );
 
           setUsuarios(
             usuariosFiltrados
           );
+
+          // Reiniciar el índice
+          // cuando se cargan usuarios
+          setIndexActual(0);
 
         } catch (error) {
 
@@ -95,26 +118,24 @@ const Matcheo = () => {
 
     cargarUsuarios();
 
-  }, []);
-
-  const usuarioActual =
-    usuarios[indexActual];
+  }, [token]);
 
   const descartar = () => {
 
+    // Evitar división por cero
     if (
-      indexActual <
-      usuarios.length - 1
+      usuarios.length === 0
     ) {
-
-      setIndexActual(
-        prev => prev + 1
-      );
-
-    } else {
-
-      setIndexActual(null);
+      return;
     }
+
+    // Volver a empezar
+    // automáticamente
+    setIndexActual(
+      (prev) =>
+        (prev + 1) %
+        usuarios.length
+    );
   };
 
   if (loading) {
@@ -135,14 +156,19 @@ const Matcheo = () => {
     );
   }
 
-  if (!usuarioActual) {
+  if (
+    usuarios.length === 0
+  ) {
 
     return (
       <h2 className="sin-matches">
-        No hay más personas para mostrar
+        No hay otras personas para mostrar
       </h2>
     );
   }
+
+  const usuarioActual =
+    usuarios[indexActual];
 
   return (
 
@@ -162,7 +188,9 @@ const Matcheo = () => {
               : "https://i.imgur.com/Xrl7lYV.png"
           }
           className="match-foto"
-          alt={usuarioActual.nombre}
+          alt={
+            usuarioActual.nombre
+          }
         />
 
         <h3>
@@ -173,7 +201,9 @@ const Matcheo = () => {
         {usuarioActual.acercaDeMi && (
 
           <p className="match-about">
-            {usuarioActual.acercaDeMi}
+            {
+              usuarioActual.acercaDeMi
+            }
           </p>
 
         )}
@@ -190,11 +220,17 @@ const Matcheo = () => {
             <ul>
 
               {usuarioActual.cursos.map(
-                (curso, i) => (
+                (
+                  curso,
+                  i
+                ) => (
 
                   <li key={i}>
-                    {curso.nombre_curso}
+                    {
+                      curso.nombre_curso
+                    }
                   </li>
+
                 )
               )}
 
@@ -208,7 +244,9 @@ const Matcheo = () => {
 
           <button
             className="btn-descartar"
-            onClick={descartar}
+            onClick={
+              descartar
+            }
           >
             Descartar
           </button>
@@ -231,15 +269,20 @@ const Matcheo = () => {
       {chatActivo && (
 
         <ChatModal
-          usuario={chatActivo}
+          usuario={
+            chatActivo
+          }
           cerrar={() =>
-            setChatActivo(null)
+            setChatActivo(
+              null
+            )
           }
         />
 
       )}
 
     </div>
+
   );
 };
 
