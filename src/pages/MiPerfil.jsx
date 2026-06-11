@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "../stiles/MiPerfil.css";
 import CardMiPerfil from "../componentes/cardMiperfil/CardMiPerfil";
+import  "../stiles/MiPerfil.css";
 
 const MiPerfil = () => {
 
@@ -95,20 +96,14 @@ const MiPerfil = () => {
   // UI
   // =========================
   return (
-    <div className="perfil-container">
+  <div className="perfil-container">
 
-      <h2 className="perfil-titulo">
-        ✨ Bienvenid@, {usuario?.username || usuario?.nombre}
-      </h2>
+  
 
-      <div className="perfil-card-contenedor">
+  <div className="perfil-card-contenedor">
+    <CardMiPerfil usuario={usuario} />
+  </div>
 
-        <CardMiPerfil usuario={usuario} />
-
-      </div>
-
-    </div>
-  );
-};
-
-export default MiPerfil;
+</div>
+);};
+ export default MiPerfil;

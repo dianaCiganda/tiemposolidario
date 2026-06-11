@@ -1,11 +1,13 @@
 .tiempo-solidario {
   display: flex;
   justify-content: center;
-  background: #f3e8ff;
   padding: 30px;
   width: 80%;
   margin: 20px auto;
   transition: all 0.3s ease;
+  margin-top: 150px;
+  
+  
 }
 
 .contenido {
@@ -44,15 +46,56 @@
   gap: 12px;
   align-items: center; 
 }
+.contenedor-password {
+  position: relative;
+  width: 300px;
+  max-width: 90%;
+}
 
-.form-login input {
+.contenedor-password {
+  display: flex;
+  align-items: center;
+  width: 300px;
+  max-width: 90%;
+  gap: 8px;
+}
+
+.contenedor-password input {
+  flex: 1;
   padding: 12px;
   font-size: 1.1rem;
   border: 2px solid #6d28d9;
   border-radius: 10px;
   background: white;
   color: #3b0764;
-  width: 300px;
+}
+
+.boton-ojo {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #6d28d9;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 22px;
+  color: #6d28d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.boton-ojo:hover {
+  background-color: #f3e8ff;
+}
+.form-login input {
+  padding: 12px;
+  font-size: 1.5em;
+  border: 2px solid #6d28d9;
+  border-radius: 10px;
+  background: white;
+  color: #3b0764;
+  width: 400px;
   max-width: 90%;
 }
 
@@ -66,7 +109,7 @@
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
-  width: 200px;
+  width: 150px;
   transition: all 0.3s ease;
 }
 
@@ -84,6 +127,7 @@
   background: #e8e5ed;
   color: rgb(98, 11, 113);
   border: #7c3aed solid;
+  font-size: 1.5em;
 }
 .boton-secundario:hover {
   color: #e8e5ed;
@@ -101,7 +145,12 @@
   display: flex;
   justify-content: center;
 }
-
+.titulo-form {
+  text-align: center;
+  color: #3b0764;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
 @media (max-width: 900px) {
   .tiempo-solidario {
     width: 90%;

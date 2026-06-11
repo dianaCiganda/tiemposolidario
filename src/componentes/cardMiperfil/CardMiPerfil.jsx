@@ -264,21 +264,10 @@ const CardMiPerfil = ({ usuario }) => {
 
   return (
 
+
     <div className="perfil-card">
 
       <div className="perfil-header">
-
-        <img
-          src={
-            usuario.foto &&
-            usuario.foto.trim() !== ""
-              ? usuario.foto
-              : "https://i.imgur.com/Xrl7lYV.png"
-          }
-          alt="Foto de perfil"
-          className="perfil-foto"
-        />
-
         <div>
 
           <h3 className="perfil-nombre">
@@ -289,8 +278,20 @@ const CardMiPerfil = ({ usuario }) => {
             {usuario.correo}
           </p>
 
-        </div>
+      </div>
 
+      <div className="perfil-foto-navbar">
+    <img
+      src={
+        usuario.foto &&
+        usuario.foto.trim() !== ""
+        ? usuario.foto
+        : "https://i.imgur.com/Xrl7lYV.png"
+      }
+      alt="Foto de perfil"
+      className="perfil-foto"
+      />
+  </div>
       </div>
 
       <div className="perfil-acerca">

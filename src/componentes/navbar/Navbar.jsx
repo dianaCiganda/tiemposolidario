@@ -286,7 +286,7 @@ const Navbar = () => {
             onClick={cerrarMenu}
           >
 
-            🔔 Notificaciones
+            Notificaciones
 
             {cantidadNotificaciones >
               0 && (

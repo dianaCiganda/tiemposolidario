@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import "../stiles/Inicio.css";
 
 function InicioSesion({ setIsLoggedIn }) {
 
   const navigate = useNavigate();
+
+  const [mostrarContrasenia, setMostrarContrasenia] =
+    useState(false);
 
   const handleLogin = async (e) => {
 
@@ -45,11 +49,6 @@ function InicioSesion({ setIsLoggedIn }) {
       const data =
         await response.json();
 
-      console.log(
-        "LOGIN RESPONSE:",
-        data
-      );
-
       const token =
         data.access_token;
 
@@ -60,33 +59,15 @@ function InicioSesion({ setIsLoggedIn }) {
         );
       }
 
-      // Guardar token
       localStorage.setItem(
         "token",
         token
       );
 
-      // Guardar usuario logueado
       localStorage.setItem(
         "usuarioLogueado",
         JSON.stringify(
           data.usuario
-        )
-      );
-
-      console.log(
-        "TOKEN GUARDADO:",
-        localStorage.getItem(
-          "token"
-        )
-      );
-
-      console.log(
-        "USUARIO GUARDADO:",
-        JSON.parse(
-          localStorage.getItem(
-            "usuarioLogueado"
-          )
         )
       );
 
@@ -122,7 +103,7 @@ function InicioSesion({ setIsLoggedIn }) {
       onSubmit={handleLogin}
     >
 
-      <h2>Inicia sesión</h2>
+      <h2 className="titulo-form">Inicia sesión</h2>
 
       <input
         type="email"
@@ -131,12 +112,32 @@ function InicioSesion({ setIsLoggedIn }) {
         required
       />
 
-      <input
-        type="password"
-        name="contrasenia"
-        placeholder="Contraseña"
-        required
-      />
+      <div className="contenedor-password">
+        <input
+          type={
+            mostrarContrasenia
+              ? "text"
+              : "password"
+          }
+          name="contrasenia"
+          placeholder="Contraseña"
+          required
+        />
+
+        <button
+          type="button"
+          className="boton-ojo"
+          onClick={() =>
+            setMostrarContrasenia(
+              !mostrarContrasenia
+            )
+          }
+        >
+          {mostrarContrasenia
+            ? "🙈"
+            : "👁️"}
+        </button>
+      </div>
 
       <button
         type="submit"

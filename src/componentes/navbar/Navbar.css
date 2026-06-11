@@ -7,6 +7,7 @@
   padding: 10px 40px;
   font-family: Arial, Helvetica, sans-serif;
   position: relative;
+
 }
 
 .navbar-logo {
@@ -28,9 +29,12 @@
   list-style: none;
   gap: 25px;
   transition: all 0.3s ease;
+  font-size: 1.5rem;
 }
 
 .navbar-links li {
+  border: 1px solid #401b40;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
   transition: color 0.3s ease;

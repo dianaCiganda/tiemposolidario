@@ -1,5 +1,4 @@
 .billetera-container {
-  background-color: #e6a4ff;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -47,17 +46,7 @@
   margin-bottom: 15px;
 }
 
-.billetera-saldo {
-  border: 2px solid #a020f0;
-  border-radius: 10px;
-  padding: 10px 25px;
-  display: inline-block;
-  font-size: 1.8rem;
-  color: #5b007a;
-  background-color: #fff;
-  font-weight: 700;
-  box-shadow: 0 3px 8px rgba(160, 32, 240, 0.2);
-}
+
 
 /* ============================== */
 /* 📱 Diseño Responsive */

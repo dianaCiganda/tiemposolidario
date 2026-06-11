@@ -18,6 +18,7 @@ import NavbarInicio from "./componentes/navbar-inicio-registrarse/Navbar-inicio-
 import NavbarSoloInicio from "./componentes/navbar-solo-inicio/Navbar-solo-inicio";
 import InicioSesion from "./pages/IniciarSesion";
 import Mensajes from "./pages/Mensaje";
+import "./stiles/App.css";
 
 function App() {
 
