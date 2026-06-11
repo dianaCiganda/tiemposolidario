@@ -1,42 +1,36 @@
 body {
   font-family: "Poppins", sans-serif;
-  background-color: #e6a4ff;
+  background-color: #ffffff;
   margin: 0;
+  color: #333;
 }
-
 
 .registro-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 95vh;
-  background-color: #e6a4ff;
-  margin-top: 50px;
-  margin-bottom: 100px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 30px 60px;
+  box-sizing: border-box;
 }
 
-
 .registro-card {
-  background-color: #f6d6ff;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  padding: 35px;
-  width: 420px;
-  border: 2px solid #51145b;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 50px;
+  border: 1px solid #e5e5e5;
 }
 
 .registro-titulo {
   color: #51145b;
   text-align: center;
-  font-size: 1.6rem;
+  font-size: 2.5rem;
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
-
 
 .foto-container {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
 
 .foto-label {
@@ -45,22 +39,22 @@ body {
 }
 
 .foto-preview {
-  width: 90px;
-  height: 90px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #51145b;
+  border: 4px solid #51145b;
 }
 
 .foto-placeholder {
-  width: 90px;
-  height: 90px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  border: 2px dashed #51145b;
+  border: 3px dashed #51145b;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
+  font-size: 3rem;
   color: #51145b;
 }
 
@@ -70,164 +64,161 @@ body {
 
 .foto-texto {
   color: #51145b;
-  font-size: 0.9rem;
+  font-size: 2rem;
+  margin-top: 15px;
 }
 
 .registro-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
 }
 
 .registro-form label {
   font-weight: 600;
   color: #51145b;
+  font-size: 1.5rem;
 }
 
 .registro-form input,
 .registro-form textarea {
-  padding: 10px;
-  border: 2px solid #51145b;
-  border-radius: 10px;
-  font-size: 1rem;
+  padding: 15px 18px;
+  border: 2px solid #d4d4d4;
+  border-radius: 12px;
+  font-size: 1.5rem;
   font-family: "Poppins", sans-serif;
   outline: none;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.registro-form textarea {
+  min-height: 140px;
+  resize: vertical;
 }
 
 .registro-form input:focus,
 .registro-form textarea:focus {
-  border-color: #c46eff;
-  box-shadow: 0 0 5px rgba(196, 110, 255, 0.4);
+  border-color: #51145b;
+  box-shadow: 0 0 0 4px rgba(81, 20, 91, 0.1);
 }
-
 
 .curso-input-container {
   display: flex;
-  gap: 8px;
+  gap: 12px;
+}
+
+.curso-input-container input {
+  flex: 1;
 }
 
 .agregar-curso-btn {
   background-color: #51145b;
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 8px 14px;
+  border-radius: 12px;
+  padding: 15px 25px;
   cursor: pointer;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .agregar-curso-btn:hover {
-  background-color: #a93ba4;
-  transform: scale(1.05);
+  background-color: #6d2379;
 }
 
 .lista-cursos {
   list-style: none;
-  margin: 5px 0 10px 0;
+  margin: 15px 0;
   padding: 0;
-  color: #51145b;
-  font-weight: 500;
 }
 
+.lista-cursos li {
+  background-color: #f8f8f8;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border-left: 5px solid #51145b;
+  font-size: 1rem;
+}
 
 .registrarse-btn {
   background-color: #51145b;
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 12px;
-  margin-top: 15px;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 30px;
   cursor: pointer;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.3s ease;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: 0.3s;
 }
 
 .registrarse-btn:hover {
-  background-color: #a93ba4;
-  transform: scale(1.05);
+  background-color: #6d2379;
 }
-
 
 .texto-registro {
   width: 100%;
-  max-width: 900px;
-  padding: 30px;
-  border-radius: 18px;
+  margin-top: 40px;
   text-align: left;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
-  color: #3b0764;
-  line-height: 1.5;
+  font-size: 2rem;
+  color: #6d2379;
+  line-height: 1.8;
+  margin-left: 30px;
 }
-
 
 @media (max-width: 900px) {
   .registro-card {
-    width: 80%;
+    padding: 35px;
+  }
+
+  .registro-titulo {
+    font-size: 2rem;
+  }
+
+  .texto-registro {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .registro-wrapper {
+    padding: 0 15px 40px;
+  }
+
+  .registro-card {
     padding: 25px;
   }
 
   .registro-titulo {
-    font-size: 1.4rem;
-  }
-
-  .texto-registro {
-    font-size: 18px;
-    padding: 20px;
-  }
-}
-
-
-@media (max-width: 600px) {
-  .registro-wrapper {
-    margin-top: 20px;
-    padding: 15px;
-  }
-
-  .registro-card {
-    width: 100%;
-    padding: 20px;
-    border-radius: 12px;
-  }
-
-  .registro-titulo {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
+    font-size: 1.7rem;
   }
 
   .foto-preview,
   .foto-placeholder {
-    width: 75px;
-    height: 75px;
-  }
-
-  .registro-form input,
-  .registro-form textarea {
-    font-size: 0.9rem;
-    padding: 8px;
+    width: 110px;
+    height: 110px;
   }
 
   .curso-input-container {
     flex-direction: column;
   }
 
-  .agregar-curso-btn {
-    width: 100%;
-    font-size: 0.9rem;
-    padding: 10px;
-  }
-
+  .agregar-curso-btn,
   .registrarse-btn {
     width: 100%;
-    font-size: 0.95rem;
-    padding: 10px;
+  }
+
+  .registro-form input,
+  .registro-form textarea {
+    font-size: 1rem;
+    padding: 12px 15px;
   }
 
   .texto-registro {
-    font-size: 16px;
-    padding: 15px;
+    font-size: 1rem;
   }
 }

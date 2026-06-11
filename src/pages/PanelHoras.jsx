@@ -293,22 +293,6 @@ const PanelHoras = ({
 
   return (
     <>
-
-      <div className="saldo-horas-box">
-
-        <h3>
-
-          💳 Saldo real (billetera):{" "}
-
-          {saldoBilletera ===
-          undefined
-            ? ""
-            : `${saldoBilletera} hs`}
-
-        </h3>
-
-      </div>
-
       <div className="panel-horas-wrapper">
 
         <div className="panel-horas-card">

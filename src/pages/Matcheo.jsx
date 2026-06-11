@@ -18,6 +18,9 @@ const Matcheo = () => {
   const [chatActivo, setChatActivo] =
     useState(null);
 
+  const [valoraciones, setValoraciones] =
+    useState({});
+
   const usuarioLogueado =
     JSON.parse(
       localStorage.getItem(
@@ -30,19 +33,43 @@ const Matcheo = () => {
 
   useEffect(() => {
 
+    const valoracionesGuardadas =
+      localStorage.getItem(
+        "valoracionesUsuarios"
+      );
+
+    if (
+      valoracionesGuardadas
+    ) {
+
+      setValoraciones(
+        JSON.parse(
+          valoracionesGuardadas
+        )
+      );
+    }
+
+  }, []);
+
+  useEffect(() => {
+
     const cargarUsuarios =
       async () => {
 
         try {
 
-          if (!usuarioLogueado) {
+          if (
+            !usuarioLogueado
+          ) {
 
             throw new Error(
               "No hay usuario logueado"
             );
           }
 
-          if (!usuarioLogueado.id) {
+          if (
+            !usuarioLogueado.id
+          ) {
 
             throw new Error(
               "El usuario logueado no tiene un ID válido"
@@ -62,7 +89,9 @@ const Matcheo = () => {
               }
             );
 
-          if (!response.ok) {
+          if (
+            !response.ok
+          ) {
 
             const errorText =
               await response.text();
@@ -74,16 +103,6 @@ const Matcheo = () => {
 
           const usuariosBackend =
             await response.json();
-
-          console.log(
-            "Usuario logueado:",
-            usuarioLogueado
-          );
-
-          console.log(
-            "Usuarios del backend:",
-            usuariosBackend
-          );
 
           const usuariosFiltrados =
             usuariosBackend.filter(
@@ -98,13 +117,13 @@ const Matcheo = () => {
             usuariosFiltrados
           );
 
-          // Reiniciar el índice
-          // cuando se cargan usuarios
           setIndexActual(0);
 
         } catch (error) {
 
-          console.error(error);
+          console.error(
+            error
+          );
 
           setError(
             error.message
@@ -112,7 +131,9 @@ const Matcheo = () => {
 
         } finally {
 
-          setLoading(false);
+          setLoading(
+            false
+          );
         }
       };
 
@@ -122,15 +143,12 @@ const Matcheo = () => {
 
   const descartar = () => {
 
-    // Evitar división por cero
     if (
       usuarios.length === 0
     ) {
       return;
     }
 
-    // Volver a empezar
-    // automáticamente
     setIndexActual(
       (prev) =>
         (prev + 1) %
@@ -138,6 +156,40 @@ const Matcheo = () => {
     );
   };
 
+  const valorarUsuario = (
+    usuarioId,
+    puntuacion
+  ) => {
+
+    const id =
+      String(usuarioId);
+
+    // Si ya fue valorado,
+    // no permitir modificarlo
+    if (
+      valoraciones[id] !==
+      undefined
+    ) {
+      return;
+    }
+
+    const nuevasValoraciones =
+    {
+      ...valoraciones,
+      [id]: puntuacion,
+    };
+
+    setValoraciones(
+      nuevasValoraciones
+    );
+
+    localStorage.setItem(
+      "valoracionesUsuarios",
+      JSON.stringify(
+        nuevasValoraciones
+      )
+    );
+  };
   if (loading) {
 
     return (
@@ -177,13 +229,13 @@ const Matcheo = () => {
       <h2>
         Personas para conectar
       </h2>
-
       <div className="match-card">
 
         <img
           src={
             usuarioActual.foto &&
-            usuarioActual.foto.trim() !== ""
+              usuarioActual.foto.trim() !==
+              ""
               ? usuarioActual.foto
               : "https://i.imgur.com/Xrl7lYV.png"
           }
@@ -194,9 +246,51 @@ const Matcheo = () => {
         />
 
         <h3>
-          {usuarioActual.nombre}{" "}
-          {usuarioActual.apellido}
+          {
+            usuarioActual.nombre
+          }{" "}
+          {
+            usuarioActual.apellido
+          }
         </h3>
+
+        <div className="valoracion">
+
+          {[1, 2, 3, 4, 5].map(
+            (estrella) => (
+
+              <span
+                key={estrella}
+                className={`estrella ${estrella <=
+                    (valoraciones[
+                      String(
+                        usuarioActual.id
+                      )
+                    ] || 0)
+                    ? "activa"
+                    : ""
+                  } ${valoraciones[
+                    String(
+                      usuarioActual.id
+                    )
+                  ] !== undefined
+                    ? "bloqueada"
+                    : ""
+                  }`}
+                onClick={() =>
+                  valorarUsuario(
+                    usuarioActual.id,
+                    estrella
+                  )
+                }
+              >
+                ★
+              </span>
+
+            )
+          )}
+
+        </div>
 
         {usuarioActual.acercaDeMi && (
 
@@ -209,36 +303,37 @@ const Matcheo = () => {
         )}
 
         {usuarioActual.cursos &&
-          usuarioActual.cursos.length > 0 && (
+          usuarioActual.cursos
+            .length > 0 && (
 
-          <div className="match-cursos">
+            <div className="match-cursos">
 
-            <h4>
-              Cursos que dicta:
-            </h4>
+              <h4>
+                Cursos que dicta:
+              </h4>
 
-            <ul>
+              <ul>
 
-              {usuarioActual.cursos.map(
-                (
-                  curso,
-                  i
-                ) => (
+                {usuarioActual.cursos.map(
+                  (
+                    curso,
+                    i
+                  ) => (
 
-                  <li key={i}>
-                    {
-                      curso.nombre_curso
-                    }
-                  </li>
+                    <li key={i}>
+                      {
+                        curso.nombre_curso
+                      }
+                    </li>
 
-                )
-              )}
+                  )
+                )}
 
-            </ul>
+              </ul>
 
-          </div>
+            </div>
 
-        )}
+          )}
 
         <div className="match-buttons">
 

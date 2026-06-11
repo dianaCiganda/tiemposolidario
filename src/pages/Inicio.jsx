@@ -1,9 +1,10 @@
 import React from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, UNSAFE_createClientRoutesWithHMRRevalidationOptOut } from "react-router-dom";
 import logo from "../assets/logo.png";
 import manos from "../assets/manosUnidas.jpg";
 import "../stiles/Inicio.css";
-import tiempoSolidario from "../videos/tiempoSolidario.mp4"
+import tiempoSolidario from "../videos/tiempoSolidario.mp4";
+import Carrusel from "../componentes/Carrusel";
 
 function Inicio() {
 //este componente tiene un navabar especifico con inicio de sesion y registrarse
@@ -12,6 +13,7 @@ function Inicio() {
       <section className="tiempo-solidario"> 
         <div className="contenido">
           <img src={logo} alt="Logo Tiempo Solidario" className="logo" />
+    <Carrusel/>
 
           <p>
   En <strong>Tiempo Solidario</strong> creemos que cada acto, por pequeño que parezca,

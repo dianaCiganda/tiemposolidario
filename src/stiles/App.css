@@ -1,5 +1,25 @@
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
-  background-color: #e6a4ff;
+     background:
+    radial-gradient(
+      circle at top left,
+      rgba(230, 164, 255, 0.45) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(168, 85, 247, 0.35) 0%,
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #97368c 0%,
+      #f0ebf6 30%,
+      #b3acba 60%,
+      #ffffff 100%
+    );
+
+  background-attachment: fixed;
+  color: #333;
 }

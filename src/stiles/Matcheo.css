@@ -6,12 +6,15 @@
 .match-card {
   background: #fff;
   width: 90%;
-  max-width: 380px;
+  max-width: 480px;
   margin: auto;
   padding: 20px;
   border-radius: 20px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
   animation: fade 0.4s ease;
+  height: 700px;
+  font-size: 2rem;
+  margin-top: 150px;
 }
 
 .match-foto {
@@ -78,7 +81,31 @@
   font-size: 1.3rem;
   color: #555;
 }
+.valoracion {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 15px 0;
+  position: relative;
+  z-index: 9999;
+}
 
+.estrella {
+  font-size: 2rem;
+  color: #d1d5db;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  z-index: 9999;
+}
+
+.estrella:hover {
+  color: gold;
+}
+
+.estrella.activa {
+  color: gold;
+}
 
 @keyframes fade {
   from {
@@ -106,4 +133,11 @@
   .btn-contactar {
     font-size: 0.9rem;
   }
+ .contador-usuarios {
+  margin-bottom: 15px;
+  color: #6b2875;
+  font-weight: bold;
+}
+
+
 }

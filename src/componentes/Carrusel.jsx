@@ -1,10 +1,12 @@
-import { useState } from "react";
-import "./Carrusel.css";
+import { useEffect, useState } from "react";
+import "../stiles/Carrusel.css";
 
-import carrusel1 from "../../assets/carrusel1.jpg";
-import carrusel2 from "../../assets/carrusel2.jpg";
-import carrusel3 from "../../assets/carrusel3.jpg";
-import carrusel4 from "../../assets/carrusel4.jpg";
+import carrusel1 from "../assets/carrusel1.jpeg";
+import carrusel2 from "../assets/carrusel2.jpeg";
+import carrusel3 from "../assets/carrusel3.jpeg";
+import carrusel4 from "../assets/carrusel4.jpeg";
+import carrusel5 from "../assets/carrusel5.jpeg";
+import carrusel6 from "../assets/carrusel6.jpeg";
 
 function Carrusel() {
   const imagenes = [
@@ -21,9 +23,8 @@ function Carrusel() {
 
   const siguiente = () => {
     setIndiceActual((prev) =>
-      prev === imagenes.length - 1
-        ? 0
-        : prev + 1
+      (prev + 1) %
+      imagenes.length
     );
   };
 
@@ -34,6 +35,20 @@ function Carrusel() {
         : prev - 1
     );
   };
+
+  // Cambio automático
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setIndiceActual((prev) =>
+        (prev + 1) %
+        imagenes.length
+      );
+    }, 4000);
+
+    return () => {
+      clearInterval(intervalo);
+    };
+  }, []);
 
   return (
     <div className="carrusel">
@@ -46,9 +61,7 @@ function Carrusel() {
 
       <img
         src={imagenes[indiceActual]}
-        alt={`Slide ${
-          indiceActual + 1
-        }`}
+        alt={`Slide ${indiceActual + 1}`}
         className="carrusel-imagen"
       />
 
@@ -60,21 +73,19 @@ function Carrusel() {
       </button>
 
       <div className="carrusel-indicadores">
-        {imagenes.map(
-          (_, index) => (
-            <button
-              key={index}
-              className={
-                index === indiceActual
-                  ? "indicador activo"
-                  : "indicador"
-              }
-              onClick={() =>
-                setIndiceActual(index)
-              }
-            />
-          )
-        )}
+        {imagenes.map((_, index) => (
+          <button
+            key={index}
+            className={
+              index === indiceActual
+                ? "indicador activo"
+                : "indicador"
+            }
+            onClick={() =>
+              setIndiceActual(index)
+            }
+          />
+        ))}
       </div>
     </div>
   );
