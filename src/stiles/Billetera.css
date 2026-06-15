@@ -11,7 +11,7 @@
   background-color: #f3d9ff;
   border-radius: 15px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  width: 350px;
+  width: 450px;
   text-align: center;
   overflow: hidden;
   transition: transform 0.3s ease;
@@ -29,6 +29,7 @@
   justify-content: center;
   gap: 10px;
   color: #51145b;
+  font-size: 1.5rem;
 }
 
 .billetera-icon {
@@ -42,11 +43,19 @@
 }
 
 .billetera-body p {
-  font-size: 1rem;
+  font-size: 2rem;
   margin-bottom: 15px;
 }
 
-
+.billetera-saldo {
+  display: inline-block;
+  background-color: #e9b6ff;
+  color: #51145b;
+  font-size: 1.8rem;
+  padding: 10px 25px;
+  border-radius: 12px;
+  font-weight: bold;
+}
 
 /* ============================== */
 /* 📱 Diseño Responsive */

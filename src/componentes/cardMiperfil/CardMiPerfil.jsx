@@ -143,7 +143,7 @@ const CardMiPerfil = ({ usuario }) => {
           },
 
           body: JSON.stringify({
-            nombre_curso: nuevoNombre,
+            nombre_curso: nuevoCurso,
           }),
         }
       );
@@ -235,7 +235,7 @@ const CardMiPerfil = ({ usuario }) => {
 
         throw new Error(
           data.message ||
-            "Error al eliminar"
+          "Error al eliminar"
         );
       }
 
@@ -278,20 +278,20 @@ const CardMiPerfil = ({ usuario }) => {
             {usuario.correo}
           </p>
 
-      </div>
+        </div>
 
-      <div className="perfil-foto-navbar">
-    <img
-      src={
-        usuario.foto &&
-        usuario.foto.trim() !== ""
-        ? usuario.foto
-        : "https://i.imgur.com/Xrl7lYV.png"
-      }
-      alt="Foto de perfil"
-      className="perfil-foto"
-      />
-  </div>
+        <div className="perfil-foto-navbar">
+          <img
+            src={
+              usuario.foto &&
+                usuario.foto.trim() !== ""
+                ? usuario.foto
+                : "https://i.imgur.com/Xrl7lYV.png"
+            }
+            alt="Foto de perfil"
+            className="perfil-foto"
+          />
+        </div>
       </div>
 
       <div className="perfil-acerca">
@@ -301,7 +301,7 @@ const CardMiPerfil = ({ usuario }) => {
         <p className="descripcion">
 
           {usuario.acercaDeMi &&
-          usuario.acercaDeMi.trim() !== ""
+            usuario.acercaDeMi.trim() !== ""
             ? usuario.acercaDeMi
             : "Este usuario todavía no agregó una descripción."}
 
