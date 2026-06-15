@@ -1,383 +1,185 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import ChatModal from "../componentes/chat/Chat";
 import "../stiles/Matcheo.css";
 
 const Matcheo = () => {
-  const [usuarios, setUsuarios] =
-    useState([]);
+  const [usuarios, setUsuarios] = useState([]);
+  const [indice, setIndice] = useState(0);
 
-  const [loading, setLoading] =
-    useState(true);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const [error, setError] =
-    useState("");
+  const [chatActivo, setChatActivo] = useState(null);
+  const [promedios, setPromedios] = useState({});
 
-  const [indexActual, setIndexActual] =
-    useState(0);
+  const token = localStorage.getItem("token");
 
-  const [chatActivo, setChatActivo] =
-    useState(null);
+  const usuarioLogueado = JSON.parse(
+    localStorage.getItem("usuarioLogueado") || "{}"
+  );
 
-  const [valoraciones, setValoraciones] =
-    useState({});
+  const usuarioLogueadoId = usuarioLogueado?.id;
 
-  const usuarioLogueado =
-    JSON.parse(
-      localStorage.getItem(
-        "usuarioLogueado"
-      )
-    );
+  // usuario actual SIEMPRE depende de índice
+  const usuarioActual = useMemo(
+    () => usuarios[indice] || null,
+    [usuarios, indice]
+  );
 
-  const token =
-    localStorage.getItem("token");
+  const usuarioId = usuarioActual ? Number(usuarioActual.id) : null;
 
+  // =========================
+  // CARGAR USUARIOS
+  // =========================
   useEffect(() => {
+    const cargar = async () => {
+      try {
+        setLoading(true);
 
-    const valoracionesGuardadas =
-      localStorage.getItem(
-        "valoracionesUsuarios"
-      );
+        const res = await fetch("http://localhost:3000/usuarios", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
 
-    if (
-      valoracionesGuardadas
-    ) {
+        const data = await res.json();
 
-      setValoraciones(
-        JSON.parse(
-          valoracionesGuardadas
-        )
-      );
-    }
+        const filtrados = data.filter(
+          (u) => Number(u.id) !== Number(usuarioLogueadoId)
+        );
 
-  }, []);
-
-  useEffect(() => {
-
-    const cargarUsuarios =
-      async () => {
-
-        try {
-
-          if (
-            !usuarioLogueado
-          ) {
-
-            throw new Error(
-              "No hay usuario logueado"
-            );
-          }
-
-          if (
-            !usuarioLogueado.id
-          ) {
-
-            throw new Error(
-              "El usuario logueado no tiene un ID válido"
-            );
-          }
-
-          const response =
-            await fetch(
-              "http://localhost:3000/usuarios",
-              {
-                headers: {
-                  Authorization:
-                    `Bearer ${token}`,
-                  "Content-Type":
-                    "application/json",
-                },
-              }
-            );
-
-          if (
-            !response.ok
-          ) {
-
-            const errorText =
-              await response.text();
-
-            throw new Error(
-              errorText
-            );
-          }
-
-          const usuariosBackend =
-            await response.json();
-
-          const usuariosFiltrados =
-            usuariosBackend.filter(
-              (u) =>
-                Number(u.id) !==
-                Number(
-                  usuarioLogueado.id
-                )
-            );
-
-          setUsuarios(
-            usuariosFiltrados
-          );
-
-          setIndexActual(0);
-
-        } catch (error) {
-
-          console.error(
-            error
-          );
-
-          setError(
-            error.message
-          );
-
-        } finally {
-
-          setLoading(
-            false
-          );
-        }
-      };
-
-    cargarUsuarios();
-
-  }, [token]);
-
-  const descartar = () => {
-
-    if (
-      usuarios.length === 0
-    ) {
-      return;
-    }
-
-    setIndexActual(
-      (prev) =>
-        (prev + 1) %
-        usuarios.length
-    );
-  };
-
-  const valorarUsuario = (
-    usuarioId,
-    puntuacion
-  ) => {
-
-    const id =
-      String(usuarioId);
-
-    // Si ya fue valorado,
-    // no permitir modificarlo
-    if (
-      valoraciones[id] !==
-      undefined
-    ) {
-      return;
-    }
-
-    const nuevasValoraciones =
-    {
-      ...valoraciones,
-      [id]: puntuacion,
+        setUsuarios(filtrados);
+        setIndice(0);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
     };
 
-    setValoraciones(
-      nuevasValoraciones
-    );
+    cargar();
+  }, [token, usuarioLogueadoId]);
 
-    localStorage.setItem(
-      "valoracionesUsuarios",
-      JSON.stringify(
-        nuevasValoraciones
-      )
+  // =========================
+  // 🔥 PROMEDIO (FORZADO SIEMPRE AL CAMBIAR MATCH)
+  // =========================
+  useEffect(() => {
+    if (!usuarioId) return;
+
+    const cargarPromedio = async () => {
+      try {
+        const res = await fetch(
+          `http://localhost:3000/valoraciones/promedio/${usuarioId}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        const data = await res.json();
+
+        setPromedios((prev) => ({
+          ...prev,
+          [usuarioId]: {
+            promedio: data?.promedio ?? 0,
+            cantidad: data?.cantidad ?? 0,
+          },
+        }));
+      } catch (err) {
+        setPromedios((prev) => ({
+          ...prev,
+          [usuarioId]: { promedio: 0, cantidad: 0 },
+        }));
+      }
+    };
+
+    cargarPromedio();
+  }, [usuarioId, indice]); // 🔥 CLAVE: índice fuerza recarga real
+
+  // =========================
+  // DESCARTAR
+  // =========================
+  const descartar = () => {
+    setIndice((prev) =>
+      usuarios.length === 0 ? 0 : (prev + 1) % usuarios.length
     );
   };
-  if (loading) {
 
-    return (
-      <h2 className="sin-matches">
-        Cargando usuarios...
-      </h2>
-    );
-  }
+  // =========================
+  // ESTADOS UI
+  // =========================
+  if (loading) return <h2 className="sin-matches">Cargando...</h2>;
+  if (error) return <h2 className="sin-matches">{error}</h2>;
+  if (!usuarioActual)
+    return <h2 className="sin-matches">No hay más usuarios</h2>;
 
-  if (error) {
-
-    return (
-      <h2 className="sin-matches">
-        Error: {error}
-      </h2>
-    );
-  }
-
-  if (
-    usuarios.length === 0
-  ) {
-
-    return (
-      <h2 className="sin-matches">
-        No hay otras personas para mostrar
-      </h2>
-    );
-  }
-
-  const usuarioActual =
-    usuarios[indexActual];
+  const promedio = promedios[usuarioId]?.promedio ?? 0;
+  const cantidad = promedios[usuarioId]?.cantidad ?? 0;
 
   return (
-
     <div className="matcheo-container">
+      <h2>Personas para conectar</h2>
 
-      <h2>
-        Personas para conectar
-      </h2>
-      <div className="match-card">
+      {/* 🔥 KEY IMPORTANTE PARA RESET VISUAL ENTRE MATCHES */}
+      <div key={usuarioId} className="match-card">
 
         <img
           src={
-            usuarioActual.foto &&
-              usuarioActual.foto.trim() !==
-              ""
+            usuarioActual.foto?.trim()
               ? usuarioActual.foto
               : "https://i.imgur.com/Xrl7lYV.png"
           }
           className="match-foto"
-          alt={
-            usuarioActual.nombre
-          }
+          alt={usuarioActual.nombre}
         />
 
         <h3>
-          {
-            usuarioActual.nombre
-          }{" "}
-          {
-            usuarioActual.apellido
-          }
+          {usuarioActual.nombre} {usuarioActual.apellido}
         </h3>
 
-        <div className="valoracion">
-
-          {[1, 2, 3, 4, 5].map(
-            (estrella) => (
-
-              <span
-                key={estrella}
-                className={`estrella ${estrella <=
-                    (valoraciones[
-                      String(
-                        usuarioActual.id
-                      )
-                    ] || 0)
-                    ? "activa"
-                    : ""
-                  } ${valoraciones[
-                    String(
-                      usuarioActual.id
-                    )
-                  ] !== undefined
-                    ? "bloqueada"
-                    : ""
-                  }`}
-                onClick={() =>
-                  valorarUsuario(
-                    usuarioActual.id,
-                    estrella
-                  )
-                }
-              >
-                ★
-              </span>
-
-            )
-          )}
-
+        {/* ⭐ ESTRELLAS SOLO VISUAL */}
+        <div className="valoracion-google">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <span
+              key={star}
+              className={`star ${
+                star <= Math.round(promedio) ? "filled" : ""
+              }`}
+            >
+              ★
+            </span>
+          ))}
         </div>
 
-        {usuarioActual.acercaDeMi && (
+        <p className="promedio-texto">
+          ⭐ {Number(promedio).toFixed(1)} / 5 ({cantidad} voto/s)
+        </p>
 
-          <p className="match-about">
-            {
-              usuarioActual.acercaDeMi
-            }
-          </p>
-
+        {usuarioActual.cursos?.length > 0 && (
+          <div className="match-cursos">
+            <h4>Cursos:</h4>
+            {usuarioActual.cursos.map((c) => (
+              <div key={c.id}>📌{c.nombre_curso}</div>
+            ))}
+          </div>
         )}
 
-        {usuarioActual.cursos &&
-          usuarioActual.cursos
-            .length > 0 && (
-
-            <div className="match-cursos">
-
-              <h4>
-                Cursos que dicta:
-              </h4>
-
-              <ul>
-
-                {usuarioActual.cursos.map(
-                  (
-                    curso,
-                    i
-                  ) => (
-
-                    <li key={i}>
-                      {
-                        curso.nombre_curso
-                      }
-                    </li>
-
-                  )
-                )}
-
-              </ul>
-
-            </div>
-
-          )}
-
         <div className="match-buttons">
-
-          <button
-            className="btn-descartar"
-            onClick={
-              descartar
-            }
-          >
+          <button className="btn-descartar" onClick={descartar}>
             Descartar
           </button>
 
           <button
             className="btn-contactar"
-            onClick={() =>
-              setChatActivo(
-                usuarioActual
-              )
-            }
+            onClick={() => setChatActivo(usuarioActual)}
           >
             Contactar
           </button>
-
         </div>
-
       </div>
 
       {chatActivo && (
-
         <ChatModal
-          usuario={
-            chatActivo
-          }
-          cerrar={() =>
-            setChatActivo(
-              null
-            )
-          }
+          usuario={chatActivo}
+          cerrar={() => setChatActivo(null)}
         />
-
       )}
-
     </div>
-
   );
 };
 

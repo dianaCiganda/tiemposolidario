@@ -1,12 +1,31 @@
-
+body{
+    background:
+    radial-gradient(
+      circle at top left,
+      rgba(230, 164, 255, 0.45) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(168, 85, 247, 0.35) 0%,
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #97368c 0%,
+      #f0ebf6 30%,
+      #b3acba 60%,
+      #ffffff 100%
+    );
+}
 .contact-section {
-  background-color: #e6a4ff;
   color: #51145b;
   padding: 80px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
   font-family: "Poppins", sans-serif;
+  font-size: 25px;
 }
 
 .contact-container {
@@ -27,7 +46,7 @@
 
 .contact-container p {
   color: #51145b;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   margin-bottom: 30px;
   line-height: 1.7;
 }
@@ -52,7 +71,7 @@
   padding: 12px 15px;
   border-radius: 10px;
   border: 1px solid #cbd5e1;
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-family: "Poppins", sans-serif;
   background-color: #f8fafc;
   transition: all 0.3s ease;
@@ -79,6 +98,9 @@
   color: white;
   border:#7c3aed;
   margin-top: 20px;
+  width: 300px;
+  height: 50px;
+  font-size: 1.5rem;
 }
 
 .btn-enviar:hover {

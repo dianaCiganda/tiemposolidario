@@ -55,7 +55,7 @@
 .contenedor-password {
   display: flex;
   align-items: center;
-  width: 300px;
+  width: 500px;
   max-width: 90%;
   gap: 8px;
 }
@@ -95,7 +95,7 @@
   border-radius: 10px;
   background: white;
   color: #3b0764;
-  width: 400px;
+  width: 500px;
   max-width: 90%;
 }
 
