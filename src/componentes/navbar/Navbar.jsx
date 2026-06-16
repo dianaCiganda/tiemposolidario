@@ -12,7 +12,7 @@ import "../navbar/Navbar.css";
 import logo from "../../assets/logo.png";
 
 const API_URL =
-  "http://localhost:3000/notificaciones";
+  `${import.meta.env.VITE_API_URL}/notificaciones`;
 
 const Navbar = () => {
 

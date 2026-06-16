@@ -1,0 +1,137 @@
+.avatar-guia {
+  position: absolute;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 10px;
+
+  z-index: 9999;
+
+  transition:
+    top 1s ease,
+    left 1s ease;
+}
+
+.avatar-chat {
+  width: 280px;
+
+  background: white;
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.2);
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+.avatar-chat h3 {
+  margin-top: 0;
+
+  margin-bottom: 10px;
+
+  font-size: 20px;
+}
+
+.avatar-chat p {
+  margin-bottom: 15px;
+}
+
+.avatar-personaje {
+  width: 70px;
+
+  height: 70px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  font-size: 40px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  box-shadow:
+    0 0 15px rgba(0, 0, 0, 0.3);
+
+  animation:
+    flotar 2s infinite;
+}
+
+.avatar-botones {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.avatar-botones button {
+  flex: 1;
+
+  padding: 8px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  background: #4caf50;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: bold;
+}
+
+.avatar-botones button:disabled {
+  background: #cccccc;
+
+  cursor: not-allowed;
+}
+
+.elemento-destacado {
+  box-shadow:
+    0 0 25px #4caf50;
+
+  border-radius: 15px;
+
+  transition: 0.5s;
+}
+
+@keyframes flotar {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .avatar-guia {
+    flex-direction: column-reverse;
+
+    align-items: flex-start;
+  }
+
+  .avatar-chat {
+    width: 240px;
+  }
+}

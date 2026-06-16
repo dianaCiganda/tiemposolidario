@@ -1,7 +1,7 @@
 import "../stiles/Billetera.css";
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:3000/billetera";
+const API_URL = `${import.meta.env.VITE_API_URL}/billetera`;
 
 const Billetera = () => {
 

@@ -110,7 +110,7 @@ const RegistroUsuario = () => {
       // =========================
       // 1. CREAR USUARIO
       // =========================
-      const resUsuario = await fetch("http://localhost:3000/usuarios", {
+      const resUsuario = await fetch(`${import.meta.env.VITE_API_URL}/usuarios`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -134,7 +134,7 @@ const RegistroUsuario = () => {
       // =========================
       // 2. LOGIN AUTOMÁTICO
       // =========================
-      const resLogin = await fetch("http://localhost:3000/auth/login", {
+      const resLogin = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -148,7 +148,7 @@ const RegistroUsuario = () => {
       const token = loginData.access_token;
 
       localStorage.setItem("token", token);
-      const res = await fetch("http://localhost:3000/auth/profile", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/profile`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -166,7 +166,7 @@ const RegistroUsuario = () => {
         }));
 
         const resCursos = await fetch(
-          `http://localhost:3000/cursos/${usuarioCreado.id}`,
+          `${import.meta.env.VITE_API_URL}/cursos/${usuarioCreado.id}`,
           {
             method: "POST",
             headers: {

@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import "../stiles/Notificaciones.css";
 import Swal from "sweetalert2";
 
-const API_URL = "http://localhost:3000/notificaciones";
-const VALORACIONES_URL = "http://localhost:3000/valoraciones";
+const API_URL = `${import.meta.env.VITE_API_URL}/notificaciones`;
+const VALORACIONES_URL = `${import.meta.env.VITE_API_URL}/valoraciones`;
 
 const Notificaciones = () => {
   const [notificaciones, setNotificaciones] = useState([]);
