@@ -11,52 +11,49 @@ function InicioSesion({ setIsLoggedIn }) {
     useState(false);
 
   const handleLogin = async (e) => {
-
     e.preventDefault();
 
-    const correo =
-      e.target.correo.value;
-
-    const contrasenia =
-      e.target.contrasenia.value;
+    const correo = e.target.correo.value;
+    const contrasenia = e.target.contrasenia.value;
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ correo, contrasenia }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/auth/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ correo, contrasenia }),
+        }
+      );
 
       console.log("STATUS:", response.status);
 
-      const raw = await response.text();
-      console.log("RAW RESPONSE:", raw);
-
+      // 🔥 LEER SOLO UNA VEZ
       const text = await response.text();
+      console.log("RAW RESPONSE:", text);
 
-      const data = text ? JSON.parse(text) : {};
-      const token =
-        data.access_token;
-
-      if (!token) {
-
-        throw new Error(
-          "No llegó token del backend"
-        );
+      // 🔥 PARSE SEGURO
+      let data = {};
+      if (text) {
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          throw new Error("El backend no devolvió JSON válido");
+        }
       }
 
-      localStorage.setItem(
-        "token",
-        token
-      );
+      const token = data.access_token;
 
+      if (!token) {
+        throw new Error("No llegó token del backend");
+      }
+
+      localStorage.setItem("token", token);
       localStorage.setItem(
         "usuarioLogueado",
-        JSON.stringify(
-          data.usuario
-        )
+        JSON.stringify(data.usuario)
       );
 
       setIsLoggedIn(true);
@@ -71,15 +68,12 @@ function InicioSesion({ setIsLoggedIn }) {
       navigate("/miperfil");
 
     } catch (error) {
-
       console.error(error);
 
       Swal.fire({
         icon: "error",
         title: "Error",
-        text:
-          error.message ||
-          "Correo o contraseña incorrectos",
+        text: error.message || "Error en el login",
       });
     }
   };
