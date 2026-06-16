@@ -21,34 +21,22 @@ function InicioSesion({ setIsLoggedIn }) {
       e.target.contrasenia.value;
 
     try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ correo, contrasenia }),
+      });
 
-      const response =
-        await fetch(
-          `${import.meta.env.VITE_API_URL}/auth/login`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-            body: JSON.stringify({
-              correo,
-              contrasenia,
-            }),
-          }
-        );
+      console.log("STATUS:", response.status);
 
-      if (!response.ok) {
+      const raw = await response.text();
+      console.log("RAW RESPONSE:", raw);
 
-        const errorText =
-          await response.text();
+      const text = await response.text();
 
-        throw new Error(errorText);
-      }
-
-      const data =
-        await response.json();
-
+      const data = text ? JSON.parse(text) : {};
       const token =
         data.access_token;
 
@@ -95,7 +83,7 @@ function InicioSesion({ setIsLoggedIn }) {
       });
     }
   };
-
+  console.log("API:", import.meta.env.VITE_API_URL);
   return (
 
     <form
