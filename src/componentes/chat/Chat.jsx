@@ -33,7 +33,7 @@ const ChatModal = ({ usuario, cerrar }) => {
     try {
 
       const res = await fetch(
-        `http://localhost:3000/mensajes/${usuarioLogueado.id}`,
+        `${import.meta.env.VITE_API_URL}/mensajes/${usuarioLogueado.id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -105,7 +105,7 @@ const ChatModal = ({ usuario, cerrar }) => {
 
       const response =
         await fetch(
-          "http://localhost:3000/mensajes",
+          `${import.meta.env.VITE_API_URL}/mensajes`,
           {
             method: "POST",
             headers: {

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import "../cardMiperfil/CardMiPerfil.css";
 
-const API_URL = "http://localhost:3000/cursos";
+const API_URL = `${import.meta.env.VITE_API_URL}/cursos`;
 
 const CardMiPerfil = ({ usuario }) => {
 

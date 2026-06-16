@@ -36,7 +36,7 @@ const Matcheo = () => {
       try {
         setLoading(true);
 
-        const res = await fetch("http://localhost:3000/usuarios", {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/usuarios`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -67,7 +67,7 @@ const Matcheo = () => {
     const cargarPromedio = async () => {
       try {
         const res = await fetch(
-          `http://localhost:3000/valoraciones/promedio/${usuarioId}`,
+          `${import.meta.env.VITE_API_URL}/valoraciones/promedio/${usuarioId}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
 

@@ -84,7 +84,7 @@ const PanelHoras = ({
 
         const response =
           await fetch(
-            `http://localhost:3000/registro-horas/${usuario.id}`,
+            `https://proyectofinal-1-qzvx.onrender.com/registro-horas/${usuario.id}`,
             {
               headers:
                 authHeaders,
@@ -129,7 +129,7 @@ const PanelHoras = ({
 
         const response =
           await fetch(
-            `http://localhost:3000/billetera/usuario/${usuario.id}`,
+            `https://proyectofinal-1-qzvx.onrender.com/billetera/usuario/${usuario.id}`,
             {
               headers:
                 authHeaders,
@@ -200,7 +200,7 @@ const PanelHoras = ({
 
         const responseUsuario =
           await fetch(
-            `http://localhost:3000/usuarios/dni/${alumnoDni}`,
+            `${import.meta.env.VITE_API_URL}//usuarios/dni/${alumnoDni}`,
             {
               headers:
                 authHeaders,
@@ -219,7 +219,7 @@ const PanelHoras = ({
 
         const response =
           await fetch(
-            "http://localhost:3000/registro-horas",
+            `${import.meta.env.VITE_API_URL}/registro-horas`,
             {
               method: "POST",
 
