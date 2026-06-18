@@ -4,11 +4,8 @@ import Swal from "sweetalert2";
 import "../stiles/Inicio.css";
 
 function InicioSesion({ setIsLoggedIn }) {
-
   const navigate = useNavigate();
-
-  const [mostrarContrasenia, setMostrarContrasenia] =
-    useState(false);
+  const [mostrarContrasenia, setMostrarContrasenia] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -30,31 +27,35 @@ function InicioSesion({ setIsLoggedIn }) {
 
       console.log("STATUS:", response.status);
 
-      // 🔥 LEER SOLO UNA VEZ
-      const text = await response.text();
-      console.log("RAW RESPONSE:", text);
-
-      // 🔥 PARSE SEGURO
-      let data = {};
-      if (text) {
+      // 🔴 SI EL BACKEND RESPONDE CON ERROR (Ej: 401, 404, 500)
+      if (!response.ok) {
+        let mensajeError = "Error en el login";
         try {
-          data = JSON.parse(text);
-        } catch (err) {
-          throw new Error("El backend no devolvió JSON válido");
+          // Intentamos leer el JSON de error del backend
+          const errorData = await response.json();
+          mensajeError = errorData.message || mensajeError;
+        } catch {
+          // Si no era un JSON, leemos como texto plano
+          const errorText = await response.text();
+          mensajeError = errorText || mensajeError;
         }
+        throw new Error(mensajeError);
       }
 
-      const token = data.access_token;
+      // 🟢 SI TODO SALIÓ BIEN
+      const data = await response.json();
+      console.log("DATA:", data);
+
+      // Cambiado para soportar tanto 'access_token' como 'token' por si acaso
+      const token = data?.access_token || data?.token;
 
       if (!token) {
-        throw new Error("No llegó token del backend");
+        throw new Error("El backend no devolvió el token de acceso");
       }
 
+      // Guardar datos en el almacenamiento local
       localStorage.setItem("token", token);
-      localStorage.setItem(
-        "usuarioLogueado",
-        JSON.stringify(data.usuario)
-      );
+      localStorage.setItem("usuarioLogueado", JSON.stringify(data.usuario || data));
 
       setIsLoggedIn(true);
 
@@ -68,23 +69,18 @@ function InicioSesion({ setIsLoggedIn }) {
       navigate("/miperfil");
 
     } catch (error) {
-      console.error(error);
+      console.error("Login Error:", error);
 
       Swal.fire({
         icon: "error",
-        title: "Error",
-        text: error.message || "Error en el login",
+        title: "No se pudo iniciar sesión",
+        text: error.message === "Unauthorized" ? "Correo o contraseña incorrectos" : error.message,
       });
     }
   };
-  console.log("API:", import.meta.env.VITE_API_URL);
+
   return (
-
-    <form
-      className="form-login"
-      onSubmit={handleLogin}
-    >
-
+    <form className="form-login" onSubmit={handleLogin}>
       <h2 className="titulo-form">Inicia sesión</h2>
 
       <input
@@ -96,11 +92,7 @@ function InicioSesion({ setIsLoggedIn }) {
 
       <div className="contenedor-password">
         <input
-          type={
-            mostrarContrasenia
-              ? "text"
-              : "password"
-          }
+          type={mostrarContrasenia ? "text" : "password"}
           name="contrasenia"
           placeholder="Contraseña"
           required
@@ -109,25 +101,15 @@ function InicioSesion({ setIsLoggedIn }) {
         <button
           type="button"
           className="boton-ojo"
-          onClick={() =>
-            setMostrarContrasenia(
-              !mostrarContrasenia
-            )
-          }
+          onClick={() => setMostrarContrasenia(!mostrarContrasenia)}
         >
-          {mostrarContrasenia
-            ? "🙈"
-            : "👁️"}
+          {mostrarContrasenia ? "🙈" : "👁️"}
         </button>
       </div>
 
-      <button
-        type="submit"
-        className="boton-secundario"
-      >
+      <button type="submit" className="boton-secundario">
         Ingresar
       </button>
-
     </form>
   );
 }
