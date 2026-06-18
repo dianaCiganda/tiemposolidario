@@ -1,62 +1,148 @@
 .matcheo-container {
   text-align: center;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .match-card {
   background: #fff;
   width: 90%;
-  max-width: 480px;
+  max-width: 440px; /* Reducido un toque para estilizarlo más */
   margin: auto;
-  padding: 20px;
+  padding: 25px;
   border-radius: 20px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   animation: fade 0.4s ease;
-  height: 700px;
-  font-size: 2rem;
-  margin-top: 150px;
+  
+  /* 🟢 CAMBIOS CLAVE PARA RESPONSIVE y AJUSTE DE CONTENIDO */
+  min-height: 520px;       /* Un alto mínimo cómodo en vez de fijo */
+  height: auto;            /* Crece de forma dinámica si hay mucho texto */
+  font-size: 1rem;         /* Base balanceada en vez de 2rem */
+  margin-top: 100px;       /* Ajustado para no tirarlo tan abajo */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Mantiene los botones siempre abajo */
+  box-sizing: border-box;
 }
 
 .match-foto {
-  width: 140px;
-  height: 140px;
+  width: 130px;
+  height: 130px;
   object-fit: cover;
   border-radius: 50%;
-  margin-bottom: 15px;
+  margin: 0 auto 15px auto;
   border: 4px solid #e9b6ff;
+  display: block;
+}
+
+/* Títulos internos de la tarjeta */
+.match-card h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.4rem;
+  color: #222;
 }
 
 .match-about {
   margin: 10px 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #333;
 }
 
-.match-cursos {
-  margin: 15px 0;
+/* 🟢 SECCIÓN ACERCA DE MÍ AJUSTADA */
+.match-acerca-de-mi {
+  margin: 12px 0;
   text-align: left;
+  padding: 0 5px;
+}
+
+.match-acerca-de-mi h4 {
+  margin: 0 0 4px 0;
   font-size: 0.95rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.match-cursos ul {
-  padding-left: 20px;
+.descripcion-usuario {
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.4;
+  font-style: italic;
+  margin: 0;
 }
 
+/* 🟢 SECCIÓN CURSOS AJUSTADA (Letra más chica y compacta) */
+.match-cursos {
+  margin: 12px 0;
+  text-align: left;
+  padding: 0 5px;
+}
+
+.match-cursos h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Estilo para los ítems de cursos 📌 */
+.match-cursos div {
+  font-size: 0.85rem; /* Letra un poco más chica como pediste */
+  color: #444;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+/* ⭐ ESTRELLAS Y VALORACIONES */
+.valoracion-google {
+  display: flex;
+  justify-content: center; /* Centradas horizontalmente */
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.star {
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  color: #ccc;
+}
+
+.star.filled {
+  color: #f5c518;
+  transform: scale(1.1);
+  text-shadow: 0 0 6px rgba(245, 197, 24, 0.4);
+}
+
+.star:hover {
+  transform: scale(1.3);
+}
+
+.promedio-texto {
+  font-size: 0.95rem; /* Más armónico con el resto de la tarjeta */
+  color: #555;
+  margin: 4px 0 15px 0;
+}
+
+/* 🟢 BOTONES */
 .match-buttons {
   display: flex;
   justify-content: space-between;
-  margin-top: 20px;
+  margin-top: auto; /* Empuja los botones siempre al final de la tarjeta */
+  padding-top: 15px;
 }
 
 .btn-descartar,
 .btn-contactar {
   width: 48%;
-  padding: 10px;
+  padding: 12px;
   border-radius: 12px;
   border: none;
   cursor: pointer;
   font-weight: bold;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
 }
 
 .btn-descartar {
@@ -79,84 +165,15 @@
 
 .sin-matches {
   margin-top: 40px;
-  font-size: 1.3rem;
-  color: #555;
-}
-.valoracion {
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-  margin: 15px 0;
-  position: relative;
-  z-index: 9999;
-}
-
-.estrella {
-  font-size: 2rem;
-  color: #d1d5db;
-  cursor: pointer;
-  user-select: none;
-  position: relative;
-  z-index: 9999;
-}
-
-.estrella:hover {
-  color: gold;
-}
-
-.estrella.activa {
-  color: gold;
-}
-.valoracion-google {
-  display: flex;
-  gap: 5px;
-  margin: 10px 0;
-}
-
-.star {
-  font-size: 28px;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-  color: #ccc;
-}
-
-.star.filled {
-  color: #f5c518;
-  transform: scale(1.15);
-  text-shadow: 0 0 8px rgba(245, 197, 24, 0.5);
-}
-
-.star:hover {
-  transform: scale(1.4);
-}
-
-.promedio-texto {
-  font-size: 25px;
-  color: #333;
-  transition: all 0.3s ease;
-}
-.match-acerca-de-mi {
-  margin: 15px 0;
-  text-align: left; /* Queda mejor leerlo alineado a la izquierda */
-  padding: 0 10px;
-}
-
-.match-acerca-de-mi h4 {
-  margin-bottom: 5px;
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: #555;
 }
 
-.descripcion-usuario {
-  font-size: 0.95rem;
-  color: #333;
-  line-height: 1.4;
-  font-style: italic;
-}
+/* REGLAS DE ANIMACIÓN */
 @keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -164,20 +181,26 @@
   }
 }
 
-
+/* 🟢 RESPONSIVE EN CELULARES */
 @media (max-width: 480px) {
   .match-card {
-    padding: 15px;
+    margin-top: 40px; /* En celulares no necesita tanto espacio arriba */
+    padding: 18px;
+    width: 95%;
   }
 
   .match-foto {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .match-card h3 {
+    font-size: 1.25rem;
   }
 
   .btn-descartar,
   .btn-contactar {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+    padding: 10px;
   }
-
 }
