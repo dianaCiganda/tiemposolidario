@@ -1,61 +1,170 @@
 .matcheo-container {
   text-align: center;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .match-card {
   background: #fff;
   width: 90%;
-  max-width: 480px;
+  max-width: 440px;
   margin: auto;
-  padding: 20px;
+  padding: 25px;
   border-radius: 20px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   animation: fade 0.4s ease;
-  height: 700px;
-  font-size: 2rem;
-  margin-top: 150px;
+  
+  min-height: 520px;
+  height: auto;
+  font-size: 1rem;
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  overflow: hidden; /* Evita que el contenido se salga */
 }
 
 .match-foto {
-  width: 140px;
-  height: 140px;
+  width: 130px;
+  height: 130px;
   object-fit: cover;
   border-radius: 50%;
-  margin-bottom: 15px;
+  margin: 0 auto 15px auto;
   border: 4px solid #e9b6ff;
+  display: block;
+}
+
+.match-card h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.4rem;
+  color: #222;
 }
 
 .match-about {
   margin: 10px 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #333;
 }
 
-.match-cursos {
-  margin: 15px 0;
+.match-acerca-de-mi {
+  margin: 12px 0;
   text-align: left;
+  padding: 0 5px;
 }
 
-.match-cursos ul {
-  padding-left: 20px;
+.match-acerca-de-mi h4 {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.descripcion-usuario {
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.4;
+  font-style: italic;
+  margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.match-cursos {
+  margin: 12px 0;
+  text-align: left;
+  padding: 0 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.match-cursos h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 🟢 NUEVO CONTENEDOR PARA LISTA DE CURSOS */
+.cursos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 🟢 ESTILO PARA CADA CURSO CON TAMAÑO 0.8rem */
+.curso-item {
+  font-size: 0.8rem !important;
+  color: #444;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word; /* Fuerza el quiebre de palabras largas */
+  padding: 4px 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.curso-item:last-child {
+  border-bottom: none;
+}
+
+/* ⭐ ESTRELLAS Y VALORACIONES */
+.valoracion-google {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.star {
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  color: #ccc;
+}
+
+.star.filled {
+  color: #f5c518;
+  transform: scale(1.1);
+  text-shadow: 0 0 6px rgba(245, 197, 24, 0.4);
+}
+
+.star:hover {
+  transform: scale(1.3);
+}
+
+.promedio-texto {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 4px 0 15px 0;
 }
 
 .match-buttons {
   display: flex;
   justify-content: space-between;
   margin-top: 20px;
+  padding-top: 10px;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .btn-descartar,
 .btn-contactar {
   width: 48%;
-  padding: 10px;
+  padding: 12px;
   border-radius: 12px;
   border: none;
   cursor: pointer;
   font-weight: bold;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
 }
 
 .btn-descartar {
@@ -78,84 +187,15 @@
 
 .sin-matches {
   margin-top: 40px;
-  font-size: 1.3rem;
-  color: #555;
-}
-.valoracion {
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-  margin: 15px 0;
-  position: relative;
-  z-index: 9999;
-}
-
-.estrella {
-  font-size: 2rem;
-  color: #d1d5db;
-  cursor: pointer;
-  user-select: none;
-  position: relative;
-  z-index: 9999;
-}
-
-.estrella:hover {
-  color: gold;
-}
-
-.estrella.activa {
-  color: gold;
-}
-.valoracion-google {
-  display: flex;
-  gap: 5px;
-  margin: 10px 0;
-}
-
-.star {
-  font-size: 28px;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-  color: #ccc;
-}
-
-.star.filled {
-  color: #f5c518;
-  transform: scale(1.15);
-  text-shadow: 0 0 8px rgba(245, 197, 24, 0.5);
-}
-
-.star:hover {
-  transform: scale(1.4);
-}
-
-.promedio-texto {
-  font-size: 25px;
-  color: #333;
-  transition: all 0.3s ease;
-}
-.match-acerca-de-mi {
-  margin: 15px 0;
-  text-align: left; /* Queda mejor leerlo alineado a la izquierda */
-  padding: 0 10px;
-}
-
-.match-acerca-de-mi h4 {
-  margin-bottom: 5px;
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: #555;
 }
 
-.descripcion-usuario {
-  font-size: 0.95rem;
-  color: #333;
-  line-height: 1.4;
-  font-style: italic;
-}
+/* REGLAS DE ANIMACIÓN */
 @keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -163,26 +203,58 @@
   }
 }
 
-
+/* 🟢 RESPONSIVE EN CELULARES */
 @media (max-width: 480px) {
   .match-card {
-    padding: 15px;
+    margin-top: 40px;
+    padding: 18px;
+    width: 95%;
+    min-height: 450px;
   }
 
   .match-foto {
-    width: 120px;
-    height: 120px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .match-card h3 {
+    font-size: 1.25rem;
   }
 
   .btn-descartar,
   .btn-contactar {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+    padding: 10px;
   }
- .contador-usuarios {
-  margin-bottom: 15px;
-  color: #6b2875;
-  font-weight: bold;
+
+  .curso-item {
+    font-size: 0.75rem !important; /* Aún más pequeño en móviles */
+  }
 }
 
+/* 🟢 AJUSTES PARA PANTALLAS MUY PEQUEÑAS */
+@media (max-width: 360px) {
+  .match-card {
+    padding: 12px;
+    min-height: 400px;
+  }
 
+  .match-foto {
+    width: 90px;
+    height: 90px;
+  }
+
+  .match-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .curso-item {
+    font-size: 0.7rem !important;
+  }
+
+  .btn-descartar,
+  .btn-contactar {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
 }
