@@ -408,7 +408,7 @@ const RegistroUsuario = () => {
 
             <textarea
               name="acercaDeMi"
-              placeholder="Acerca de mí (opcional)"
+              placeholder="Acerca de mí"
               value={formData.acercaDeMi}
               onChange={handleonChange}
             />
