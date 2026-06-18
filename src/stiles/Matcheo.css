@@ -134,7 +134,24 @@
   color: #333;
   transition: all 0.3s ease;
 }
+.match-acerca-de-mi {
+  margin: 15px 0;
+  text-align: left; /* Queda mejor leerlo alineado a la izquierda */
+  padding: 0 10px;
+}
 
+.match-acerca-de-mi h4 {
+  margin-bottom: 5px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.descripcion-usuario {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+  font-style: italic;
+}
 @keyframes fade {
   from {
     opacity: 0;
