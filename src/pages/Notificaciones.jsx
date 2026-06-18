@@ -8,12 +8,39 @@ const VALORACIONES_URL = `${import.meta.env.VITE_API_URL}/valoraciones`;
 const Notificaciones = () => {
   const [notificaciones, setNotificaciones] = useState([]);
   const [cantidadNoLeidas, setCantidadNoLeidas] = useState(0);
+  const [usuariosValorados, setUsuariosValorados] = useState(new Set());
 
   const token = localStorage.getItem("token");
 
   const authHeaders = {
     Authorization: `Bearer ${token}`,
     "Content-Type": "application/json",
+  };
+
+  // =========================
+  // VERIFICAR SI YA VALORÓ AL USUARIO
+  // =========================
+  const verificarSiYaValoro = async (usuarioValoradoId) => {
+    try {
+      const usuarioLogueado = JSON.parse(localStorage.getItem("usuarioLogueado"));
+      if (!usuarioLogueado?.id) return false;
+
+      const res = await fetch(
+        `${VALORACIONES_URL}/verificar/${usuarioLogueado.id}/${usuarioValoradoId}`,
+        { headers: authHeaders }
+      );
+
+      if (!res.ok) {
+        // Si el endpoint no existe, asumimos que no ha valorado
+        return false;
+      }
+
+      const data = await res.json();
+      return data?.yaValoro || false;
+    } catch (error) {
+      console.error("Error verificando valoración:", error);
+      return false;
+    }
   };
 
   // =========================
@@ -34,12 +61,28 @@ const Notificaciones = () => {
   };
 
   // =========================
-  // VALORAR USUARIO
+  // VALORAR USUARIO (ACTUALIZADO)
   // =========================
-  const valorarUsuario = async (usuarioValoradoId) => {
-    const { value: rating } = await Swal.fire({
-      title: "Valorar usuario",
-      text: "Selecciona una puntuación",
+  const valorarUsuario = async (usuarioValoradoId, nombreUsuario = "usuario") => {
+    // Verificar si ya ha valorado antes de mostrar el diálogo
+    const yaValoro = await verificarSiYaValoro(usuarioValoradoId);
+    
+    if (yaValoro) {
+      // Mostrar mensaje de que ya fue valorado
+      Swal.fire({
+        icon: "info",
+        title: "Ya has valorado a este usuario",
+        text: `Ya has valorado a ${nombreUsuario} anteriormente. Solo puedes valorar a cada usuario una vez.`,
+        confirmButtonColor: "#3085d6",
+        confirmButtonText: "Entendido",
+      });
+      return;
+    }
+
+    // Si no ha valorado, mostrar el diálogo para valorar
+    const { value: rating, isConfirmed } = await Swal.fire({
+      title: `Valorar a ${nombreUsuario}`,
+      text: "Selecciona una puntuación del 1 al 5",
       input: "range",
       inputAttributes: {
         min: 1,
@@ -48,39 +91,73 @@ const Notificaciones = () => {
       },
       inputValue: 3,
       showCancelButton: true,
+      confirmButtonText: "Enviar valoración",
+      cancelButtonText: "Cancelar",
     });
 
-    if (!rating) return;
+    if (!isConfirmed || !rating) return;
 
     try {
       const res = await fetch(VALORACIONES_URL, {
         method: "POST",
         headers: authHeaders,
         body: JSON.stringify({
-          usuarioValoradoId,   // ✅ FIX IMPORTANTE
+          usuarioValoradoId,
           puntuacion: Number(rating),
         }),
       });
 
-      if (!res.ok) throw new Error("Error al valorar");
+      const data = await res.json();
+
+      if (!res.ok) {
+        // Verificar si el error es porque ya valoró
+        if (res.status === 400 && data?.message?.includes("ya valoró")) {
+          Swal.fire({
+            icon: "info",
+            title: "Ya has valorado a este usuario",
+            text: `Ya has valorado a ${nombreUsuario} anteriormente. Solo puedes valorar a cada usuario una vez.`,
+            confirmButtonColor: "#3085d6",
+            confirmButtonText: "Entendido",
+          });
+          return;
+        }
+        throw new Error("Error al valorar");
+      }
+
+      // Agregar usuario a la lista de valorados
+      setUsuariosValorados(prev => new Set([...prev, usuarioValoradoId]));
 
       Swal.fire({
         icon: "success",
-        title: "Usuario valorado",
-        timer: 1500,
+        title: "✅ Usuario valorado",
+        text: `Has valorado a ${nombreUsuario} con ${rating} estrellas`,
+        timer: 2000,
         showConfirmButton: false,
       });
     } catch (error) {
-      Swal.fire({
-        icon: "error",
-        title: "Error",
-        text: "No se pudo guardar la valoración",
-      });
+      console.error("Error al valorar:", error);
+      
+      // Verificar si el error es porque ya valoró (por si el backend no lo manejó bien)
+      if (error.message?.includes("ya valoró") || error.message?.includes("duplicate")) {
+        Swal.fire({
+          icon: "info",
+          title: "Ya has valorado a este usuario",
+          text: `Ya has valorado a ${nombreUsuario} anteriormente.`,
+          confirmButtonColor: "#3085d6",
+          confirmButtonText: "Entendido",
+        });
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: "No se pudo guardar la valoración. Por favor, intenta nuevamente.",
+        });
+      }
     }
   };
 
   // =========================
-  // APROBAR HORAS
+  // APROBAR HORAS (ACTUALIZADO)
   // =========================
   const aprobarHoras = async (notificacion) => {
     try {
@@ -112,24 +189,45 @@ const Notificaciones = () => {
 
       Swal.fire({
         icon: "success",
-        title: "Horas aprobadas",
-        timer: 1200,
+        title: "✅ Horas aprobadas",
+        timer: 1500,
         showConfirmButton: false,
       });
 
-      // 👇 PREGUNTA DE VALORACIÓN
-      const confirmar = await Swal.fire({
-        title: "¿Deseas valorar a este usuario?",
-        icon: "question",
-        showCancelButton: true,
-        confirmButtonText: "Sí, valorar",
-        cancelButtonText: "Ahora no",
-      });
+      // Verificar si ya valoró al emisor
+      const emisorId = notificacion.emisor?.id;
+      const emisorNombre = notificacion.emisor?.nombre || "usuario";
+      
+      if (emisorId) {
+        const yaValoro = await verificarSiYaValoro(emisorId);
+        
+        if (!yaValoro) {
+          // Preguntar si quiere valorar al usuario
+          const confirmar = await Swal.fire({
+            title: `¿Deseas valorar a ${emisorNombre}?`,
+            text: "Tu valoración ayudará a la comunidad",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Sí, valorar",
+            cancelButtonText: "Ahora no",
+          });
 
-      if (confirmar.isConfirmed) {
-        valorarUsuario(notificacion.emisor?.id); // ✅ FIX seguro
+          if (confirmar.isConfirmed) {
+            await valorarUsuario(emisorId, emisorNombre);
+          }
+        } else {
+          // Mostrar mensaje informativo
+          Swal.fire({
+            icon: "info",
+            title: "Usuario ya valorado",
+            text: `Ya has valorado a ${emisorNombre} anteriormente.`,
+            timer: 2000,
+            showConfirmButton: false,
+          });
+        }
       }
     } catch (error) {
+      console.error("Error aprobando horas:", error);
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -164,6 +262,7 @@ const Notificaciones = () => {
 
       setCantidadNoLeidas(lista.filter((n) => !n.leida).length);
     } catch (error) {
+      console.error("Error cargando notificaciones:", error);
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -172,15 +271,44 @@ const Notificaciones = () => {
     }
   };
 
+  // =========================
+  // CARGAR USUARIOS VALORADOS
+  // =========================
+  const cargarUsuariosValorados = async () => {
+    try {
+      const usuarioLogueado = JSON.parse(localStorage.getItem("usuarioLogueado"));
+      if (!usuarioLogueado?.id) return;
+
+      const res = await fetch(
+        `${VALORACIONES_URL}/usuario/${usuarioLogueado.id}/valorados`,
+        { headers: authHeaders }
+      );
+
+      if (!res.ok) return;
+
+      const data = await res.json();
+      const ids = data.map(item => item.usuario_valorado_id);
+      setUsuariosValorados(new Set(ids));
+    } catch (error) {
+      console.error("Error cargando usuarios valorados:", error);
+    }
+  };
+
   useEffect(() => {
     cargarNotificaciones();
+    cargarUsuariosValorados();
 
-    const actualizar = () => cargarNotificaciones();
+    const actualizar = () => {
+      cargarNotificaciones();
+      cargarUsuariosValorados();
+    };
 
     window.addEventListener("horas-actualizadas", actualizar);
     window.addEventListener("notificaciones-actualizadas", actualizar);
 
-    const interval = setInterval(cargarNotificaciones, 4000);
+    const interval = setInterval(() => {
+      cargarNotificaciones();
+    }, 4000);
 
     return () => {
       window.removeEventListener("horas-actualizadas", actualizar);
