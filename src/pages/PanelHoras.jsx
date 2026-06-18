@@ -200,7 +200,7 @@ const PanelHoras = ({
 
         const responseUsuario =
           await fetch(
-            `${import.meta.env.VITE_API_URL}//usuarios/dni/${alumnoDni}`,
+            `${import.meta.env.VITE_API_URL}/usuarios/dni/${alumnoDni}`,
             {
               headers:
                 authHeaders,
