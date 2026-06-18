@@ -79,21 +79,22 @@ const RegistroUsuario = () => {
   };
 
   // =========================
-  // VALIDAR EDAD
+  // VALIDAR EDAD (MEJORADA)
   // =========================
 
   const esMayorDe18 = (fechaNac) => {
+    if (!fechaNac) return false;
+    
     const hoy = new Date();
     const nacimiento = new Date(fechaNac);
+    
+    // Verificar que la fecha sea válida
+    if (isNaN(nacimiento.getTime())) return false;
 
     let edad = hoy.getFullYear() - nacimiento.getFullYear();
-
     const mes = hoy.getMonth() - nacimiento.getMonth();
 
-    if (
-      mes < 0 ||
-      (mes === 0 && hoy.getDate() < nacimiento.getDate())
-    ) {
+    if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
       edad--;
     }
 
@@ -113,7 +114,7 @@ const RegistroUsuario = () => {
 
     // 1. Validar campos requeridos
     const camposRequeridos = ['nombre', 'apellido', 'dni', 'correo', 'contrasenia', 'fecha_de_nacimiento'];
-    const camposVacios = camposRequeridos.filter(campo => !formData[campo]);
+    const camposVacios = camposRequeridos.filter(campo => !formData[campo] || formData[campo].trim() === '');
 
     if (camposVacios.length > 0) {
       Swal.fire({
@@ -170,6 +171,9 @@ const RegistroUsuario = () => {
     try {
       const API_URL = import.meta.env.VITE_API_URL;
       
+      // Log para debug
+      console.log('📤 Enviando registro con fecha:', formData.fecha_de_nacimiento);
+      
       // =========================
       // 1. CREAR USUARIO
       // =========================
@@ -180,24 +184,25 @@ const RegistroUsuario = () => {
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          nombre: formData.nombre,
-          apellido: formData.apellido,
-          dni: formData.dni,
-          correo: formData.correo,
+          nombre: formData.nombre.trim(),
+          apellido: formData.apellido.trim(),
+          dni: formData.dni.trim(),
+          correo: formData.correo.trim().toLowerCase(),
           contrasenia: formData.contrasenia,
           fecha_de_nacimiento: formData.fecha_de_nacimiento,
-          acercaDeMi: formData.acercaDeMi || "",
+          acercaDeMi: formData.acercaDeMi?.trim() || "",
           foto: foto || null,
         }),
       });
 
       if (!resUsuario.ok) {
         const errorData = await resUsuario.json().catch(() => ({}));
+        console.error('❌ Error response:', errorData);
         throw new Error(errorData.message || `Error ${resUsuario.status}: ${resUsuario.statusText}`);
       }
 
       const usuarioCreado = await resUsuario.json();
-      console.log('Usuario creado:', usuarioCreado);
+      console.log('✅ Usuario creado:', usuarioCreado);
 
       // =========================
       // 2. LOGIN AUTOMÁTICO
@@ -206,7 +211,7 @@ const RegistroUsuario = () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          correo: formData.correo,
+          correo: formData.correo.trim().toLowerCase(),
           contrasenia: formData.contrasenia,
         }),
       });
@@ -257,7 +262,7 @@ const RegistroUsuario = () => {
         );
 
         if (!resCursos.ok) {
-          console.error('Error creando cursos:', await resCursos.text());
+          console.error('⚠️ Error creando cursos:', await resCursos.text());
           // No lanzar error, solo mostrar advertencia
           Swal.fire({
             icon: "warning",
@@ -284,15 +289,17 @@ const RegistroUsuario = () => {
       }, 2000);
 
     } catch (error) {
-      console.error('Error en registro:', error);
+      console.error('❌ Error en registro:', error);
       
       // Manejar errores específicos
       let mensaje = error.message || "Ocurrió un error inesperado";
       
-      if (error.message.includes('duplicate') || error.message.includes('ya existe')) {
+      if (error.message?.includes('duplicate') || error.message?.includes('ya existe')) {
         mensaje = "El correo o DNI ya está registrado. Por favor, intenta con otros datos.";
-      } else if (error.message.includes('validation')) {
+      } else if (error.message?.includes('validation')) {
         mensaje = "Por favor, verifica que todos los datos sean correctos.";
+      } else if (error.message?.includes('ER_NO_DEFAULT_FOR_FIELD')) {
+        mensaje = "Error en el servidor. Por favor, intenta nuevamente.";
       }
       
       Swal.fire({
@@ -351,21 +358,21 @@ const RegistroUsuario = () => {
 
             <input 
               name="nombre" 
-              placeholder="Nombre" 
+              placeholder="Nombre *" 
               value={formData.nombre} 
               onChange={handleonChange}
               required 
             />
             <input 
               name="apellido" 
-              placeholder="Apellido" 
+              placeholder="Apellido *" 
               value={formData.apellido} 
               onChange={handleonChange}
               required 
             />
             <input 
               name="dni" 
-              placeholder="DNI" 
+              placeholder="DNI *" 
               value={formData.dni} 
               onChange={handleonChange}
               required 
@@ -373,7 +380,7 @@ const RegistroUsuario = () => {
             <input 
               type="email" 
               name="correo" 
-              placeholder="Correo" 
+              placeholder="Correo *" 
               value={formData.correo} 
               onChange={handleonChange}
               required 
@@ -381,19 +388,23 @@ const RegistroUsuario = () => {
             <input 
               type="password" 
               name="contrasenia" 
-              placeholder="Contraseña" 
+              placeholder="Contraseña * (mínimo 6 caracteres)" 
               value={formData.contrasenia} 
               onChange={handleonChange}
               required 
               minLength={6}
             />
+            
+            {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
             <input 
               type="date" 
               name="fecha_de_nacimiento" 
               value={formData.fecha_de_nacimiento} 
               onChange={handleonChange}
               required 
+              className="fecha-input"
             />
+            <small className="fecha-ayuda">📅 Debes ser mayor de 18 años para registrarte</small>
 
             <textarea
               name="acercaDeMi"
