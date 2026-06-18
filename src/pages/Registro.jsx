@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 const RegistroUsuario = () => {
 
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   // =========================
   // STATES
@@ -100,7 +101,7 @@ const RegistroUsuario = () => {
   };
 
   // =========================
-  // SUBMIT
+  // SUBMIT (COMPLETO Y CORREGIDO)
   // =========================
 
   const handleSubmit = async (e) => {
@@ -164,12 +165,147 @@ const RegistroUsuario = () => {
       return;
     }
 
+    setLoading(true);
+
     try {
-      // ... resto del código
+      const API_URL = import.meta.env.VITE_API_URL;
+      
+      // =========================
+      // 1. CREAR USUARIO
+      // =========================
+      const resUsuario = await fetch(`${API_URL}/usuarios`, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          nombre: formData.nombre,
+          apellido: formData.apellido,
+          dni: formData.dni,
+          correo: formData.correo,
+          contrasenia: formData.contrasenia,
+          fecha_de_nacimiento: formData.fecha_de_nacimiento,
+          acercaDeMi: formData.acercaDeMi || "",
+          foto: foto || null,
+        }),
+      });
+
+      if (!resUsuario.ok) {
+        const errorData = await resUsuario.json().catch(() => ({}));
+        throw new Error(errorData.message || `Error ${resUsuario.status}: ${resUsuario.statusText}`);
+      }
+
+      const usuarioCreado = await resUsuario.json();
+      console.log('Usuario creado:', usuarioCreado);
+
+      // =========================
+      // 2. LOGIN AUTOMÁTICO
+      // =========================
+      const resLogin = await fetch(`${API_URL}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          correo: formData.correo,
+          contrasenia: formData.contrasenia,
+        }),
+      });
+
+      if (!resLogin.ok) {
+        throw new Error("Error al iniciar sesión automáticamente");
+      }
+
+      const loginData = await resLogin.json();
+      const token = loginData.access_token;
+
+      localStorage.setItem("token", token);
+
+      // Obtener perfil del usuario
+      const resProfile = await fetch(`${API_URL}/auth/profile`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!resProfile.ok) {
+        throw new Error("Error al obtener perfil");
+      }
+
+      const user = await resProfile.json();
+      localStorage.setItem("usuarioLogueado", JSON.stringify(user));
+
+      // =========================
+      // 3. CREAR CURSOS (si hay)
+      // =========================
+      if (cursos.length > 0) {
+        const cursosFormateados = cursos.map((c) => ({
+          nombre_curso: c,
+        }));
+
+        const resCursos = await fetch(
+          `${API_URL}/cursos/${usuarioCreado.id}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              cursos: cursosFormateados,
+            }),
+          }
+        );
+
+        if (!resCursos.ok) {
+          console.error('Error creando cursos:', await resCursos.text());
+          // No lanzar error, solo mostrar advertencia
+          Swal.fire({
+            icon: "warning",
+            title: "Cursos no guardados",
+            text: "El usuario se creó pero los cursos no se guardaron correctamente",
+          });
+        }
+      }
+
+      // =========================
+      // 4. ÉXITO
+      // =========================
+      Swal.fire({
+        icon: "success",
+        title: "¡Registro exitoso!",
+        text: "Bienvenido a la comunidad",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+
+      // Redirigir al perfil
+      setTimeout(() => {
+        navigate("/miperfil");
+      }, 2000);
+
     } catch (error) {
-      // ...
+      console.error('Error en registro:', error);
+      
+      // Manejar errores específicos
+      let mensaje = error.message || "Ocurrió un error inesperado";
+      
+      if (error.message.includes('duplicate') || error.message.includes('ya existe')) {
+        mensaje = "El correo o DNI ya está registrado. Por favor, intenta con otros datos.";
+      } else if (error.message.includes('validation')) {
+        mensaje = "Por favor, verifica que todos los datos sean correctos.";
+      }
+      
+      Swal.fire({
+        icon: "error",
+        title: "Error al registrarse",
+        text: mensaje,
+      });
+    } finally {
+      setLoading(false);
     }
   };
+
+  // =========================
   // UI
   // =========================
 
@@ -213,16 +349,55 @@ const RegistroUsuario = () => {
           {/* FORM */}
           <form className="registro-form" onSubmit={handleSubmit}>
 
-            <input name="nombre" placeholder="Nombre" value={formData.nombre} onChange={handleonChange} />
-            <input name="apellido" placeholder="Apellido" value={formData.apellido} onChange={handleonChange} />
-            <input name="dni" placeholder="DNI" value={formData.dni} onChange={handleonChange} />
-            <input type="email" name="correo" placeholder="Correo" value={formData.correo} onChange={handleonChange} />
-            <input type="password" name="contrasenia" placeholder="Contraseña" value={formData.contrasenia} onChange={handleonChange} />
-            <input type="date" name="fecha_de_nacimiento" value={formData.fecha_de_nacimiento} onChange={handleonChange} />
+            <input 
+              name="nombre" 
+              placeholder="Nombre" 
+              value={formData.nombre} 
+              onChange={handleonChange}
+              required 
+            />
+            <input 
+              name="apellido" 
+              placeholder="Apellido" 
+              value={formData.apellido} 
+              onChange={handleonChange}
+              required 
+            />
+            <input 
+              name="dni" 
+              placeholder="DNI" 
+              value={formData.dni} 
+              onChange={handleonChange}
+              required 
+            />
+            <input 
+              type="email" 
+              name="correo" 
+              placeholder="Correo" 
+              value={formData.correo} 
+              onChange={handleonChange}
+              required 
+            />
+            <input 
+              type="password" 
+              name="contrasenia" 
+              placeholder="Contraseña" 
+              value={formData.contrasenia} 
+              onChange={handleonChange}
+              required 
+              minLength={6}
+            />
+            <input 
+              type="date" 
+              name="fecha_de_nacimiento" 
+              value={formData.fecha_de_nacimiento} 
+              onChange={handleonChange}
+              required 
+            />
 
             <textarea
               name="acercaDeMi"
-              placeholder="Acerca de mí"
+              placeholder="Acerca de mí (opcional)"
               value={formData.acercaDeMi}
               onChange={handleonChange}
             />
@@ -233,7 +408,7 @@ const RegistroUsuario = () => {
               <input
                 value={nuevoCurso}
                 onChange={(e) => setNuevoCurso(e.target.value)}
-                placeholder="Curso"
+                placeholder="Curso (opcional)"
               />
 
               <button type="button" onClick={agregarCurso}>
@@ -248,8 +423,12 @@ const RegistroUsuario = () => {
               ))}
             </ul>
 
-            <button type="submit" className="registrarse-btn">
-              Registrarse
+            <button 
+              type="submit" 
+              className="registrarse-btn"
+              disabled={loading}
+            >
+              {loading ? "Registrando..." : "Registrarse"}
             </button>
 
           </form>
