@@ -7,22 +7,22 @@
 .match-card {
   background: #fff;
   width: 90%;
-  max-width: 440px; /* Reducido un toque para estilizarlo más */
+  max-width: 440px;
   margin: auto;
   padding: 25px;
   border-radius: 20px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   animation: fade 0.4s ease;
   
-  /* 🟢 CAMBIOS CLAVE PARA RESPONSIVE y AJUSTE DE CONTENIDO */
-  min-height: 520px;       /* Un alto mínimo cómodo en vez de fijo */
-  height: auto;            /* Crece de forma dinámica si hay mucho texto */
-  font-size: 1rem;         /* Base balanceada en vez de 2rem */
-  margin-top: 100px;       /* Ajustado para no tirarlo tan abajo */
+  min-height: 520px;
+  height: auto;
+  font-size: 1rem;
+  margin-top: 100px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Mantiene los botones siempre abajo */
+  justify-content: space-between;
   box-sizing: border-box;
+  overflow: hidden; /* Evita que el contenido se salga */
 }
 
 .match-foto {
@@ -35,7 +35,6 @@
   display: block;
 }
 
-/* Títulos internos de la tarjeta */
 .match-card h3 {
   margin: 10px 0 5px 0;
   font-size: 1.4rem;
@@ -48,7 +47,6 @@
   color: #333;
 }
 
-/* 🟢 SECCIÓN ACERCA DE MÍ AJUSTADA */
 .match-acerca-de-mi {
   margin: 12px 0;
   text-align: left;
@@ -69,13 +67,16 @@
   line-height: 1.4;
   font-style: italic;
   margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
-/* 🟢 SECCIÓN CURSOS AJUSTADA (Letra más chica y compacta) */
 .match-cursos {
   margin: 12px 0;
   text-align: left;
   padding: 0 5px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .match-cursos h4 {
@@ -86,19 +87,37 @@
   letter-spacing: 0.5px;
 }
 
-/* Estilo para los ítems de cursos 📌 */
-.match-cursos div {
-  font-size: 0.85rem;
+/* 🟢 NUEVO CONTENEDOR PARA LISTA DE CURSOS */
+.cursos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 🟢 ESTILO PARA CADA CURSO CON TAMAÑO 0.8rem */
+.curso-item {
+  font-size: 0.8rem !important;
   color: #444;
-  margin-bottom: 8px; /* Un poquito más de espacio entre cursos */
-  line-height: 1.4;   /* Más aire para cuando el texto se quiebre en dos líneas */
-  word-wrap: break-word; /* Obliga a los textos largos a saltar de línea limpiamente */
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word; /* Fuerza el quiebre de palabras largas */
+  padding: 4px 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.curso-item:last-child {
+  border-bottom: none;
 }
 
 /* ⭐ ESTRELLAS Y VALORACIONES */
 .valoracion-google {
   display: flex;
-  justify-content: center; /* Centradas horizontalmente */
+  justify-content: center;
   gap: 4px;
   margin: 8px 0;
 }
@@ -121,18 +140,19 @@
 }
 
 .promedio-texto {
-  font-size: 0.95rem; /* Más armónico con el resto de la tarjeta */
+  font-size: 0.95rem;
   color: #555;
   margin: 4px 0 15px 0;
 }
 
-/* 🟢 BOTONES */
 .match-buttons {
   display: flex;
   justify-content: space-between;
-  margin-top: 20px; /* Asegura un espacio mínimo real entre el último curso y los botones */
+  margin-top: 20px;
   padding-top: 10px;
-  background: #fff; /* Por seguridad */
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .btn-descartar,
@@ -186,9 +206,10 @@
 /* 🟢 RESPONSIVE EN CELULARES */
 @media (max-width: 480px) {
   .match-card {
-    margin-top: 40px; /* En celulares no necesita tanto espacio arriba */
+    margin-top: 40px;
     padding: 18px;
     width: 95%;
+    min-height: 450px;
   }
 
   .match-foto {
@@ -204,5 +225,36 @@
   .btn-contactar {
     font-size: 0.88rem;
     padding: 10px;
+  }
+
+  .curso-item {
+    font-size: 0.75rem !important; /* Aún más pequeño en móviles */
+  }
+}
+
+/* 🟢 AJUSTES PARA PANTALLAS MUY PEQUEÑAS */
+@media (max-width: 360px) {
+  .match-card {
+    padding: 12px;
+    min-height: 400px;
+  }
+
+  .match-foto {
+    width: 90px;
+    height: 90px;
+  }
+
+  .match-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .curso-item {
+    font-size: 0.7rem !important;
+  }
+
+  .btn-descartar,
+  .btn-contactar {
+    font-size: 0.8rem;
+    padding: 8px;
   }
 }

@@ -151,9 +151,11 @@ const Matcheo = () => {
         {usuarioActual.cursos?.length > 0 && (
           <div className="match-cursos">
             <h4>Cursos:</h4>
-            {usuarioActual.cursos.map((c) => (
-              <div key={c.id}>📌 {c.nombre_curso}</div>
-            ))}
+            <div className="cursos-lista">
+              {usuarioActual.cursos.map((c) => (
+                <div key={c.id} className="curso-item">📌 {c.nombre_curso}</div>
+              ))}
+            </div>
           </div>
         )}
 
