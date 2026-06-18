@@ -20,7 +20,6 @@ const Matcheo = () => {
 
   const usuarioLogueadoId = usuarioLogueado?.id;
 
-  // usuario actual SIEMPRE depende de índice
   const usuarioActual = useMemo(
     () => usuarios[indice] || null,
     [usuarios, indice]
@@ -59,7 +58,7 @@ const Matcheo = () => {
   }, [token, usuarioLogueadoId]);
 
   // =========================
-  // 🔥 PROMEDIO (FORZADO SIEMPRE AL CAMBIAR MATCH)
+  // PROMEDIO
   // =========================
   useEffect(() => {
     if (!usuarioId) return;
@@ -89,24 +88,17 @@ const Matcheo = () => {
     };
 
     cargarPromedio();
-  }, [usuarioId, indice]); // 🔥 CLAVE: índice fuerza recarga real
+  }, [usuarioId, indice]);
 
-  // =========================
-  // DESCARTAR
-  // =========================
   const descartar = () => {
     setIndice((prev) =>
       usuarios.length === 0 ? 0 : (prev + 1) % usuarios.length
     );
   };
 
-  // =========================
-  // ESTADOS UI
-  // =========================
   if (loading) return <h2 className="sin-matches">Cargando...</h2>;
   if (error) return <h2 className="sin-matches">{error}</h2>;
-  if (!usuarioActual)
-    return <h2 className="sin-matches">No hay más usuarios</h2>;
+  if (!usuarioActual) return <h2 className="sin-matches">No hay más usuarios</h2>;
 
   const promedio = promedios[usuarioId]?.promedio ?? 0;
   const cantidad = promedios[usuarioId]?.cantidad ?? 0;
@@ -115,9 +107,7 @@ const Matcheo = () => {
     <div className="matcheo-container">
       <h2>Personas para conectar</h2>
 
-      {/* 🔥 KEY IMPORTANTE PARA RESET VISUAL ENTRE MATCHES */}
       <div key={usuarioId} className="match-card">
-
         <img
           src={
             usuarioActual.foto?.trim()
@@ -132,7 +122,7 @@ const Matcheo = () => {
           {usuarioActual.nombre} {usuarioActual.apellido}
         </h3>
 
-        {/* ⭐ ESTRELLAS SOLO VISUAL */}
+        {/* ⭐ ESTRELLAS */}
         <div className="valoracion-google">
           {[1, 2, 3, 4, 5].map((star) => (
             <span
@@ -150,11 +140,19 @@ const Matcheo = () => {
           ⭐ {Number(promedio).toFixed(1)} / 5 ({cantidad} voto/s)
         </p>
 
+        {/* 🟢 NUEVA SECCIÓN: ACERCA DE MÍ (CORREGIDO) */}
+        {usuarioActual.acercaDeMi && usuarioActual.acercaDeMi.trim() !== "" && (
+          <div className="match-acerca-de-mi">
+            <h4>Sobre mí:</h4>
+            <p className="descripcion-usuario">{usuarioActual.acercaDeMi}</p>
+          </div>
+        )}
+
         {usuarioActual.cursos?.length > 0 && (
           <div className="match-cursos">
             <h4>Cursos:</h4>
             {usuarioActual.cursos.map((c) => (
-              <div key={c.id}>📌{c.nombre_curso}</div>
+              <div key={c.id}>📌 {c.nombre_curso}</div>
             ))}
           </div>
         )}
