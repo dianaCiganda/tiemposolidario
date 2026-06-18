@@ -419,7 +419,7 @@ const RegistroUsuario = () => {
               <input
                 value={nuevoCurso}
                 onChange={(e) => setNuevoCurso(e.target.value)}
-                placeholder="Curso (opcional)"
+                placeholder="Cursos que enseñas "
               />
 
               <button type="button" onClick={agregarCurso}>
@@ -430,7 +430,7 @@ const RegistroUsuario = () => {
 
             <ul>
               {cursos.map((c, i) => (
-                <li key={i}>• {c}</li>
+                <li key={i}>  {c}</li>
               ))}
             </ul>
 
