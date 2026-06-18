@@ -35,6 +35,7 @@
 .match-cursos {
   margin: 15px 0;
   text-align: left;
+  font-size: 0.95rem;
 }
 
 .match-cursos ul {
@@ -178,11 +179,5 @@
   .btn-contactar {
     font-size: 0.9rem;
   }
- .contador-usuarios {
-  margin-bottom: 15px;
-  color: #6b2875;
-  font-weight: bold;
-}
-
 
 }
