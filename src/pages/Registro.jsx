@@ -388,7 +388,7 @@ const RegistroUsuario = () => {
             <input 
               type="password" 
               name="contrasenia" 
-              placeholder="Contraseña * (mínimo 6 caracteres)" 
+              placeholder="Contraseña * (mínimo 8 caracteres y una mayúscula)" 
               value={formData.contrasenia} 
               onChange={handleonChange}
               required 
