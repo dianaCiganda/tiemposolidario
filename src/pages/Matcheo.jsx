@@ -60,6 +60,9 @@ const Matcheo = () => {
   // =========================
   // PROMEDIO
   // =========================
+  // =========================
+  // PROMEDIO - VERSIÓN CORREGIDA
+  // =========================
   useEffect(() => {
     if (!usuarioId) return;
 
@@ -70,7 +73,13 @@ const Matcheo = () => {
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
+        if (!res.ok) {
+          throw new Error(`Error ${res.status}: ${res.statusText}`);
+        }
+
         const data = await res.json();
+
+        console.log('Datos del promedio:', data); // Para depuración
 
         setPromedios((prev) => ({
           ...prev,
@@ -80,15 +89,19 @@ const Matcheo = () => {
           },
         }));
       } catch (err) {
+        console.error('Error cargando promedio:', err);
         setPromedios((prev) => ({
           ...prev,
-          [usuarioId]: { promedio: 0, cantidad: 0 },
+          [usuarioId]: {
+            promedio: 0,
+            cantidad: 0
+          },
         }));
       }
     };
 
     cargarPromedio();
-  }, [usuarioId, indice]);
+  }, [usuarioId, token]); // Añadí token como dependencia
 
   const descartar = () => {
     setIndice((prev) =>
@@ -127,9 +140,8 @@ const Matcheo = () => {
           {[1, 2, 3, 4, 5].map((star) => (
             <span
               key={star}
-              className={`star ${
-                star <= Math.round(promedio) ? "filled" : ""
-              }`}
+              className={`star ${star <= Math.round(promedio) ? "filled" : ""
+                }`}
             >
               ★
             </span>
