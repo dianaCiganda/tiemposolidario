@@ -401,6 +401,7 @@ const RegistroUsuario = () => {
                 🙈
               </button>
             </div>
+            
             {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
             <input
               type="date"
