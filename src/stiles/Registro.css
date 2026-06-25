@@ -123,25 +123,26 @@ body {
 
 .contenedor-password{
     position: relative;
-    width:100%;
+    width: 100%;
+    display: block;
 }
 
 .contenedor-password input{
-    width:100%;
-    padding-right:60px;
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding-right: 55px;
 }
 
 .boton-ojo{
     position:absolute;
-    top:50%;
     right:18px;
+    top:50%;
     transform:translateY(-50%);
+    background:transparent;
     border:none;
-    background:none;
     cursor:pointer;
-    font-size:24px;
-    color:#51145b;
-    padding:0;
+    font-size:22px;
 }
 
 .boton-ojo:hover{
