@@ -1,220 +1,229 @@
-.tiempo-solidario {
-  display: flex;
-  justify-content: center;
-  padding: 30px;
-  width: 80%;
-  margin: 20px auto;
-  transition: all 0.3s ease;
-  margin-top: 150px;
-  
-  
+/* CONTENEDOR PRINCIPAL */
+.tiempo-solidario{
+    display:flex;
+    justify-content:center;
+    width:min(90%,1100px);
+    margin:auto;
+    margin-top:clamp(40px,8vw,150px);
+    padding:20px;
 }
 
-.contenido {
-  width: 100%;
-  max-width: 900px;
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 18px;
-  text-align: left;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 30px;
-  color: #3b0764;
+/* TARJETA */
+.contenido{
+    width:100%;
+    background:#fff;
+    padding:clamp(20px,4vw,40px);
+    border-radius:18px;
+    text-align:left;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:clamp(1rem,2vw,1.4rem);
+    color:#3b0764;
+    box-sizing:border-box;
 }
 
-.logo,
-.imagen {
-  display: block;
-  margin: 0 auto;
+/* LOGO */
+.logo{
+    display:block;
+    margin:auto;
+    width:clamp(120px,25vw,200px);
 }
 
-.logo {
-  width: 200px;
+/* IMAGEN */
+.imagen{
+    display:block;
+    margin:25px auto;
+    width:100%;
+    max-width:500px;
 }
 
-.imagen {
-  width: 100%;
-  max-width: 500px;
-  margin-top: 20px;
+/* FORMULARIO */
+.form-login{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    margin:40px 0;
 }
 
-.form-login {
-  margin-top: 40px;
-  margin-bottom: 50px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center; 
-}
-.contenedor-password {
-  position: relative;
-  width: 300px;
-  max-width: 90%;
-}
-
-.contenedor-password {
-  display: flex;
-  align-items: center;
-  width: 500px;
-  max-width: 90%;
-  gap: 8px;
+/* INPUTS */
+.form-login input{
+    width:100%;
+    max-width:500px;
+    padding:14px;
+    font-size:clamp(1rem,2vw,1.2rem);
+    border:2px solid #6d28d9;
+    border-radius:10px;
+    color:#3b0764;
+    background:#fff;
+    box-sizing:border-box;
 }
 
-.contenedor-password input {
-  flex: 1;
-  padding: 12px;
-  font-size: 1.1rem;
-  border: 2px solid #6d28d9;
-  border-radius: 10px;
-  background: white;
-  color: #3b0764;
+/* PASSWORD */
+.contenedor-password{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    max-width:500px;
 }
 
-.boton-ojo {
-  width: 45px;
-  height: 45px;
-  border: 2px solid #6d28d9;
-  border-radius: 10px;
-  background: white;
-  cursor: pointer;
-  font-size: 22px;
-  color: #6d28d9;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
+.contenedor-password input{
+    flex:1;
 }
 
-.boton-ojo:hover {
-  background-color: #f3e8ff;
-}
-.form-login input {
-  padding: 12px;
-  font-size: 1.5em;
-  border: 2px solid #6d28d9;
-  border-radius: 10px;
-  background: white;
-  color: #3b0764;
-  width: 500px;
-  max-width: 90%;
+.boton-ojo{
+    width:50px;
+    height:50px;
+    border:2px solid #6d28d9;
+    border-radius:10px;
+    background:#fff;
+    color:#6d28d9;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    flex-shrink:0;
 }
 
+.boton-ojo:hover{
+    background:#f3e8ff;
+}
 
+/* BOTONES */
 .boton,
-.boton-secundario {
-  display: block;
-  text-align: center;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  width: 150px;
-  transition: all 0.3s ease;
+.boton-secundario{
+    width:100%;
+    max-width:250px;
+    padding:14px;
+    border-radius:10px;
+    font-size:clamp(1rem,2vw,1.2rem);
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
 }
 
-.boton {
-  background: #7c3aed;
-  color: white;
-  border: #7c3aed;
-}
-.boton:hover {
-  background-color: #a93ba4;
-  transform: scale(1.05);
+.boton{
+    background:#7c3aed;
+    color:#fff;
+    border:none;
 }
 
-.boton-secundario {
-  background: #e8e5ed;
-  color: rgb(98, 11, 113);
-  border: #7c3aed solid;
-  font-size: 1.5em;
-}
-.boton-secundario:hover {
-  color: #e8e5ed;
-  background-color: #7c3aed;
+.boton:hover{
+    background:#a93ba4;
+    transform:scale(1.05);
 }
 
-.container-registro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 25px;
+.boton-secundario{
+    background:#e8e5ed;
+    color:#620b71;
+    border:2px solid #7c3aed;
 }
+
+.boton-secundario:hover{
+    background:#7c3aed;
+    color:#fff;
+}
+
+.container-registro{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:25px;
+}
+
 .video{
-  width: 90%;
-  display: flex;
-  justify-content: center;
-}
-.titulo-form {
-  text-align: center;
-  color: #3b0764;
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-}
-@media (max-width: 900px) {
-  .tiempo-solidario {
-    width: 90%;
-    padding: 20px;
-  }
-
-  .contenido {
-    font-size: 24px;
-    padding: 25px;
-  }
-
-  .logo {
-    width: 150px;
-  }
-
-  .form-login input {
-    width: 80%;
-  }
-
-  .boton,
-  .boton-secundario {
-    width: 180px;
-  }
+    width:100%;
+    display:flex;
+    justify-content:center;
 }
 
-@media (max-width: 600px) {
-  .tiempo-solidario {
-    width: 95%;
-    padding: 15px;
-  }
+.video video,
+.video iframe{
+    width:100%;
+    max-width:900px;
+    height:auto;
+    border-radius:12px;
+}
 
-  .contenido {
-    font-size: 20px;
-    text-align: center;
-    padding: 20px;
-  }
+.titulo-form{
+    text-align:center;
+    color:#3b0764;
+    font-size:clamp(1.6rem,4vw,2.5rem);
+    margin-bottom:25px;
+}
 
-  .logo {
-    width: 120px;
-  }
+/* ===========================
+   TABLETS
+=========================== */
 
-  .imagen {
-    max-width: 100%;
-  }
+@media (max-width:992px){
 
-  .form-login {
-    margin-top: 15px;
-    width: 100%;
-    align-items: center;
-  }
+    .contenido{
+        text-align:center;
+    }
 
-  .form-login input {
-    width: 90%;
-    font-size: 1rem;
-  }
+    .form-login input,
+    .contenedor-password{
+        max-width:100%;
+    }
 
-  .boton,
-  .boton-secundario {
-    width: 80%;
-    margin: 8px 0;
-  }
+}
 
-  .container-registro {
-    margin-top: 20px;
-    width: 100%;
-  }
+/* ===========================
+   CELULARES
+=========================== */
+
+@media (max-width:768px){
+
+    .tiempo-solidario{
+        width:95%;
+        padding:10px;
+        margin-top:50px;
+    }
+
+    .contenido{
+        padding:20px;
+        text-align:center;
+    }
+
+    .contenedor-password{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .contenedor-password input{
+        width:100%;
+    }
+
+    .boton-ojo{
+        width:100%;
+        height:48px;
+    }
+
+    .boton,
+    .boton-secundario{
+        max-width:100%;
+    }
+
+}
+
+/* ===========================
+   CELULARES PEQUEÑOS
+=========================== */
+
+@media (max-width:480px){
+
+    .contenido{
+        padding:15px;
+    }
+
+    .logo{
+        width:100px;
+    }
+
+    .titulo-form{
+        font-size:1.4rem;
+    }
+
 }
