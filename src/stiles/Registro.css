@@ -116,37 +116,57 @@ body {
 /* ==========================
    CONTRASEÑA
 ========================== */
-
-/* ==========================
-   CONTRASEÑA
-========================== */
-
-.contenedor-password{
-    position: relative;
-    width: 100%;
-    display: block;
+.contenedor-password {
+  position: relative;
+  width: 100%;
+  display: block;
 }
 
-.contenedor-password input{
-    display: block;
-    width: 100% !important;
-    box-sizing: border-box;
-    padding-right: 55px;
+.contenedor-password input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 55px 15px 18px; /* espacio para el ojo */
+  border: 2px solid #d4d4d4;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-family: "Poppins", sans-serif;
+  outline: none;
+  transition: .3s;
 }
 
-.boton-ojo{
-    position:absolute;
-    right:18px;
-    top:50%;
-    transform:translateY(-50%);
-    background:transparent;
-    border:none;
-    cursor:pointer;
-    font-size:22px;
+.contenedor-password input:focus {
+  border-color: #51145b;
+  box-shadow: 0 0 0 4px rgba(81, 20, 91, .1);
 }
 
-.boton-ojo:hover{
-    color:#6d2379;
+.boton-ojo {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  color: #51145b;
+  padding: 0;
+}
+
+.boton-ojo:hover {
+  color: #6d2379;
+}
+
+@media (max-width: 600px) {
+  .contenedor-password input {
+    font-size: 1rem;
+    padding: 15px 50px 15px 18px;
+  }
+
+  .boton-ojo {
+    font-size: 20px;
+    right: 14px;
+  }
 }
 /* ==========================
    CURSOS
