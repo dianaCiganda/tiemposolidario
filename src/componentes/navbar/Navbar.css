@@ -1,149 +1,269 @@
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: #6b2875;
-  color: white;
-  padding: 10px 40px;
-  font-family: Arial, Helvetica, sans-serif;
-  position: relative;
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#6b2875;
+    color:white;
+    padding:12px clamp(15px,4vw,50px);
+    font-family:Arial, Helvetica, sans-serif;
+    position:relative;
+    width:100%;
+    box-sizing:border-box;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.navbar-logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:clamp(1rem,2vw,1.3rem);
+    font-weight:bold;
+}
+
+.logo{
+    width:clamp(45px,8vw,65px);
+    border-radius:50%;
+    background:#e6a4ff;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.navbar-links{
+    display:flex;
+    align-items:center;
+    list-style:none;
+    gap:clamp(10px,2vw,25px);
+    margin:0;
+    padding:0;
+    transition:.3s;
+}
+
+.navbar-links li{
+    border:1px solid #401b40;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.navbar-link{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    font-size:clamp(.9rem,1.5vw,1.15rem);
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.navbar-links li:hover{
+    background:#7f348d;
+}
+
+.navbar-link:hover{
+    color:#ffb6f2;
+}
+
+/* =========================
+   NOTIFICACIONES
+========================= */
+
+.notificacion-li{
+    position:relative;
+}
+
+.notificacion-dot{
+    position:absolute;
+    top:-6px;
+    right:-8px;
+    background:#ff3b3b;
+    color:white;
+    border-radius:50%;
+    min-width:18px;
+    height:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:10px;
+    font-weight:bold;
+    animation:aparecer .3s;
+}
+
+@keyframes aparecer{
+
+from{
+opacity:0;
+transform:scale(.5);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
 
 }
 
-.navbar-logo {
-  font-weight: bold;
-  font-size: 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* =========================
+   HAMBURGUESA
+========================= */
+
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:35px;
+    cursor:pointer;
 }
 
-.logo {
-  width: 60px;
-  background-color: #e6a4ff;
-  border-radius: 50%;
+.bar{
+    width:100%;
+    height:3px;
+    background:white;
+    border-radius:4px;
+    transition:.3s;
 }
 
-.navbar-links {
-  display: flex;
-  list-style: none;
-  gap: 25px;
-  transition: all 0.3s ease;
-  font-size: 1.5rem;
+.bar.open:nth-child(1){
+    transform:rotate(45deg) translateY(8px);
 }
 
-.navbar-links li {
-  border: 1px solid #401b40;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: color 0.3s ease;
+.bar.open:nth-child(2){
+    opacity:0;
 }
 
-.navbar-links li:hover {
-  color: #ffb6f2;
+.bar.open:nth-child(3){
+    transform:rotate(-45deg) translateY(-8px);
 }
 
-.notificacion-li {
-  position: relative;
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width:992px){
+
+.navbar{
+padding:12px 20px;
 }
 
-.notificacion-dot {
-  background-color: #FF3B3B;
-  color: white;
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 50%;
-  margin-left: 8px;
-  font-weight: bold;
-  display: inline-block;
-  animation: aparecer 0.3s ease-out;
-  box-shadow: 0 0 6px rgba(255, 59, 59, 0.7);
+.navbar-links{
+gap:10px;
 }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.navbar-link{
+padding:8px 12px;
+font-size:.95rem;
 }
 
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  cursor: pointer;
-  width: 30px;
-  height: 25px;
-  gap: 5px;
 }
 
-.bar {
-  width: 100%;
-  height: 3px;
-  background-color: white;
-  border-radius: 5px;
-  transition: all 0.3s ease;
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width:768px){
+
+.menu-toggle{
+display:flex;
 }
 
-@media (max-width: 900px) {
-  .navbar {
-    padding: 10px 25px;
-  }
+.navbar-links{
 
-  .navbar-links {
-    gap: 15px;
-    font-size: 0.95rem;
-  }
+position:absolute;
+top:100%;
+left:0;
+width:100%;
+background:#6b2875;
 
-  .logo {
-    width: 50px;
-  }
+display:flex;
+flex-direction:column;
+align-items:center;
+
+gap:8px;
+
+padding:20px 0;
+
+max-height:0;
+overflow:hidden;
+
+transition:max-height .4s ease;
+
+z-index:999;
+
 }
 
-@media (max-width: 600px) {
-  .menu-toggle {
-    display: flex;
-  }
+.navbar-links.show{
 
-  .navbar-links {
-    position: absolute;
-    top: 60px;
-    left: 0;
-    background-color: #823a8c;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-radius: 0 0 12px 12px;
-    display: none;
-    z-index: 99;
-  }
+max-height:600px;
 
-  .navbar-links.show {
-    display: flex;
-  }
-
-  .bar.open:nth-child(1) {
-    transform: rotate(45deg) translateY(8px);
-  }
-  .bar.open:nth-child(2) {
-    opacity: 0;
-  }
-  .bar.open:nth-child(3) {
-    transform: rotate(-45deg) translateY(-8px);
-  }
 }
-.navbar-links .navbar-link {
-  color: white;
-  text-decoration: none;
+
+.navbar-links li{
+
+width:90%;
+text-align:center;
+
 }
-.navbar-links .navbar-link {
-  color: white;
-  text-decoration: none;
+
+.navbar-link{
+
+width:100%;
+padding:14px;
+
+}
+
+}
+
+/* =========================
+   CELULARES PEQUEÑOS
+========================= */
+
+@media (max-width:480px){
+
+.navbar{
+
+padding:10px 15px;
+
+}
+
+.logo{
+
+width:45px;
+
+}
+
+.navbar-logo{
+
+font-size:1rem;
+
+}
+
+.menu-toggle{
+
+width:30px;
+
+}
+
+}
+
+/* =========================
+   PANTALLAS MUY GRANDES
+========================= */
+
+@media (min-width:1600px){
+
+.navbar{
+
+max-width:1800px;
+margin:auto;
+
+}
+
 }
