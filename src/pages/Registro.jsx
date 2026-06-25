@@ -397,12 +397,12 @@ const RegistroUsuario = () => {
               />
 
               <button
-          type="button"
-          className="boton-ojo"
-          onClick={() => setMostrarPassword(!mostrarPassword)}
-        >
-          {mostrarPassword ? "🙈" : "👁️"}
-        </button>
+                type="button"
+                className="boton-ojo"
+                onClick={() => setMostrarPassword(!mostrarPassword)}
+              >
+                {mostrarPassword ? "🙈" : "👁️"}
+              </button>
             </div>
 
             {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
