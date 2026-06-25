@@ -386,6 +386,7 @@ const RegistroUsuario = () => {
               onChange={handleonChange}
               required
             />
+            <div className="contenedor-password">
               <input
                 type={mostrarPassword ? "text" : "password"}
                 name="contrasenia"
@@ -396,12 +397,13 @@ const RegistroUsuario = () => {
               />
 
               <button
-                type="button"
-                className="boton-ojo"
-                onClick={() => setMostrarPassword(!mostrarPassword)}
-              >
-                {mostrarPassword ? "🙉" : "🙈"}
-              </button>
+          type="button"
+          className="boton-ojo"
+          onClick={() => setMostrarContrasenia(!mostrarContrasenia)}
+        >
+          {mostrarContrasenia ? "🙈" : "👁️"}
+        </button>
+            </div>
 
             {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
             <input
