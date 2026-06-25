@@ -14,7 +14,7 @@ body {
 }
 
 .registro-card {
-  background-color: #ffffff;
+  background: #ffffff;
   border-radius: 20px;
   padding: 50px;
   border: 1px solid #e5e5e5;
@@ -23,10 +23,14 @@ body {
 .registro-titulo {
   color: #51145b;
   text-align: center;
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 700;
   margin-bottom: 40px;
 }
+
+/* ==========================
+   FOTO
+========================== */
 
 .foto-container {
   text-align: center;
@@ -38,18 +42,19 @@ body {
   cursor: pointer;
 }
 
-.foto-preview {
+.foto-preview,
+.foto-placeholder {
   width: 140px;
   height: 140px;
   border-radius: 50%;
+}
+
+.foto-preview {
   object-fit: cover;
   border: 4px solid #51145b;
 }
 
 .foto-placeholder {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
   border: 3px dashed #51145b;
   display: flex;
   align-items: center;
@@ -64,9 +69,13 @@ body {
 
 .foto-texto {
   color: #51145b;
-  font-size: 2rem;
+  font-size: 1.4rem;
   margin-top: 15px;
 }
+
+/* ==========================
+   FORMULARIO
+========================== */
 
 .registro-form {
   display: flex;
@@ -77,18 +86,19 @@ body {
 .registro-form label {
   font-weight: 600;
   color: #51145b;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
 }
 
 .registro-form input,
 .registro-form textarea {
+  width: 100%;
   padding: 15px 18px;
   border: 2px solid #d4d4d4;
   border-radius: 12px;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-family: "Poppins", sans-serif;
   outline: none;
-  transition: all 0.3s ease;
+  transition: .3s;
   box-sizing: border-box;
 }
 
@@ -100,8 +110,48 @@ body {
 .registro-form input:focus,
 .registro-form textarea:focus {
   border-color: #51145b;
-  box-shadow: 0 0 0 4px rgba(81, 20, 91, 0.1);
+  box-shadow: 0 0 0 4px rgba(81, 20, 91, .1);
 }
+
+/* ==========================
+   CONTRASEÑA
+========================== */
+
+.contenedor-password {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.contenedor-password input {
+  flex: 1;
+  width: 100%;
+}
+
+.boton-ojo {
+  width: 56px;
+  min-width: 56px;
+  height: auto;
+  border: none;
+  border-radius: 12px;
+  background: #51145b;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  transition: .3s;
+}
+
+.boton-ojo:hover {
+  background: #6d2379;
+}
+
+/* ==========================
+   CURSOS
+========================== */
 
 .curso-input-container {
   display: flex;
@@ -113,7 +163,7 @@ body {
 }
 
 .agregar-curso-btn {
-  background-color: #51145b;
+  background: #51145b;
   color: white;
   border: none;
   border-radius: 12px;
@@ -121,11 +171,11 @@ body {
   cursor: pointer;
   font-size: 1rem;
   font-weight: 600;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .agregar-curso-btn:hover {
-  background-color: #6d2379;
+  background: #6d2379;
 }
 
 .lista-cursos {
@@ -135,16 +185,19 @@ body {
 }
 
 .lista-cursos li {
-  background-color: #f8f8f8;
+  background: #f8f8f8;
   padding: 12px 18px;
   margin-bottom: 10px;
   border-radius: 10px;
   border-left: 5px solid #51145b;
-  font-size: 1rem;
 }
 
+/* ==========================
+   BOTÓN REGISTRO
+========================== */
+
 .registrarse-btn {
-  background-color: #51145b;
+  background: #51145b;
   color: white;
   border: none;
   border-radius: 12px;
@@ -153,100 +206,92 @@ body {
   cursor: pointer;
   font-weight: 700;
   font-size: 1.1rem;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .registrarse-btn:hover {
-  background-color: #6d2379;
+  background: #6d2379;
 }
+
+/* ==========================
+   TEXTO
+========================== */
 
 .texto-registro {
   width: 100%;
   margin-top: 40px;
   text-align: left;
-  font-size: 2rem;
+  font-size: 1.2rem;
   color: #6d2379;
   line-height: 1.8;
-  margin-left: 30px;
 }
-.contenedor-password{
-    display:flex;
-    align-items:center;
+
+/* ==========================
+   TABLETS
+========================== */
+
+@media (max-width:900px){
+
+  .registro-wrapper{
+    padding:20px;
+  }
+
+  .registro-card{
+    padding:35px;
+  }
+
+  .curso-input-container{
+    flex-direction:column;
+  }
+
+  .agregar-curso-btn{
     width:100%;
-    gap:10px;
-}
-
-.contenedor-password input{
-    flex:1;
-}
-.contrasenia{
-  width: 600px;
-}
-.boton-ojo{
-    width:48px;
-    height:48px;
-    border:none;
-    border-radius:10px;
-    background:#6b2875;
-    color:white;
-    cursor:pointer;
-    font-size:22px;
-    transition:.3s;
-}
-
-.boton-ojo:hover{
-    background:#8b3e99;
-}
-
-@media (max-width: 900px) {
-  .registro-card {
-    padding: 35px;
   }
 
-  .registro-titulo {
-    font-size: 2rem;
-  }
-
-  .texto-registro {
-    font-size: 1.1rem;
-  }
 }
 
-@media (max-width: 600px) {
-  .registro-wrapper {
-    padding: 0 15px 40px;
+/* ==========================
+   CELULARES
+========================== */
+
+@media (max-width:600px){
+
+  .registro-wrapper{
+    padding:15px;
   }
 
-  .registro-card {
-    padding: 25px;
-  }
-
-  .registro-titulo {
-    font-size: 1.7rem;
+  .registro-card{
+    padding:20px;
   }
 
   .foto-preview,
-  .foto-placeholder {
-    width: 110px;
-    height: 110px;
-  }
-
-  .curso-input-container {
-    flex-direction: column;
-  }
-
-  .agregar-curso-btn,
-  .registrarse-btn {
-    width: 100%;
+  .foto-placeholder{
+    width:110px;
+    height:110px;
   }
 
   .registro-form input,
-  .registro-form textarea {
-    font-size: 1rem;
-    padding: 12px 15px;
+  .registro-form textarea{
+    font-size:1rem;
   }
 
-  .texto-registro {
-    font-size: 1rem;
+  .contenedor-password{
+    gap:8px;
   }
+
+  .boton-ojo{
+    width:50px;
+    min-width:50px;
+    font-size:20px;
+  }
+
+  .registrarse-btn{
+    width:100%;
+  }
+
+  .texto-registro{
+    font-size:1rem;
+    text-align:center;
+  }
+
 }
