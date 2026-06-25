@@ -179,7 +179,9 @@ body {
 .contenedor-password input{
     flex:1;
 }
-
+.contrasenia{
+  width: 600px;
+}
 .boton-ojo{
     width:48px;
     height:48px;
