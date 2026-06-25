@@ -119,6 +119,7 @@ body {
 .contenedor-password {
   position: relative;
   width: 100%;
+  display: block;
 }
 
 .contenedor-password input {
