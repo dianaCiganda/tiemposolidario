@@ -101,9 +101,9 @@ function InicioSesion({ setIsLoggedIn }) {
         <button
           type="button"
           className="boton-ojo"
-          onClick={() => setMostrarContrasenia(!mostrarContrasenia)}
+          onClick={() => setMostrarPassword(!mostrarPassword)}
         >
-          {mostrarContrasenia ? "🙈" : "👁️"}
+          {mostrarPassword ? "🙈" : "👁️"}
         </button>
       </div>
 

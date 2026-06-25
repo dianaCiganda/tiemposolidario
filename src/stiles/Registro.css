@@ -119,13 +119,13 @@ body {
 .contenedor-password {
   position: relative;
   width: 100%;
-  display: block;
 }
 
 .contenedor-password input {
   width: 100%;
+  display: block;
   box-sizing: border-box;
-  padding: 15px 55px 15px 18px; /* espacio para el ojo */
+  padding: 15px 55px 15px 18px;
   border: 2px solid #d4d4d4;
   border-radius: 12px;
   font-size: 1.1rem;
@@ -151,10 +151,6 @@ body {
   line-height: 1;
   color: #51145b;
   padding: 0;
-}
-
-.boton-ojo:hover {
-  color: #6d2379;
 }
 
 @media (max-width: 600px) {
