@@ -7,6 +7,7 @@ const RegistroUsuario = () => {
 
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [mostrarPassword, setMostrarPassword] = useState(false);
 
   // =========================
   // STATES
@@ -84,10 +85,10 @@ const RegistroUsuario = () => {
 
   const esMayorDe18 = (fechaNac) => {
     if (!fechaNac) return false;
-    
+
     const hoy = new Date();
     const nacimiento = new Date(fechaNac);
-    
+
     // Verificar que la fecha sea válida
     if (isNaN(nacimiento.getTime())) return false;
 
@@ -170,16 +171,16 @@ const RegistroUsuario = () => {
 
     try {
       const API_URL = import.meta.env.VITE_API_URL;
-      
+
       // Log para debug
       console.log('📤 Enviando registro con fecha:', formData.fecha_de_nacimiento);
-      
+
       // =========================
       // 1. CREAR USUARIO
       // =========================
       const resUsuario = await fetch(`${API_URL}/usuarios`, {
         method: "POST",
-        headers: { 
+        headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
@@ -290,10 +291,10 @@ const RegistroUsuario = () => {
 
     } catch (error) {
       console.error('❌ Error en registro:', error);
-      
+
       // Manejar errores específicos
       let mensaje = error.message || "Ocurrió un error inesperado";
-      
+
       if (error.message?.includes('duplicate') || error.message?.includes('ya existe')) {
         mensaje = "El correo o DNI ya está registrado. Por favor, intenta con otros datos.";
       } else if (error.message?.includes('validation')) {
@@ -301,7 +302,7 @@ const RegistroUsuario = () => {
       } else if (error.message?.includes('ER_NO_DEFAULT_FOR_FIELD')) {
         mensaje = "Error en el servidor. Por favor, intenta nuevamente.";
       }
-      
+
       Swal.fire({
         icon: "error",
         title: "Error al registrarse",
@@ -356,52 +357,63 @@ const RegistroUsuario = () => {
           {/* FORM */}
           <form className="registro-form" onSubmit={handleSubmit}>
 
-            <input 
-              name="nombre" 
-              placeholder="Nombre *" 
-              value={formData.nombre} 
+            <input
+              name="nombre"
+              placeholder="Nombre *"
+              value={formData.nombre}
               onChange={handleonChange}
-              required 
+              required
             />
-            <input 
-              name="apellido" 
-              placeholder="Apellido *" 
-              value={formData.apellido} 
+            <input
+              name="apellido"
+              placeholder="Apellido *"
+              value={formData.apellido}
               onChange={handleonChange}
-              required 
+              required
             />
-            <input 
-              name="dni" 
-              placeholder="DNI *" 
-              value={formData.dni} 
+            <input
+              name="dni"
+              placeholder="DNI *"
+              value={formData.dni}
               onChange={handleonChange}
-              required 
+              required
             />
-            <input 
-              type="email" 
-              name="correo" 
-              placeholder="Correo *" 
-              value={formData.correo} 
+            <input
+              type="email"
+              name="correo"
+              placeholder="Correo *"
+              value={formData.correo}
               onChange={handleonChange}
-              required 
+              required
             />
-            <input 
-              type="password" 
-              name="contrasenia" 
-              placeholder="Contraseña * (mínimo 8 caracteres y una mayúscula)" 
-              value={formData.contrasenia} 
-              onChange={handleonChange}
-              required 
-              minLength={6}
-            />
-            
+            <div className="contenedor-password">
+
+              <input
+                type={mostrarPassword ? "text" : "password"}
+                name="contrasenia"
+                placeholder="Contraseña * (mínimo 8 caracteres)"
+                value={formData.contrasenia}
+                onChange={handleonChange}
+                required
+                minLength={6}
+              />
+
+              <button
+                type="button"
+                className="boton-ojo"
+                onClick={() => setMostrarPassword(!mostrarPassword)}
+              >
+                {mostrarPassword ? "🙈" : "👁️"}
+              </button>
+
+            </div>
             {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
-            <input 
-              type="date" 
-              name="fecha_de_nacimiento" 
-              value={formData.fecha_de_nacimiento} 
+            <input
+              type="date"
+              name="fecha_de_nacimiento"
+              value={formData.fecha_de_nacimiento}
               onChange={handleonChange}
-              required 
+              required
               className="fecha-input"
             />
             <small className="fecha-ayuda">📅 Debes ser mayor de 18 años para registrarte</small>
@@ -434,8 +446,8 @@ const RegistroUsuario = () => {
               ))}
             </ul>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="registrarse-btn"
               disabled={loading}
             >

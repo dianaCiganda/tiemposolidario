@@ -169,6 +169,32 @@ body {
   line-height: 1.8;
   margin-left: 30px;
 }
+.contenedor-password{
+    display:flex;
+    align-items:center;
+    width:100%;
+    gap:10px;
+}
+
+.contenedor-password input{
+    flex:1;
+}
+
+.boton-ojo{
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:10px;
+    background:#6b2875;
+    color:white;
+    cursor:pointer;
+    font-size:22px;
+    transition:.3s;
+}
+
+.boton-ojo:hover{
+    background:#8b3e99;
+}
 
 @media (max-width: 900px) {
   .registro-card {
