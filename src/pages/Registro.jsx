@@ -388,7 +388,7 @@ const RegistroUsuario = () => {
             />
             <div className="contenedor-password">
 
-              <input className="contrasenia"
+              <input
                 type={mostrarPassword ? "text" : "password"}
                 name="contrasenia"
                 placeholder="Contraseña * (mínimo 8 caracteres)"

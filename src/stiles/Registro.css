@@ -117,36 +117,41 @@ body {
    CONTRASEÑA
 ========================== */
 
-.contenedor-password {
-  display: flex;
-  align-items: stretch;
-  gap: 10px;
-  width: 100%;
+.contenedor-password{
+    display:flex;
+    align-items:stretch;
+    width:100%;
+    gap:12px;
 }
 
-.contenedor-password input {
-  flex: 1;
-  width: 100%;
+.contenedor-password input{
+    flex:1;
+    width:0;
+    padding:15px 18px;
+    border:2px solid #d4d4d4;
+    border-radius:12px;
+    font-size:1.1rem;
+    box-sizing:border-box;
 }
 
-.boton-ojo {
-  width: 56px;
-  min-width: 56px;
-  height: auto;
-  border: none;
-  border-radius: 12px;
-  background: #51145b;
-  color: white;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  transition: .3s;
+.boton-ojo{
+    width:60px;
+    min-width:60px;
+    height:auto;
+    border:none;
+    border-radius:12px;
+    background:#51145b;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:24px;
+    transition:.3s;
 }
 
-.boton-ojo:hover {
-  background: #6d2379;
+.boton-ojo:hover{
+    background:#6d2379;
 }
 
 /* ==========================
