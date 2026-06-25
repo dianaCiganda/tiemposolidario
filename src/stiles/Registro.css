@@ -117,43 +117,45 @@ body {
    CONTRASEÑA
 ========================== */
 
+/* ==========================
+   CONTRASEÑA
+========================== */
+
 .contenedor-password{
-    display:flex;
-    align-items:stretch;
-    width:100%;
-    gap:12px;
+    position: relative;
+    width: 100%;
 }
 
 .contenedor-password input{
-    flex:1;
-    width:0;
-    padding:15px 18px;
+    width:100%;
+    padding:15px 60px 15px 18px; /* espacio para el ojo */
     border:2px solid #d4d4d4;
     border-radius:12px;
     font-size:1.1rem;
+    font-family:"Poppins", sans-serif;
     box-sizing:border-box;
 }
 
 .boton-ojo{
-    width:60px;
-    min-width:60px;
-    height:auto;
+    position:absolute;
+    top:50%;
+    right:15px;
+    transform:translateY(-50%);
+    width:32px;
+    height:32px;
     border:none;
-    border-radius:12px;
-    background:#51145b;
-    color:white;
+    background:transparent;
+    cursor:pointer;
+    font-size:22px;
     display:flex;
     justify-content:center;
     align-items:center;
-    cursor:pointer;
-    font-size:24px;
-    transition:.3s;
+    color:#51145b;
 }
 
 .boton-ojo:hover{
-    background:#6d2379;
+    color:#6d2379;
 }
-
 /* ==========================
    CURSOS
 ========================== */
