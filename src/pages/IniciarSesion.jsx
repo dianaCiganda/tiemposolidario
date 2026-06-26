@@ -5,7 +5,7 @@ import "../stiles/Inicio.css";
 
 function InicioSesion({ setIsLoggedIn }) {
   const navigate = useNavigate();
-  const [mostrarContrasenia, setMostrarContrasenia] = useState(false);
+  const [mostrarPassword, setMostrarPassword] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -90,12 +90,11 @@ function InicioSesion({ setIsLoggedIn }) {
 
       <div className="contenedor-password">
         <input
-          type={mostrarContrasenia ? "text" : "password"}
+          type={mostrarPassword? "text" : "password"}
           name="contrasenia"
           placeholder="Contraseña"
           required
         />
-
         <button
           type="button"
           className="boton-ojo"
