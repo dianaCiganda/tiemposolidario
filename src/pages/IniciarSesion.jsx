@@ -95,7 +95,6 @@ function InicioSesion({ setIsLoggedIn }) {
           placeholder="Contraseña"
           required
         />
-
         <button
           type="button"
           className="boton-ojo"
