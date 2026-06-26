@@ -7,7 +7,7 @@ const RegistroUsuario = () => {
 
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [mostrarContrasenia, setMostrarContrasenia = useState(false);
+  const [mostrarContrasenia, setMostrarContrasenia ]= useState(false);
 
   // =========================
   // STATES
