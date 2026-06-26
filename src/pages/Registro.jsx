@@ -386,7 +386,7 @@ const RegistroUsuario = () => {
               onChange={handleonChange}
               required
             />
-            {/* CONTRASEÑA*/}
+            {/* CONTRASEÑA */}
             <div className="contenedor-password">
               <input
                 type={mostrarPassword ? "text" : "password"}
