@@ -129,7 +129,7 @@ body {
   width: 100%;
   display: block;
   box-sizing: border-box;
-  padding: 15px 55px 15px 18px;
+  padding: 15px 18px;
   border: 2px solid #d4d4d4;
   border-radius: 12px;
   font-size: 1.1rem;
@@ -174,7 +174,15 @@ body {
     right: 14px;
   }
 }
+.campo-password-wrapper {
+  width: 100%;
+  display: block;
+}
 
+.campo-password-wrapper .contenedor-password {
+  width: 100%;
+  display: block;
+}
 /* ==========================
    CURSOS
 ========================== */
