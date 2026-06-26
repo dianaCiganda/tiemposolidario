@@ -116,22 +116,14 @@ body {
 /* ==========================
    CONTRASEÑA
 ========================== */
-/* ==========================
-   CONTRASEÑA
-========================== */
 .contenedor-password {
   position: relative;
   width: 100%;
   display: block;
-  margin: 0;
-  padding: 0;
 }
 
 .contenedor-password input {
-  width: 100% !important;
-  min-width: 0;
-  display: block;
-  box-sizing: border-box;
+  width: 100%;
   padding: 15px 55px 15px 18px;
   border: 2px solid #d4d4d4;
   border-radius: 12px;
@@ -139,6 +131,8 @@ body {
   font-family: "Poppins", sans-serif;
   outline: none;
   transition: .3s;
+  box-sizing: border-box;
+  display: block;
 }
 
 .contenedor-password input:focus {
@@ -148,7 +142,7 @@ body {
 
 .boton-ojo {
   position: absolute;
-  right: 18px;
+  right: 15px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
@@ -157,10 +151,16 @@ body {
   font-size: 22px;
   line-height: 1;
   color: #51145b;
-  padding: 0;
+  padding: 8px;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* ==========================
+   RESPONSIVE - CONTRASEÑA
+========================== */
 @media (max-width: 600px) {
   .contenedor-password input {
     font-size: 1rem;
@@ -171,15 +171,6 @@ body {
     font-size: 20px;
     right: 14px;
   }
-}
-.campo-password-wrapper {
-  width: 100%;
-  display: block;
-}
-
-.campo-password-wrapper .contenedor-password {
-  width: 100%;
-  display: block;
 }
 /* ==========================
    CURSOS
