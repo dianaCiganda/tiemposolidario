@@ -386,25 +386,23 @@ const RegistroUsuario = () => {
               onChange={handleonChange}
               required
             />
-            {/* CONTRASEÑA - VERSIÓN MEJORADA */}
-            <div className="campo-password-wrapper">
-              <div className="contenedor-password">
-                <input
-                  type={mostrarPassword ? "text" : "password"}
-                  name="contrasenia"
-                  placeholder="Contraseña *"
-                  value={formData.contrasenia}
-                  onChange={handleonChange}
-                  required
-                />
-                <button
-                  type="button"
-                  className="boton-ojo"
-                  onClick={() => setMostrarPassword(!mostrarPassword)}
-                >
-                  {mostrarPassword ? "🙈" : "👁️"}
-                </button>
-              </div>
+            {/* CONTRASEÑA*/}
+            <div className="contenedor-password">
+              <input
+                type={mostrarPassword ? "text" : "password"}
+                name="contrasenia"
+                placeholder="Contraseña *"
+                value={formData.contrasenia}
+                onChange={handleonChange}
+                required
+              />
+              <button
+                type="button"
+                className="boton-ojo"
+                onClick={() => setMostrarPassword(!mostrarPassword)}
+              >
+                {mostrarPassword ? "🙈" : "👁️"}
+              </button>
             </div>
 
             {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
