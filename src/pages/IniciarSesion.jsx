@@ -27,7 +27,6 @@ function InicioSesion({ setIsLoggedIn }) {
 
       console.log("STATUS:", response.status);
 
-      // 🔴 SI EL BACKEND RESPONDE CON ERROR (Ej: 401, 404, 500)
       if (!response.ok) {
         let mensajeError = "Error en el login";
         try {
@@ -42,7 +41,6 @@ function InicioSesion({ setIsLoggedIn }) {
         throw new Error(mensajeError);
       }
 
-      // 🟢 SI TODO SALIÓ BIEN
       const data = await response.json();
       console.log("DATA:", data);
 

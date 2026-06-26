@@ -396,13 +396,12 @@ const RegistroUsuario = () => {
                 onChange={handleonChange}
                 required
               />
-              <button
-                type="button"
+              <span
                 className="boton-ojo"
                 onClick={() => setMostrarPassword(!mostrarPassword)}
               >
                 {mostrarPassword ? "🙈" : "👁️"}
-              </button>
+              </span>
             </div>
 
             {/* ✅ CAMPO DE FECHA DE NACIMIENTO - OBLIGATORIO */}
