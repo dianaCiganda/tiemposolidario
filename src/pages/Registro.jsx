@@ -387,7 +387,7 @@ const RegistroUsuario = () => {
               required
             />
             {/* CONTRASEÑA */}
-            <div className="contenedor-password">
+            <div className="contenedor-contrasenia">
               <input
                 type={mostrarPassword ? "text" : "password"}
                 name="contrasenia"
@@ -397,7 +397,7 @@ const RegistroUsuario = () => {
                 required
               />
               <span
-                className="boton-ojo"
+                className="boton-ojo-1"
                 onClick={() => setMostrarPassword(!mostrarPassword)}
               >
                 {mostrarPassword ? "🙈" : "👁️"}

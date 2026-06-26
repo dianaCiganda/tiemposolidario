@@ -110,12 +110,12 @@ body {
 /* ==========================
    CONTRASEÑA - CORREGIDO
 ========================== */
-.contenedor-password {
+.contenedor-contrasenia {
   position: relative;
   width: 100%;
 }
 
-.contenedor-password input {
+.contenedor-contrasenia input {
   width: 100%;
   padding: 15px 55px 15px 18px;
   border: 2px solid #d4d4d4;
@@ -127,12 +127,12 @@ body {
   box-sizing: border-box;
 }
 
-.contenedor-password input:focus {
+.contenedor-contrasenia input:focus {
   border-color: #51145b;
   box-shadow: 0 0 0 4px rgba(81, 20, 91, .1);
 }
 
-.boton-ojo {
+.boton-ojo-1 {
   position: absolute;
   right: 15px;
   top: 50%;
