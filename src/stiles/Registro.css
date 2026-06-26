@@ -67,12 +67,6 @@ body {
   display: none;
 }
 
-.foto-texto {
-  color: #51145b;
-  font-size: 1.4rem;
-  margin-top: 15px;
-}
-
 /* ==========================
    FORMULARIO
 ========================== */
@@ -114,12 +108,11 @@ body {
 }
 
 /* ==========================
-   CONTRASEÑA
+   CONTRASEÑA - CORREGIDO
 ========================== */
 .contenedor-password {
   position: relative;
   width: 100%;
-  display: block;
 }
 
 .contenedor-password input {
@@ -132,7 +125,6 @@ body {
   outline: none;
   transition: .3s;
   box-sizing: border-box;
-  display: block;
 }
 
 .contenedor-password input:focus {
@@ -159,20 +151,6 @@ body {
 }
 
 /* ==========================
-   RESPONSIVE - CONTRASEÑA
-========================== */
-@media (max-width: 600px) {
-  .contenedor-password input {
-    font-size: 1rem;
-    padding: 15px 50px 15px 18px;
-  }
-
-  .boton-ojo {
-    font-size: 20px;
-    right: 14px;
-  }
-}
-/* ==========================
    CURSOS
 ========================== */
 
@@ -185,29 +163,29 @@ body {
   flex: 1;
 }
 
-.agregar-curso-btn {
+.curso-input-container button {
   background: #51145b;
   color: white;
   border: none;
   border-radius: 12px;
   padding: 15px 25px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   transition: .3s;
 }
 
-.agregar-curso-btn:hover {
+.curso-input-container button:hover {
   background: #6d2379;
 }
 
-.lista-cursos {
+.registro-form ul {
   list-style: none;
-  margin: 15px 0;
+  margin: 0;
   padding: 0;
 }
 
-.lista-cursos li {
+.registro-form ul li {
   background: #f8f8f8;
   padding: 12px 18px;
   margin-bottom: 10px;
@@ -236,6 +214,11 @@ body {
   background: #6d2379;
 }
 
+.registrarse-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* ==========================
    TEXTO
 ========================== */
@@ -249,72 +232,83 @@ body {
   line-height: 1.8;
 }
 
+.fecha-ayuda {
+  display: block;
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 5px;
+}
+
 /* ==========================
    TABLETS
 ========================== */
 
-@media (max-width:900px){
-
-  .registro-wrapper{
-    padding:20px;
+@media (max-width: 900px) {
+  .registro-wrapper {
+    padding: 20px;
   }
 
-  .registro-card{
-    padding:35px;
+  .registro-card {
+    padding: 35px;
   }
 
-  .curso-input-container{
-    flex-direction:column;
+  .curso-input-container {
+    flex-direction: column;
   }
 
-  .agregar-curso-btn{
-    width:100%;
+  .curso-input-container button {
+    width: 100%;
   }
-
 }
 
 /* ==========================
    CELULARES
 ========================== */
 
-@media (max-width:600px){
-
-  .registro-wrapper{
-    padding:15px;
+@media (max-width: 600px) {
+  .registro-wrapper {
+    padding: 15px;
   }
 
-  .registro-card{
-    padding:20px;
+  .registro-card {
+    padding: 20px;
   }
 
   .foto-preview,
-  .foto-placeholder{
-    width:110px;
-    height:110px;
+  .foto-placeholder {
+    width: 110px;
+    height: 110px;
   }
 
   .registro-form input,
-  .registro-form textarea{
-    font-size:1rem;
+  .registro-form textarea {
+    font-size: 1rem;
+    padding: 12px 15px;
   }
 
-  .contenedor-password{
-    gap:8px;
+  .contenedor-password input {
+    font-size: 1rem;
+    padding: 12px 50px 12px 15px;
   }
 
-  .boton-ojo{
-    width:50px;
-    min-width:50px;
-    font-size:20px;
+  .boton-ojo {
+    font-size: 20px;
+    right: 12px;
+    padding: 6px;
   }
 
-  .registrarse-btn{
-    width:100%;
+  .registrarse-btn {
+    width: 100%;
+    padding: 15px;
   }
 
-  .texto-registro{
-    font-size:1rem;
-    text-align:center;
+  .texto-registro {
+    font-size: 1rem;
+    text-align: center;
   }
 
+  .fecha-ayuda {
+    font-size: 0.8rem;
+  }
 }
