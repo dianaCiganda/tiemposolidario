@@ -174,7 +174,15 @@ body {
     right: 14px;
   }
 }
+.campo-password-wrapper {
+  width: 100%;
+  display: block;
+}
 
+.campo-password-wrapper .contenedor-password {
+  width: 100%;
+  display: block;
+}
 /* ==========================
    CURSOS
 ========================== */
