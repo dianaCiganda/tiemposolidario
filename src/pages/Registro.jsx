@@ -7,7 +7,7 @@ const RegistroUsuario = () => {
 
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [mostrarPassword, setMostrarPassword] = useState(false);
+  const [mostrarContrasenia, setMostrarContrasenia = useState(false);
 
   // =========================
   // STATES
@@ -389,7 +389,7 @@ const RegistroUsuario = () => {
             {/* CONTRASEÑA */}
             <div className="contenedor-contrasenia">
               <input
-                type={mostrarPassword ? "text" : "password"}
+                type={mostrarContrasenia ? "text" : "password"}
                 name="contrasenia"
                 placeholder="Contraseña *"
                 value={formData.contrasenia}
@@ -398,9 +398,9 @@ const RegistroUsuario = () => {
               />
               <span
                 className="boton-ojo-1"
-                onClick={() => setMostrarPassword(!mostrarPassword)}
+                onClick={() => setMostrarContrasenia(!mostrarContrasenia)}
               >
-                {mostrarPassword ? "🙈" : "👁️"}
+                {mostrarContrasenia ? "🙈" : "👁️"}
               </span>
             </div>
 
