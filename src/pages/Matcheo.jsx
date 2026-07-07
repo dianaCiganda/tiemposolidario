@@ -48,7 +48,6 @@ const Matcheo = () => {
       );
 
       setUsuarios(filtrados);
-      // Mantener el índice actual o resetearlo
       setIndice((prev) => (prev >= filtrados.length ? 0 : prev));
     } catch (err) {
       console.error(err);
@@ -70,9 +69,10 @@ const Matcheo = () => {
     setIndice((prev) => (prev + 1) % usuarios.length);
   };
 
-  // Función para recargar manualmente
-  const recargarUsuarios = () => {
-    cargarUsuarios();
+  // Función para cerrar el chat y recargar automáticamente
+  const cerrarChat = () => {
+    setChatActivo(null);
+    cargarUsuarios(); // Recarga automática al cerrar el chat
   };
 
   if (loading) {
@@ -84,14 +84,7 @@ const Matcheo = () => {
   }
 
   if (!usuarioActual || usuarios.length === 0) {
-    return (
-      <div className="sin-matches">
-        <h2>No hay más usuarios</h2>
-        <button onClick={recargarUsuarios} className="btn-recargar">
-          🔄 Buscar nuevos usuarios
-        </button>
-      </div>
-    );
+    return <h2 className="sin-matches">No hay más usuarios</h2>;
   }
 
   // =========================
@@ -102,12 +95,7 @@ const Matcheo = () => {
 
   return (
     <div className="matcheo-container">
-      <div className="header-matcheo">
-        <h2>Personas para conectar</h2>
-        <button onClick={recargarUsuarios} className="btn-recargar-small">
-          🔄 Actualizar
-        </button>
-      </div>
+      <h2>Personas para conectar</h2>
 
       <div key={usuarioActual.id} className="match-card">
         <img
@@ -182,7 +170,7 @@ const Matcheo = () => {
       {chatActivo && (
         <ChatModal
           usuario={chatActivo}
-          cerrar={() => setChatActivo(null)}
+          cerrar={cerrarChat}
         />
       )}
     </div>
