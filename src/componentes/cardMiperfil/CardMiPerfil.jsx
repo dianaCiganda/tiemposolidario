@@ -32,7 +32,6 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
       return;
     }
 
-    // Verificar límite de 10 cursos
     if (cursos.length >= 10) {
       Swal.fire({
         icon: "warning",
@@ -45,7 +44,16 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
     setCargando(true);
 
     try {
-      // 🔥 CORREGIDO: Enviar como ARRAY de cursos
+      // 🔥 CREAR EL NUEVO ARRAY CON TODOS LOS CURSOS + EL NUEVO
+      const nuevoCursoObj = {
+        nombre_curso: nuevoCurso.trim(),
+      };
+
+      // Enviar TODOS los cursos actualizados (los existentes + el nuevo)
+      const cursosActualizados = [...cursos, nuevoCursoObj];
+
+      console.log("Enviando cursos:", cursosActualizados);
+
       const response = await fetch(
         `${API_URL}/${usuario.id}`,
         {
@@ -55,11 +63,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            cursos: [  // ← Enviar como ARRAY
-              {
-                nombre_curso: nuevoCurso.trim(),
-              },
-            ],
+            cursos: cursosActualizados, // ← Enviar TODOS los cursos
           }),
         }
       );
@@ -71,13 +75,12 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
       }
 
       // El backend devuelve el array de cursos actualizado
-      const cursosActualizados = Array.isArray(data) ? data : data.cursos || [];
-      setCursos(cursosActualizados);
+      const cursosResponse = Array.isArray(data) ? data : data.cursos || data || [];
+      setCursos(cursosResponse);
       setNuevoCurso("");
 
-      // Notificar al padre
       if (onUsuarioActualizado) {
-        const usuarioActualizado = { ...usuario, cursos: cursosActualizados };
+        const usuarioActualizado = { ...usuario, cursos: cursosResponse };
         onUsuarioActualizado(usuarioActualizado);
       }
 
