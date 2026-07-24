@@ -20,7 +20,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
   }, [usuario]);
 
   // =========================
-  // AGREGAR CURSO
+  // AGREGAR CURSO - CORREGIDO
   // =========================
   const agregarCurso = async () => {
     if (nuevoCurso.trim().length < 2) {
@@ -32,9 +32,20 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
       return;
     }
 
+    // Verificar límite de 10 cursos
+    if (cursos.length >= 10) {
+      Swal.fire({
+        icon: "warning",
+        title: "Límite alcanzado",
+        text: "No puedes agregar más de 10 cursos",
+      });
+      return;
+    }
+
     setCargando(true);
 
     try {
+      // 🔥 CORREGIDO: Enviar como ARRAY de cursos
       const response = await fetch(
         `${API_URL}/${usuario.id}`,
         {
@@ -44,7 +55,11 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            nombre_curso: nuevoCurso.trim(),
+            cursos: [  // ← Enviar como ARRAY
+              {
+                nombre_curso: nuevoCurso.trim(),
+              },
+            ],
           }),
         }
       );
@@ -55,14 +70,14 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
         throw new Error(data.message || "Error al agregar curso");
       }
 
-      // Actualizar lista de cursos
-      const cursoAgregado = data.curso || data;
-      setCursos((prev) => [...prev, cursoAgregado]);
+      // El backend devuelve el array de cursos actualizado
+      const cursosActualizados = Array.isArray(data) ? data : data.cursos || [];
+      setCursos(cursosActualizados);
       setNuevoCurso("");
 
-      // Notificar al padre si existe la función
+      // Notificar al padre
       if (onUsuarioActualizado) {
-        const usuarioActualizado = { ...usuario, cursos: [...cursos, cursoAgregado] };
+        const usuarioActualizado = { ...usuario, cursos: cursosActualizados };
         onUsuarioActualizado(usuarioActualizado);
       }
 
@@ -86,7 +101,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
   };
 
   // =========================
-  // EDITAR CURSO - CORREGIDO
+  // EDITAR CURSO
   // =========================
   const editarCurso = async (curso) => {
     const result = await Swal.fire({
@@ -120,7 +135,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            nombre_curso: nuevoNombre, // ← CORREGIDO: usar nuevoNombre, no nuevoCurso
+            nombre_curso: nuevoNombre,
           }),
         }
       );
@@ -132,13 +147,11 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
       }
 
       // Actualizar la lista de cursos
-      const cursoActualizado = data.curso || data;
       const nuevosCursos = cursos.map((c) =>
         c.id === curso.id ? { ...c, nombre_curso: nuevoNombre } : c
       );
       setCursos(nuevosCursos);
 
-      // Notificar al padre
       if (onUsuarioActualizado) {
         const usuarioActualizado = { ...usuario, cursos: nuevosCursos };
         onUsuarioActualizado(usuarioActualizado);
@@ -206,11 +219,9 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
         throw new Error(data.message || "Error al eliminar");
       }
 
-      // Actualizar lista de cursos
       const nuevosCursos = cursos.filter((c) => c.id !== curso.id);
       setCursos(nuevosCursos);
 
-      // Notificar al padre
       if (onUsuarioActualizado) {
         const usuarioActualizado = { ...usuario, cursos: nuevosCursos };
         onUsuarioActualizado(usuarioActualizado);
@@ -243,6 +254,9 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             {usuario.nombre} {usuario.apellido}
           </h3>
           <p className="perfil-email">{usuario.correo}</p>
+          <p className="perfil-cursos-count">
+            Cursos: {cursos.length}/10
+          </p>
         </div>
 
         <div className="perfil-foto-navbar">
@@ -273,22 +287,29 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
           placeholder="Agregar curso..."
           value={nuevoCurso}
           onChange={(e) => setNuevoCurso(e.target.value)}
-          disabled={cargando}
-          onKeyPress={(e) => {
+          disabled={cargando || cursos.length >= 10}
+          onKeyDown={(e) => {
             if (e.key === "Enter") {
               agregarCurso();
             }
           }}
         />
-        <button className="boton" onClick={agregarCurso} disabled={cargando}>
+        <button 
+          className="boton" 
+          onClick={agregarCurso} 
+          disabled={cargando || cursos.length >= 10}
+        >
           {cargando ? "Cargando..." : "Agregar"}
         </button>
+        {cursos.length >= 10 && (
+          <span className="limite-cursos">Límite alcanzado</span>
+        )}
       </div>
 
       <div className="perfil-cursos">
-        <h3>Cursos que dicta</h3>
+        <h3>Cursos que dicta ({cursos.length}/10)</h3>
         <div className="cursos-grid">
-          {cursos.length > 0 ? (
+          {cursos && cursos.length > 0 ? (
             cursos.map((curso) => (
               <div className="curso-chip" key={curso.id}>
                 <span className="curso-nombre">{curso.nombre_curso}</span>
@@ -298,14 +319,14 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
                     onClick={() => editarCurso(curso)}
                     disabled={cargando}
                   >
-                    ✏️
+                    Editar
                   </button>
                   <button
                     className="boton eliminar"
                     onClick={() => eliminarCurso(curso)}
                     disabled={cargando}
                   >
-                    🗑️
+                    Eliminar
                   </button>
                 </div>
               </div>
