@@ -20,7 +20,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
   }, [usuario]);
 
   // =========================
-  // AGREGAR CURSO
+  // AGREGAR CURSO - CORREGIDO
   // =========================
   const agregarCurso = async () => {
     if (nuevoCurso.trim().length < 2) {
@@ -35,6 +35,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
     setCargando(true);
 
     try {
+      // 🔥 CORREGIDO: Enviar un array de cursos, no un objeto suelto
       const response = await fetch(
         `${API_URL}/${usuario.id}`,
         {
@@ -44,7 +45,11 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            nombre_curso: nuevoCurso.trim(),
+            cursos: [  // ← Enviar como array
+              {
+                nombre_curso: nuevoCurso.trim(),
+              },
+            ],
           }),
         }
       );
@@ -55,14 +60,14 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
         throw new Error(data.message || "Error al agregar curso");
       }
 
-      // Actualizar lista de cursos
-      const cursoAgregado = data.curso || data;
-      setCursos((prev) => [...prev, cursoAgregado]);
+      // El backend devuelve el array de cursos actualizado
+      const nuevosCursos = Array.isArray(data) ? data : data.cursos || [data];
+      setCursos(nuevosCursos);
       setNuevoCurso("");
 
-      // Notificar al padre si existe la función
+      // Notificar al padre
       if (onUsuarioActualizado) {
-        const usuarioActualizado = { ...usuario, cursos: [...cursos, cursoAgregado] };
+        const usuarioActualizado = { ...usuario, cursos: nuevosCursos };
         onUsuarioActualizado(usuarioActualizado);
       }
 
@@ -120,7 +125,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            nombre_curso: nuevoNombre, // ← CORREGIDO: usar nuevoNombre, no nuevoCurso
+            nombre_curso: nuevoNombre,
           }),
         }
       );
@@ -138,7 +143,6 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
       );
       setCursos(nuevosCursos);
 
-      // Notificar al padre
       if (onUsuarioActualizado) {
         const usuarioActualizado = { ...usuario, cursos: nuevosCursos };
         onUsuarioActualizado(usuarioActualizado);
@@ -206,11 +210,9 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
         throw new Error(data.message || "Error al eliminar");
       }
 
-      // Actualizar lista de cursos
       const nuevosCursos = cursos.filter((c) => c.id !== curso.id);
       setCursos(nuevosCursos);
 
-      // Notificar al padre
       if (onUsuarioActualizado) {
         const usuarioActualizado = { ...usuario, cursos: nuevosCursos };
         onUsuarioActualizado(usuarioActualizado);
@@ -274,7 +276,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
           value={nuevoCurso}
           onChange={(e) => setNuevoCurso(e.target.value)}
           disabled={cargando}
-          onKeyPress={(e) => {
+          onKeyDown={(e) => {
             if (e.key === "Enter") {
               agregarCurso();
             }
@@ -288,7 +290,7 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
       <div className="perfil-cursos">
         <h3>Cursos que dicta</h3>
         <div className="cursos-grid">
-          {cursos.length > 0 ? (
+          {cursos && cursos.length > 0 ? (
             cursos.map((curso) => (
               <div className="curso-chip" key={curso.id}>
                 <span className="curso-nombre">{curso.nombre_curso}</span>
@@ -298,14 +300,14 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
                     onClick={() => editarCurso(curso)}
                     disabled={cargando}
                   >
-                    ✏️
+                    Editar
                   </button>
                   <button
                     className="boton eliminar"
                     onClick={() => eliminarCurso(curso)}
                     disabled={cargando}
                   >
-                    🗑️
+                    Eliminar
                   </button>
                 </div>
               </div>
