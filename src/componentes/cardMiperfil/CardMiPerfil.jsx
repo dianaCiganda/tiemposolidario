@@ -270,9 +270,6 @@ const CardMiPerfil = ({ usuario, onUsuarioActualizado }) => {
             {usuario.correo}
           </p>
 
-          <p className="perfil-cursos-count">
-            Cursos: {cursos.length}/10
-          </p>
         </div>
 
         <div className="perfil-foto-navbar">
