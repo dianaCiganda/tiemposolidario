@@ -1,136 +1,86 @@
 import "../stiles/Billetera.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 const API_URL = `${import.meta.env.VITE_API_URL}/billetera`;
 
 const Billetera = () => {
+  const [saldo, setSaldo] = useState(0);
+  const [cargando, setCargando] = useState(true);
 
-  const [saldo, setSaldo] =
-    useState(null);
+  const cargarSaldo = useCallback(async () => {
+    try {
+      setCargando(true);
 
-  const cargarSaldo =
-    async () => {
+      const raw = localStorage.getItem("usuarioLogueado");
+      const token = localStorage.getItem("token");
 
-      try {
-
-        const raw =
-          localStorage.getItem(
-            "usuarioLogueado"
-          );
-
-        const token =
-          localStorage.getItem(
-            "token"
-          );
-
-        if (!raw) return;
-
-        const usuario =
-          JSON.parse(raw);
-
-        if (!usuario?.id) return;
-
-        const response =
-          await fetch(
-            `${API_URL}/usuario/${usuario.id}`,
-            {
-              headers: {
-                Authorization:
-                  `Bearer ${token}`,
-                "Content-Type":
-                  "application/json",
-              },
-            }
-          );
-
-        if (!response.ok) {
-
-          if (
-            response.status === 401
-          ) {
-
-            console.error(
-              "Token inválido o expirado"
-            );
-          }
-
-          return;
-        }
-
-        const data =
-          await response.json();
-
-        setSaldo(
-          Number(data?.saldo)
-        );
-
-      } catch (error) {
-
-        console.error(error);
+      if (!raw) {
+        setSaldo(0);
+        return;
       }
-    };
 
-  useEffect(() => {
+      const usuario = JSON.parse(raw);
 
-    cargarSaldo();
+      if (!usuario?.id) {
+        setSaldo(0);
+        return;
+      }
 
-    const actualizar =
-      () => cargarSaldo();
+      const response = await fetch(`${API_URL}/usuario/${usuario.id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
 
-    window.addEventListener(
-      "horas-actualizadas",
-      actualizar
-    );
+      if (!response.ok) {
+        if (response.status === 401) {
+          console.error("Token inválido o expirado");
+        }
+        setSaldo(0);
+        return;
+      }
 
-    return () =>
+      const data = await response.json();
+      const valorSaldo = Number(data?.saldo);
 
-      window.removeEventListener(
-        "horas-actualizadas",
-        actualizar
-      );
-
+      setSaldo(Number.isFinite(valorSaldo) ? valorSaldo : 0);
+    } catch (error) {
+      console.error("Error cargando saldo:", error);
+      setSaldo(0);
+    } finally {
+      setCargando(false);
+    }
   }, []);
 
+  useEffect(() => {
+    cargarSaldo();
+
+    const actualizar = () => cargarSaldo();
+
+    window.addEventListener("horas-actualizadas", actualizar);
+
+    return () => {
+      window.removeEventListener("horas-actualizadas", actualizar);
+    };
+  }, [cargarSaldo]);
+
   return (
-
     <div className="billetera-container">
-
       <div className="billetera-card">
-
         <div className="billetera-header">
-
-          <span className="billetera-icon">
-            ⏰
-          </span>
-
-          <h2>
-            Billetera de Horas
-          </h2>
-
+          <span className="billetera-icon">⏰</span>
+          <h2>Billetera de Horas</h2>
         </div>
 
         <div className="billetera-body">
-
-          <p>
-            Saldo disponible
-          </p>
+          <p>Saldo disponible</p>
 
           <div className="billetera-saldo">
-
-            <strong>
-
-              {saldo !== null
-                ? `${saldo} h`
-                : "Cargando..."}
-
-            </strong>
-
+            <strong>{cargando ? "Cargando..." : `${saldo} h`}</strong>
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 };

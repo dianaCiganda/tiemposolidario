@@ -2,127 +2,119 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 80vh;
-  padding: 20px;
-  font-family: "Poppins", sans-serif;
+  min-height: calc(100vh - 180px);
+  padding: 40px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .billetera-card {
-  background-color: #f3d9ff;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  width: 450px;
-  text-align: center;
+  position: relative;
+  width: min(100%, 480px);
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.1);
   overflow: hidden;
-  transition: transform 0.3s ease;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
 }
 
 .billetera-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: 0 28px 56px rgba(151, 54, 140, 0.18);
 }
 
+/* CABECERA ESTILO FINTECH OSCURA */
 .billetera-header {
-  background-color: #e2b6ff;
-  padding: 15px;
+  position: relative;
+  background: #0f172a;
+  padding: 28px 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  color: #51145b;
-  font-size: 1.5rem;
+  gap: 12px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.billetera-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(151, 54, 140, 0.45), transparent 55%),
+    radial-gradient(circle at 85% 50%, rgba(13, 148, 136, 0.35), transparent 55%);
+  pointer-events: none;
 }
 
 .billetera-icon {
-  font-size: 1.6rem;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
 }
 
+.billetera-header h2 {
+  position: relative;
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* CUERPO DE SALDO */
 .billetera-body {
-  background-color: #f9eaff;
-  padding: 30px;
-  color: #4a005b;
+  padding: 40px 28px 44px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
 
 .billetera-body p {
-  font-size: 2rem;
-  margin-bottom: 15px;
+  margin: 0 0 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
 }
 
 .billetera-saldo {
-  display: inline-block;
-  background-color: #e9b6ff;
-  color: #51145b;
-  font-size: 1.8rem;
-  padding: 10px 25px;
-  border-radius: 12px;
-  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(151, 54, 140, 0.08), rgba(124, 58, 237, 0.1));
+  border: 1.5px solid rgba(151, 54, 140, 0.25);
+  box-shadow: 0 8px 24px rgba(151, 54, 140, 0.1);
 }
 
-/* ============================== */
-/* 📱 Diseño Responsive */
-/* ============================== */
-
-/* Para tablets (pantallas hasta 900px) */
-@media (max-width: 900px) {
-  .billetera-card {
-    width: 80%;
-    padding: 20px;
-  }
-
-  .billetera-header {
-    padding: 12px;
-  }
-
-  .billetera-header h2 {
-    font-size: 1.3rem;
-  }
-
-  .billetera-body {
-    padding: 20px;
-  }
-
-  .billetera-body p {
-    font-size: 0.95rem;
-  }
-
-  .billetera-saldo {
-    font-size: 1.6rem;
-    padding: 8px 20px;
-  }
+.billetera-saldo strong {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #0f172a 0%, #97368c 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-
 
 @media (max-width: 600px) {
   .billetera-container {
-    flex-direction: column;
-    padding: 15px;
-    min-height: 70vh;
-  }
-
-  .billetera-card {
-    width: 95%;
-    border-radius: 12px;
+    padding: 24px 16px;
   }
 
   .billetera-header {
-    flex-direction: column;
-    gap: 5px;
-    text-align: center;
-  }
-
-  .billetera-header h2 {
-    font-size: 1.2rem;
+    padding: 22px 18px;
   }
 
   .billetera-body {
-    padding: 15px;
-  }
-
-  .billetera-body p {
-    font-size: 0.9rem;
-  }
-
-  .billetera-saldo {
-    font-size: 1.3rem;
-    padding: 6px 15px;
+    padding: 32px 20px 36px;
   }
 }

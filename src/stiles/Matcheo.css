@@ -1,260 +1,190 @@
 .matcheo-container {
+  width: min(92%, 420px);
+  margin: 24px auto 40px;
+  padding: 4px;
   text-align: center;
-  padding: 20px;
   box-sizing: border-box;
 }
 
+.matcheo-container > h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #0f172a 0%, #97368c 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 16px;
+}
+
+.sin-matches {
+  text-align: center;
+  margin: 90px auto;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  color: #64748b;
+}
+
+/* TARJETA DE USUARIO COMPACTA */
 .match-card {
-  background: #fff;
-  width: 90%;
-  max-width: 440px;
-  margin: auto;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  animation: fade 0.4s ease;
-  
-  min-height: 520px;
-  height: auto;
-  font-size: 1rem;
-  margin-top: 100px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 22px 24px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
-  overflow: hidden; /* Evita que el contenido se salga */
+  align-items: center;
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .match-foto {
-  width: 130px;
-  height: 130px;
+  width: 86px;
+  height: 86px;
   object-fit: cover;
   border-radius: 50%;
-  margin: 0 auto 15px auto;
-  border: 4px solid #e9b6ff;
-  display: block;
+  padding: 3px;
+  background: linear-gradient(135deg, #97368c, #7c3aed, #0d9488);
+  box-shadow: 0 8px 20px rgba(151, 54, 140, 0.22);
+  margin-bottom: 12px;
 }
 
 .match-card h3 {
-  margin: 10px 0 5px 0;
-  font-size: 1.4rem;
-  color: #222;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
 }
 
-.match-about {
-  margin: 10px 0;
-  font-size: 0.95rem;
-  color: #333;
-}
-
-.match-acerca-de-mi {
-  margin: 12px 0;
-  text-align: left;
-  padding: 0 5px;
-}
-
-.match-acerca-de-mi h4 {
-  margin: 0 0 4px 0;
-  font-size: 0.95rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.descripcion-usuario {
-  font-size: 0.9rem;
-  color: #444;
-  line-height: 1.4;
-  font-style: italic;
-  margin: 0;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-.match-cursos {
-  margin: 12px 0;
-  text-align: left;
-  padding: 0 5px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.match-cursos h4 {
-  margin: 0 0 6px 0;
-  font-size: 0.95rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* 🟢 NUEVO CONTENEDOR PARA LISTA DE CURSOS */
-.cursos-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* 🟢 ESTILO PARA CADA CURSO CON TAMAÑO 0.8rem */
-.curso-item {
-  font-size: 0.8rem !important;
-  color: #444;
-  line-height: 1.4;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  word-break: break-word; /* Fuerza el quiebre de palabras largas */
-  padding: 4px 0;
-  width: 100%;
-  box-sizing: border-box;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.curso-item:last-child {
-  border-bottom: none;
-}
-
-/* ⭐ ESTRELLAS Y VALORACIONES */
+/* ESTRELLAS Y VALORACIÓN */
 .valoracion-google {
   display: flex;
   justify-content: center;
-  gap: 4px;
-  margin: 8px 0;
+  gap: 3px;
+  font-size: 1.1rem;
+  margin-bottom: 2px;
 }
 
-.star {
-  font-size: 24px;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-  color: #ccc;
+.valoracion-google .star {
+  color: #cbd5e1;
 }
 
-.star.filled {
-  color: #f5c518;
-  transform: scale(1.1);
-  text-shadow: 0 0 6px rgba(245, 197, 24, 0.4);
-}
-
-.star:hover {
-  transform: scale(1.3);
+.valoracion-google .star.filled {
+  color: #f59e0b;
 }
 
 .promedio-texto {
-  font-size: 0.95rem;
-  color: #555;
-  margin: 4px 0 15px 0;
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
 }
 
-.match-buttons {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
-  padding-top: 10px;
-  background: #fff;
+/* SOBRE MÍ */
+.match-acerca-de-mi {
   width: 100%;
   box-sizing: border-box;
+  text-align: left;
+  background: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+  max-height: 92px;
+  overflow-y: auto;
+}
+
+.match-acerca-de-mi h4,
+.match-cursos h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin: 0 0 5px;
+}
+
+.descripcion-usuario {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+/* CURSOS */
+.match-cursos {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.cursos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.curso-item {
+  background: rgba(151, 54, 140, 0.08);
+  color: #7c2873;
+  border: 1px solid rgba(151, 54, 140, 0.22);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* BOTONES DE ACCIÓN */
+.match-buttons {
+  display: flex;
+  width: 100%;
+  gap: 10px;
 }
 
 .btn-descartar,
 .btn-contactar {
-  width: 48%;
-  padding: 12px;
+  flex: 1;
+  padding: 11px 14px;
   border-radius: 12px;
-  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: bold;
-  font-size: 0.95rem;
-  transition: background 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .btn-descartar {
-  background: #ff9da6;
-  color: white;
-}
-
-.btn-contactar {
-  background: #b977ff;
-  color: white;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
 }
 
 .btn-descartar:hover {
-  background: #ff6c79;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-contactar {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
 }
 
 .btn-contactar:hover {
-  background: #9b55ff;
+  background: linear-gradient(135deg, #97368c 0%, #7c3aed 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(151, 54, 140, 0.28);
 }
 
-.sin-matches {
-  margin-top: 40px;
-  font-size: 1.2rem;
-  color: #555;
-}
-
-/* REGLAS DE ANIMACIÓN */
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 🟢 RESPONSIVE EN CELULARES */
 @media (max-width: 480px) {
   .match-card {
-    margin-top: 40px;
-    padding: 18px;
-    width: 95%;
-    min-height: 450px;
+    padding: 18px 16px;
   }
 
-  .match-foto {
-    width: 110px;
-    height: 110px;
-  }
-
-  .match-card h3 {
-    font-size: 1.25rem;
-  }
-
-  .btn-descartar,
-  .btn-contactar {
-    font-size: 0.88rem;
-    padding: 10px;
-  }
-
-  .curso-item {
-    font-size: 0.75rem !important; /* Aún más pequeño en móviles */
-  }
-}
-
-/* 🟢 AJUSTES PARA PANTALLAS MUY PEQUEÑAS */
-@media (max-width: 360px) {
-  .match-card {
-    padding: 12px;
-    min-height: 400px;
-  }
-
-  .match-foto {
-    width: 90px;
-    height: 90px;
-  }
-
-  .match-card h3 {
-    font-size: 1.1rem;
-  }
-
-  .curso-item {
-    font-size: 0.7rem !important;
-  }
-
-  .btn-descartar,
-  .btn-contactar {
-    font-size: 0.8rem;
-    padding: 8px;
+  .match-buttons {
+    flex-direction: column;
   }
 }

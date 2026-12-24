@@ -1,193 +1,234 @@
 .perfil-card {
-  background: #ffffff;
-  max-width: 1100px;
-  width: calc(100% - 40px);
-  margin: 120px auto 50px;
-  padding: 45px;
-  border-radius: 25px;
-  box-shadow: 0 15px 40px rgba(120, 0, 140, 0.1);
-  border: 1px solid #f0d5ff;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  max-width: 980px;
+  width: min(92%, 980px);
+  margin: 44px auto 64px;
+  padding: clamp(24px, 5vw, 46px);
+  border-radius: 28px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   box-sizing: border-box;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* CABECERA */
-
 .perfil-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 40px;
-}
-
-.perfil-info {
-  flex: 1;
-}
-
-.perfil-foto {
-  width: 80px;
-  height: 80px;
-
-  border-radius: 50%;
-
-  border: 6px solid white;
-
-  box-shadow:
-    0 10px 30px rgba(135, 0, 156, 0.25);
-
-  background: white;
-}
-
-.perfil-foto-navbar {
-  display: flex;
-  justify-content: flex-end;
-
-  max-width: 1400px;
-  margin-left: 100px;
-  padding-right: 40px;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 28px;
 }
 
 .perfil-nombre {
-  font-size: 2.7rem;
-  font-weight: 700;
-  color: #5a0074;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #0f172a 0%, #97368c 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin: 0;
 }
 
 .perfil-email {
-  margin-top: 10px;
-  color: #7a5d8c;
-  font-size: 1.1rem;
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-/* SOBRE MÍ */
-
-.sobre-mi-titulo {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #5a0074;
-  margin-bottom: 15px;
+.perfil-foto-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
 }
 
-.descripcion {
-  background: #faf5ff;
-  padding: 25px;
+.perfil-foto {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #97368c, #7c3aed, #0d9488);
+  box-shadow: 0 12px 28px rgba(151, 54, 140, 0.24);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.perfil-foto:hover {
+  transform: scale(1.06);
+}
+
+/* ACERCA DE MÍ */
+.perfil-acerca h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+
+.perfil-acerca .descripcion {
+  background: #f8fafc;
+  padding: 20px 24px;
   border-radius: 18px;
-  font-size: 1.1rem;
-  color: #5a0074;
-  line-height: 1.8;
-  border-left: 6px solid #b967ff;
+  font-size: 1rem;
+  color: #334155;
+  line-height: 1.7;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #97368c;
+  margin: 0;
 }
 
-/* AGREGAR CURSO */
-
+/* INPUT PARA AGREGAR CURSO */
 .curso-input-perfil {
   display: flex;
-  gap: 15px;
-  margin-top: 40px;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .curso-input-perfil input {
   flex: 1;
-  padding: 15px;
-  font-size: 1rem;
-  border-radius: 14px;
-  border: 1px solid #d5b2ff;
-  background: #faf7ff;
+  padding: 14px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.98rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: all 0.2s ease;
 }
 
 .curso-input-perfil input:focus {
   outline: none;
-  border-color: #a658ff;
+  background: #ffffff;
+  border-color: #97368c;
+  box-shadow: 0 0 0 4px rgba(151, 54, 140, 0.12);
 }
 
 /* BOTONES */
-
-.boton {
-  background: linear-gradient(135deg,
-      #a658ff,
-      #7e22ce);
+.perfil-card .boton {
+  background: #0f172a;
   border: none;
-  padding: 14px 22px;
-  color: white;
-  border-radius: 14px;
+  padding: 12px 20px;
+  color: #ffffff;
+  border-radius: 12px;
   cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
 }
 
-.boton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(126, 34, 206, 0.3);
+.perfil-card .boton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #97368c, #7c3aed);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(151, 54, 140, 0.24);
 }
 
-.boton.eliminar {
-  background: linear-gradient(135deg,
-      #ff6b6b,
-      #dc2626);
+.perfil-card .boton.editar {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 8px 14px;
+  font-size: 0.84rem;
 }
 
-/* CURSOS */
+.perfil-card .boton.editar:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+  box-shadow: none;
+}
 
+.perfil-card .boton.eliminar {
+  background: rgba(225, 29, 72, 0.1);
+  color: #be123c;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.perfil-card .boton.eliminar:hover:not(:disabled) {
+  background: #e11d48;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(225, 29, 72, 0.25);
+}
+
+.perfil-card .boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* GRILLA DE CURSOS */
 .perfil-cursos {
-  margin-top: 50px;
+  margin-top: 36px;
 }
 
 .perfil-cursos h3 {
-  color: #5a0074;
-  font-size: 1.8rem;
-  margin-bottom: 25px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 18px;
 }
 
 .cursos-grid {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fill,
-      minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
 }
 
-.curso-chip {
+.perfil-cursos .curso-chip {
   background: #ffffff;
-  border: 1px solid #f0d5ff;
+  border: 1px solid #e2e8f0;
   border-radius: 18px;
-  padding: 20px;
-  box-shadow: 0 5px 15px rgba(120, 0, 140, 0.08);
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.curso-chip span {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #5a0074;
+.perfil-cursos .curso-chip:hover {
+  transform: translateY(-3px);
+  border-color: rgba(151, 54, 140, 0.35);
+  box-shadow: 0 12px 26px rgba(151, 54, 140, 0.12);
+}
+
+.curso-nombre {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .acciones {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
+}
+
+.sin-cursos {
+  color: #64748b;
+  font-style: italic;
 }
 
 /* RESPONSIVE */
-
 @media (max-width: 768px) {
-
   .perfil-card {
-    padding: 30px 20px;
-    margin-top: 90px;
+    margin: 24px auto 48px;
+    padding: 24px 18px;
   }
 
   .perfil-header {
     flex-direction: column-reverse;
-    align-items: center;
     text-align: center;
-    gap: 25px;
-  }
-
-
-  .perfil-nombre {
-    font-size: 2rem;
+    gap: 16px;
   }
 
   .curso-input-perfil {
@@ -196,9 +237,5 @@
 
   .acciones {
     justify-content: center;
-  }
-
-  .curso-chip {
-    text-align: center;
   }
 }

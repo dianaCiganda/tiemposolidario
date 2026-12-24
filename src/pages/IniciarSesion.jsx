@@ -104,7 +104,7 @@ function InicioSesion({ setIsLoggedIn }) {
         </button>
       </div>
 
-      <button type="submit" className="boton-secundario">
+    <button type="submit" className="boton">
         Ingresar
       </button>
     </form>

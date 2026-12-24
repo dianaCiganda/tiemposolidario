@@ -1,66 +1,62 @@
-body{
-    background:
-    radial-gradient(
-      circle at top left,
-      rgba(230, 164, 255, 0.45) 0%,
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at bottom right,
-      rgba(168, 85, 247, 0.35) 0%,
-      transparent 40%
-    ),
-    linear-gradient(
-      135deg,
-      #97368c 0%,
-      #f0ebf6 30%,
-      #b3acba 60%,
-      #ffffff 100%
-    );
-}
 .contact-section {
-  color: #51145b;
-  padding: 80px 20px;
+  padding: 56px 20px 72px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "Poppins", sans-serif;
-  font-size: 25px;
+  box-sizing: border-box;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .contact-container {
-  max-width: 800px;
+  max-width: 660px;
   width: 100%;
-  background-color: #fff;
-  border-radius: 20px;
-  padding: 40px 30px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
   text-align: center;
+  box-sizing: border-box;
 }
 
 .contact-container h2 {
-  font-size: 2.5rem;
-  color: #51145b;
-  margin-bottom: 15px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #0f172a 0%, #97368c 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 12px;
 }
 
 .contact-container p {
-  color: #51145b;
-  font-size: 1.5rem;
-  margin-bottom: 30px;
-  line-height: 1.7;
+  font-family: 'Inter', sans-serif;
+  color: #475569;
+  font-size: 1.04rem;
+  margin: 0 auto 30px;
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+.contact-container strong {
+  color: #97368c;
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   text-align: left;
 }
 
 .form-group label {
-  font-weight: 600;
-  color: #51145b;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #334155;
   display: block;
   margin-bottom: 8px;
 }
@@ -68,78 +64,60 @@ body{
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 12px 15px;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  font-size: 1.5rem;
-  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.98rem;
+  font-family: 'Inter', sans-serif;
+  color: #0f172a;
   background-color: #f8fafc;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 130px;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  color: #5b006a;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  background-color: #ffffff;
+  border-color: #97368c;
+  box-shadow: 0 0 0 4px rgba(151, 54, 140, 0.12);
 }
 
-/* === Botón === */
+/* BOTÓN DE ENVÍO */
 .btn-enviar {
-  display: block;
-  text-align: center;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 10px;
-  font-weight: 600;
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
   cursor: pointer;
-  width: 200px;
-  background: #7c3aed;
-  color: white;
-  border:#7c3aed;
-  margin-top: 20px;
-  width: 300px;
-  height: 50px;
-  font-size: 1.5rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  transition: all 0.25s ease;
 }
 
 .btn-enviar:hover {
-  background-color: #a93ba4;
-  transform: scale(1.05);
+  background: linear-gradient(135deg, #97368c 0%, #7c3aed 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(151, 54, 140, 0.3);
 }
 
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 32px 16px 52px;
+  }
 
-@media (max-width: 768px) {
   .contact-container {
-    padding: 30px 20px;
-  }
-
-  .contact-container h2 {
-    font-size: 2rem;
-  }
-
-  .contact-container p {
-    font-size: 1rem;
-  }
-
-  .btn-enviar {
-    font-size: 1rem;
-    padding: 10px 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact-container {
-    padding: 25px 15px;
-    border-radius: 15px;
-  }
-
-  .contact-container h2 {
-    font-size: 1.7rem;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    font-size: 0.95rem;
+    padding: 24px 18px;
+    border-radius: 22px;
   }
 }

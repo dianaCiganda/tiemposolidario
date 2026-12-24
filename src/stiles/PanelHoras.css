@@ -1,199 +1,164 @@
-* {
-  box-sizing: border-box;
-}
-
-:root {
-  --primary-purple: #6b2da8;
-  --primary-purple-dark: #581f87;
-  --muted: #666;
-  --card-bg: #ffffff;
-  --surface: #faf7ff;
-}
-
 .panel-horas-wrapper {
-  width: 100%;
-  max-width: 900px;
-  margin: 20px auto;
-  padding: 18px;
+  width: min(92%, 680px);
+  margin: 44px auto 64px;
+  padding: 8px;
+  box-sizing: border-box;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .panel-horas-card {
-  background: var(--card-bg);
-  padding: 22px;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-  margin-bottom: 20px;
-  margin-top: 100px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: clamp(26px, 5vw, 44px);
+  border-radius: 26px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+  margin-bottom: 28px;
 }
 
+.panel-horas-card h2,
 .panel-horas-titulo {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--primary-purple);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  font-weight: 800;
   text-align: center;
-  margin-bottom: 18px;
+  margin: 0 0 28px;
+  background: linear-gradient(135deg, #0f172a 0%, #97368c 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .panel-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .panel-form label {
-  font-weight: 600;
-  color: #444;
-  font-size: 1.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: #334155;
+  font-size: 0.95rem;
 }
 
 .panel-form input,
 .panel-form select,
 .panel-form textarea {
   width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #d4cde7;
-  font-size: 1.5rem;
-  background: white;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.98rem;
+  color: #0f172a;
+  background: #f8fafc;
   outline: none;
-  transition: 0.2s;
+  transition: all 0.2s ease;
 }
 
 .panel-form input:focus,
 .panel-form select:focus,
 .panel-form textarea:focus {
-  border-color: var(--primary-purple);
-  box-shadow: 0 0 6px rgba(107, 45, 168, 0.25);
+  background: #ffffff;
+  border-color: #97368c;
+  box-shadow: 0 0 0 4px rgba(151, 54, 140, 0.12);
 }
 
 .agregar-btn {
-  padding: 13px;
-  background: var(--primary-purple);
-  color: white;
+  margin-top: 8px;
+  padding: 15px 22px;
+  background: #0f172a;
+  color: #ffffff;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1rem;
-  font-weight: 600;
-  transition: 0.2s;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  transition: all 0.25s ease;
 }
 
 .agregar-btn:hover {
-  background: var(--primary-purple-dark);
+  background: linear-gradient(135deg, #97368c 0%, #7c3aed 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(151, 54, 140, 0.3);
 }
 
+/* TABLAS DE HISTORIAL (POR SI LAS RENDERIZÁS) */
 .tabla-container {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto 20px auto;
-  padding: 18px;
-  background: var(--card-bg);
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  width: min(92%, 900px);
+  margin: 0 auto 28px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
 }
 
 .tabla-container h3 {
-  color: var(--primary-purple);
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #0f172a;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0 0 16px;
 }
 
 .tabla-responsive {
   overflow-x: auto;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
 .tabla-horas {
   width: 100%;
   border-collapse: collapse;
-  min-width: 600px;
+  min-width: 580px;
 }
 
 .tabla-horas th,
 .tabla-horas td {
-  padding: 12px 14px;
-  border-bottom: 1px solid #eee;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .tabla-horas th {
-  background: var(--surface);
-  color: var(--primary-purple);
+  background: #f8fafc;
+  color: #475569;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
-  position: sticky;
-  top: 0;
 }
 
-.tabla-horas tr:nth-child(even) td {
-  background: #faf8ff;
+.tabla-horas tr:hover td {
+  background: rgba(151, 54, 140, 0.03);
 }
 
 .estado-pendiente {
-  color: #c58900;
+  color: #d97706;
   font-weight: 700;
 }
 
 .estado-aprobada {
-  color: #0f7d30;
+  color: #0d9488;
   font-weight: 700;
 }
 
 .sin-registros {
   text-align: center;
-  padding: 10px 0;
-  color: var(--muted);
-  font-style: italic;
-}
-
-.error-dni {
-  width: 100%;
-  padding: 18px;
-  border-radius: 12px;
-  background: #ffe5e8;
-  color: #b70023;
-  text-align: center;
-  font-weight: 600;
-}
-
-@media (max-width: 900px) {
-
-  .panel-horas-wrapper,
-  .tabla-container {
-    padding: 16px;
-  }
-
-  .panel-horas-titulo {
-    font-size: 1.6rem;
-  }
-
-  .tabla-horas th,
-  .tabla-horas td {
-    padding: 10px;
-    font-size: 0.9rem;
-  }
+  padding: 14px 0;
+  color: #64748b;
 }
 
 @media (max-width: 600px) {
-
-  .panel-horas-wrapper,
-  .tabla-container {
-    padding: 14px;
+  .panel-horas-wrapper {
+    margin: 24px auto 48px;
   }
 
-  .panel-horas-titulo {
-    font-size: 1.4rem;
-  }
-
-  .panel-form input,
-  .panel-form select,
-  .panel-form textarea {
-    padding: 10px;
-    font-size: 0.9rem;
-  }
-
-  .tabla-horas {
-    min-width: 480px;
+  .panel-horas-card {
+    padding: 24px 18px;
   }
 }

@@ -1,57 +1,83 @@
 .mensajes-lista-container {
-  padding: 20px;
-  max-width: 500px;
-  margin: auto;
+  width: min(92%, 620px);
+  margin: 44px auto 64px;
+  padding: 8px;
+  box-sizing: border-box;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-h2 {
+.mensajes-lista-container h2 {
   text-align: center;
-  margin-bottom: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #0f172a 0%, #97368c 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 28px;
 }
 
 .sin-chats {
   text-align: center;
-  font-size: 17px;
-  opacity: 0.6;
+  font-size: 1.05rem;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 36px 24px;
+  border-radius: 22px;
 }
 
 .chat-item {
   display: flex;
   align-items: center;
-  gap: 15px;
-  background: #fff;
-  padding: 12px 15px;
-  border-radius: 12px;
+  gap: 16px;
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 20px;
   margin-bottom: 12px;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  transition: 0.2s;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .chat-item:hover {
-  transform: scale(1.02);
+  transform: translateY(-3px);
+  border-color: rgba(151, 54, 140, 0.35);
+  box-shadow: 0 14px 30px rgba(151, 54, 140, 0.14);
 }
 
 .chat-item-foto {
-  width: 55px;
-  height: 55px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
+  padding: 2px;
+  background: linear-gradient(135deg, #97368c, #7c3aed);
+  flex-shrink: 0;
 }
 
 .chat-item-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  flex: 1;
 }
 
 .chat-item-nombre {
-  font-weight: bold;
-  font-size: 18px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #0f172a;
 }
 
 .chat-item-msg {
-  opacity: 0.7;
-  font-size: 15px;
-  margin-top: 3px;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

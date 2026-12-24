@@ -1,269 +1,242 @@
 /* =========================
-   NAVBAR
+   NAVBAR MODERNO GLASS (USUARIOS)
 ========================= */
-
-.navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:#6b2875;
-    color:white;
-    padding:12px clamp(15px,4vw,50px);
-    font-family:Arial, Helvetica, sans-serif;
-    position:relative;
-    width:100%;
-    box-sizing:border-box;
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px clamp(18px, 4vw, 48px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-sizing: border-box;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* =========================
    LOGO
 ========================= */
-
-.navbar-logo{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:clamp(1rem,2vw,1.3rem);
-    font-weight:bold;
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 800;
+  color: #0f172a;
 }
 
-.logo{
-    width:clamp(45px,8vw,65px);
-    border-radius:50%;
-    background:#e6a4ff;
+.navbar-logo .navbar-link {
+  padding: 0;
+  display: flex;
+  align-items: center;
 }
 
-/* =========================
-   LINKS
-========================= */
-
-.navbar-links{
-    display:flex;
-    align-items:center;
-    list-style:none;
-    gap:clamp(10px,2vw,25px);
-    margin:0;
-    padding:0;
-    transition:.3s;
+.navbar-logo .logo {
+  width: clamp(42px, 5vw, 52px);
+  height: clamp(42px, 5vw, 52px);
+  object-fit: cover;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(151, 54, 140, 0.12), rgba(124, 58, 237, 0.12));
+  padding: 3px;
+  border: 1px solid rgba(151, 54, 140, 0.25);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
-.navbar-links li{
-    border:1px solid #401b40;
-    border-radius:10px;
-    transition:.3s;
-}
-
-.navbar-link{
-    display:block;
-    color:white;
-    text-decoration:none;
-    padding:10px 16px;
-    font-size:clamp(.9rem,1.5vw,1.15rem);
-    font-weight:600;
-    white-space:nowrap;
-}
-
-.navbar-links li:hover{
-    background:#7f348d;
-}
-
-.navbar-link:hover{
-    color:#ffb6f2;
+.navbar-logo .logo:hover {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 6px 16px rgba(151, 54, 140, 0.22);
 }
 
 /* =========================
-   NOTIFICACIONES
+   LINKS INTERACTIVOS
 ========================= */
-
-.notificacion-li{
-    position:relative;
+.navbar-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: clamp(6px, 1.4vw, 14px);
+  margin: 0;
+  padding: 0;
 }
 
-.notificacion-dot{
-    position:absolute;
-    top:-6px;
-    right:-8px;
-    background:#ff3b3b;
-    color:white;
-    border-radius:50%;
-    min-width:18px;
-    height:18px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:10px;
-    font-weight:bold;
-    animation:aparecer .3s;
+.navbar-links li {
+  margin: 0;
+  border: none;
+  border-radius: 999px;
 }
 
-@keyframes aparecer{
-
-from{
-opacity:0;
-transform:scale(.5);
+.navbar-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0f172a;
+  text-decoration: none;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: clamp(0.88rem, 1.2vw, 0.96rem);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.25s ease;
 }
 
-to{
-opacity:1;
-transform:scale(1);
+.navbar-links .navbar-link:hover {
+  color: #97368c;
+  background: rgba(151, 54, 140, 0.08);
 }
 
+/* Último ítem (ej. Cerrar sesión / Acción destacada) */
+.navbar-links li:last-child .navbar-link {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.navbar-links li:last-child .navbar-link:hover {
+  background: linear-gradient(135deg, #97368c 0%, #7c3aed 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(151, 54, 140, 0.28);
+}
+
+/* =========================
+   NOTIFICACIONES (BADGE PULSANTE)
+========================= */
+.notificacion-li {
+  position: relative;
+}
+
+.notificacion-dot {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  background: linear-gradient(135deg, #ef4444, #e11d48);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+  animation: aparecerDot 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes aparecerDot {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* =========================
    HAMBURGUESA
 ========================= */
-
-.menu-toggle{
-    display:none;
-    flex-direction:column;
-    justify-content:center;
-    gap:5px;
-    width:35px;
-    cursor:pointer;
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.bar{
-    width:100%;
-    height:3px;
-    background:white;
-    border-radius:4px;
-    transition:.3s;
+.menu-toggle:hover {
+  background: #e2e8f0;
 }
 
-.bar.open:nth-child(1){
-    transform:rotate(45deg) translateY(8px);
+.bar {
+  width: 22px;
+  height: 2.5px;
+  background: #0f172a;
+  border-radius: 4px;
+  transition: all 0.3s ease;
 }
 
-.bar.open:nth-child(2){
-    opacity:0;
+.bar.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
 }
 
-.bar.open:nth-child(3){
-    transform:rotate(-45deg) translateY(-8px);
+.bar.open:nth-child(2) {
+  opacity: 0;
 }
 
-/* =========================
-   TABLETS
-========================= */
-
-@media (max-width:992px){
-
-.navbar{
-padding:12px 20px;
-}
-
-.navbar-links{
-gap:10px;
-}
-
-.navbar-link{
-padding:8px 12px;
-font-size:.95rem;
-}
-
+.bar.open:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
 }
 
 /* =========================
-   CELULARES
+   TABLETS Y CELULARES
 ========================= */
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: flex;
+  }
 
-@media (max-width:768px){
+  .navbar-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.15);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 14px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.3s ease;
+    gap: 8px;
+  }
 
-.menu-toggle{
-display:flex;
+  .navbar-links.show {
+    max-height: 650px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 14px;
+  }
+
+  .navbar-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar-link {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+  }
 }
 
-.navbar-links{
-
-position:absolute;
-top:100%;
-left:0;
-width:100%;
-background:#6b2875;
-
-display:flex;
-flex-direction:column;
-align-items:center;
-
-gap:8px;
-
-padding:20px 0;
-
-max-height:0;
-overflow:hidden;
-
-transition:max-height .4s ease;
-
-z-index:999;
-
-}
-
-.navbar-links.show{
-
-max-height:600px;
-
-}
-
-.navbar-links li{
-
-width:90%;
-text-align:center;
-
-}
-
-.navbar-link{
-
-width:100%;
-padding:14px;
-
-}
-
-}
-
-/* =========================
-   CELULARES PEQUEÑOS
-========================= */
-
-@media (max-width:480px){
-
-.navbar{
-
-padding:10px 15px;
-
-}
-
-.logo{
-
-width:45px;
-
-}
-
-.navbar-logo{
-
-font-size:1rem;
-
-}
-
-.menu-toggle{
-
-width:30px;
-
-}
-
-}
-
-/* =========================
-   PANTALLAS MUY GRANDES
-========================= */
-
-@media (min-width:1600px){
-
-.navbar{
-
-max-width:1800px;
-margin:auto;
-
-}
-
+@media (min-width: 1600px) {
+  .navbar {
+    max-width: 1800px;
+    margin: auto;
+  }
 }

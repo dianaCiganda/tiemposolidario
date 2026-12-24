@@ -1,37 +1,21 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import "../chat/Chat.css";
 
 const ChatModal = ({ usuario, cerrar }) => {
-
   const usuarioLogueado = JSON.parse(
-    localStorage.getItem("usuarioLogueado")
+    localStorage.getItem("usuarioLogueado") || "{}"
   );
+  const token = localStorage.getItem("token");
 
-  const token =
-    localStorage.getItem("token");
+  const [texto, setTexto] = useState("");
+  const [mensajes, setMensajes] = useState([]);
+  const ref = useRef(null);
 
-  const [texto, setTexto] =
-    useState("");
-
-  const [mensajes, setMensajes] =
-    useState([]);
-
-  const ref = useRef();
-
-  useEffect(() => {
-
-    if (!usuario) return;
-
-    cargar();
-
-  }, [usuario]);
-
-  const cargar = async () => {
-
-    if (!usuario) return;
+  const cargar = useCallback(async () => {
+    if (!usuario || !usuarioLogueado?.id) return;
 
     try {
-
       const res = await fetch(
         `${import.meta.env.VITE_API_URL}/mensajes/${usuarioLogueado.id}`,
         {
@@ -42,193 +26,141 @@ const ChatModal = ({ usuario, cerrar }) => {
       );
 
       if (!res.ok) {
-        throw new Error(
-          await res.text()
-        );
+        throw new Error(await res.text());
       }
 
-      const data =
-        await res.json();
+      const data = await res.json();
 
-      const filtrados =
-        data.filter(
-          (m) =>
-            (
-              m.emisor.id ===
-                usuarioLogueado.id &&
-              m.receptor.id ===
-                usuario.id
-            ) ||
-            (
-              m.emisor.id ===
-                usuario.id &&
-              m.receptor.id ===
-                usuarioLogueado.id
-            )
-        );
-
-      const ordenados =
-        filtrados.sort(
-          (a, b) =>
-            new Date(a.fecha) -
-            new Date(b.fecha)
-        );
-
-      setMensajes(
-        ordenados
+      const filtrados = data.filter(
+        (m) =>
+          (m.emisor.id === usuarioLogueado.id && m.receptor.id === usuario.id) ||
+          (m.emisor.id === usuario.id && m.receptor.id === usuarioLogueado.id)
       );
+
+      const ordenados = filtrados.sort(
+        (a, b) => new Date(a.fecha) - new Date(b.fecha)
+      );
+
+      setMensajes(ordenados);
 
       setTimeout(() => {
-
         if (ref.current) {
-
-          ref.current.scrollTop =
-            ref.current.scrollHeight;
+          ref.current.scrollTop = ref.current.scrollHeight;
         }
-
       }, 50);
-
     } catch (err) {
-
-      console.error(
-        "Error cargando mensajes:",
-        err
-      );
+      console.error("Error cargando mensajes:", err);
     }
-  };
+  }, [usuario, usuarioLogueado?.id, token]);
+
+  useEffect(() => {
+    if (!usuario) return;
+    cargar();
+  }, [usuario, cargar]);
 
   const enviar = async () => {
-
     if (!texto.trim()) return;
 
     try {
-
-      const response =
-        await fetch(
-          `${import.meta.env.VITE_API_URL}/mensajes`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type":
-                "application/json",
-              Authorization:
-                `Bearer ${token}`,
-            },
-            body: JSON.stringify({
-              emisorId:
-                usuarioLogueado.id,
-              receptorId:
-                usuario.id,
-              mensaje: texto,
-            }),
-          }
-        );
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/mensajes`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          emisorId: usuarioLogueado.id,
+          receptorId: usuario.id,
+          mensaje: texto.trim(),
+        }),
+      });
 
       if (!response.ok) {
-
-        throw new Error(
-          await response.text()
-        );
+        throw new Error(await response.text());
       }
 
       setTexto("");
-
       await cargar();
-
     } catch (error) {
-
-      console.error(
-        "Error enviando mensaje:",
-        error
-      );
+      console.error("Error enviando mensaje:", error);
     }
   };
 
   if (!usuario) return null;
 
-  return (
-
-    <div className="chat-overlay">
-
+  return createPortal(
+    <div
+      className="chat-overlay"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) cerrar();
+      }}
+    >
       <div className="chat-box">
-
         <div className="chat-header">
-
           <div className="chat-user-info">
-
             <img
               src={
-                usuario.foto ||
-                "https://i.imgur.com/Xrl7lYV.png"
+                usuario.foto?.trim()
+                  ? usuario.foto
+                  : "https://i.imgur.com/Xrl7lYV.png"
               }
               className="chat-user-img"
-              alt="foto"
+              alt={usuario.nombre}
             />
-
             <span>
-              {usuario.nombre}
+              {usuario.nombre} {usuario.apellido || ""}
             </span>
-
           </div>
 
           <button
+            type="button"
             className="chat-close"
             onClick={cerrar}
+            aria-label="Cerrar chat"
           >
             ×
           </button>
-
         </div>
 
-        <div
-          className="chat-body"
-          ref={ref}
-        >
-
-          {mensajes.map(
-            (m, i) => (
-
+        <div className="chat-body" ref={ref}>
+          {mensajes.length === 0 ? (
+            <p className="chat-vacio">
+              Todavía no hay mensajes. ¡Iniciá la conversación!
+            </p>
+          ) : (
+            mensajes.map((m, i) => (
               <div
-                key={i}
+                key={m.id || i}
                 className={`chat-msg ${
-                  m.emisor.id ===
-                  usuarioLogueado.id
-                    ? "yo"
-                    : "otro"
+                  m.emisor.id === usuarioLogueado.id ? "yo" : "otro"
                 }`}
               >
-
                 {m.mensaje}
-
               </div>
-            )
+            ))
           )}
-
         </div>
 
         <div className="chat-input-area">
-
           <input
             value={texto}
-            onChange={(e) =>
-              setTexto(
-                e.target.value
-              )
-            }
+            onChange={(e) => setTexto(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                enviar();
+              }
+            }}
             placeholder="Escribí un mensaje..."
           />
 
-          <button
-            onClick={enviar}
-          >
+          <button type="button" onClick={enviar}>
             Enviar
           </button>
-
         </div>
-
       </div>
-
-    </div>
+    </div>,
+    document.body
   );
 };
 
