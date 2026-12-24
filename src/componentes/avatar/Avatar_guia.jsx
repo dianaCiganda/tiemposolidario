@@ -1,183 +1,60 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import "../avatar/Avatar.css";
 
-const AvatarSofiaSVG = ({ hablando }) => (
+const AvatarGuiaSVG = ({ hablando }) => (
   <svg
     viewBox="0 0 120 120"
-    className={`sofia-svg ${hablando ? "hablando" : ""}`}
+    className={`sofia-svg guia-svg ${hablando ? "hablando" : ""}`}
     aria-hidden="true"
   >
     <defs>
-      <linearGradient id="sofiaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id="guiaBg" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#97368c" />
         <stop offset="55%" stopColor="#7c3aed" />
         <stop offset="100%" stopColor="#0d9488" />
       </linearGradient>
-      <linearGradient id="sofiaHair" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#1e1b4b" />
-        <stop offset="100%" stopColor="#0f172a" />
-      </linearGradient>
     </defs>
 
-    {/* Fondo circular */}
-    <circle cx="60" cy="60" r="58" fill="url(#sofiaBg)" />
-    <circle cx="60" cy="60" r="52" fill="#f8fafc" />
+    {/* Anillo exterior degradado */}
+    <circle cx="60" cy="60" r="58" fill="url(#guiaBg)" />
+    <circle cx="60" cy="60" r="51" fill="#f8fafc" />
 
-    {/* Cabello atrás */}
+    {/* Núcleo central estilo asistente */}
+    <circle cx="60" cy="60" r="36" fill="url(#guiaBg)" />
+
+    {/* Destello / Brújula guía neutra */}
     <path
-      d="M30 56 C28 28, 92 28, 90 56 C92 78, 86 92, 78 96 L42 96 C34 92, 28 78, 30 56 Z"
-      fill="url(#sofiaHair)"
+      d="M60 33 L66 54 L87 60 L66 66 L60 87 L54 66 L33 60 L54 54 Z"
+      fill="#ffffff"
     />
+    <circle cx="60" cy="60" r="5" fill="#7c3aed" />
 
-    {/* Blusa / Hombros */}
-    <path
-      d="M26 108 C30 88, 90 88, 94 108 Z"
-      fill="url(#sofiaBg)"
-    />
-
-    {/* Cuello */}
-    <rect x="52" y="72" width="16" height="18" rx="7" fill="#fbd3b6" />
-
-    {/* Rostro */}
-    <path
-      d="M41 52 C41 37, 79 37, 79 52 C79 68, 70 78, 60 78 C50 78, 41 68, 41 52 Z"
-      fill="#fde2ce"
-    />
-
-    {/* Flequillo */}
-    <path
-      d="M40 50 C42 33, 78 33, 80 50 C73 41, 63 40, 56 45 C49 40, 44 43, 40 50 Z"
-      fill="url(#sofiaHair)"
-    />
-
-    {/* Lentes modernos */}
-    <rect
-      x="44"
-      y="50"
-      width="13"
-      height="9"
-      rx="4"
-      fill="rgba(255,255,255,0.4)"
-      stroke="#7c3aed"
-      strokeWidth="2"
-    />
-    <rect
-      x="63"
-      y="50"
-      width="13"
-      height="9"
-      rx="4"
-      fill="rgba(255,255,255,0.4)"
-      stroke="#7c3aed"
-      strokeWidth="2"
-    />
-    <line x1="57" y1="54" x2="63" y2="54" stroke="#7c3aed" strokeWidth="2" />
-
-    {/* Ojos */}
-    <circle cx="50.5" cy="54.5" r="2" fill="#0f172a" />
-    <circle cx="69.5" cy="54.5" r="2" fill="#0f172a" />
-
-    {/* Mejillas */}
-    <ellipse cx="46" cy="62" rx="3.5" ry="2" fill="#f472b6" opacity="0.45" />
-    <ellipse cx="74" cy="62" rx="3.5" ry="2" fill="#f472b6" opacity="0.45" />
-
-    {/* Sonrisa / Boca animada */}
-    {hablando ? (
-      <ellipse cx="60" cy="67" rx="4.5" ry="3.2" fill="#be185d" />
-    ) : (
-      <path
-        d="M54 66 Q60 71 66 66"
-        fill="none"
-        stroke="#be185d"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-      />
+    {/* Ondas de audio cuando está hablando */}
+    {hablando && (
+      <>
+        <circle
+          cx="60"
+          cy="60"
+          r="43"
+          fill="none"
+          stroke="#7c3aed"
+          strokeWidth="2.5"
+          strokeDasharray="10 8"
+          opacity="0.75"
+        />
+        <circle
+          cx="60"
+          cy="60"
+          r="48"
+          fill="none"
+          stroke="#0d9488"
+          strokeWidth="2"
+          opacity="0.5"
+        />
+      </>
     )}
   </svg>
 );
-
-const seleccionarVozFemenina = () => {
-  const voces = window.speechSynthesis.getVoices();
-  const vocesEs = voces.filter((v) =>
-    v.lang.toLowerCase().startsWith("es")
-  );
-
-  if (vocesEs.length === 0) return null;
-
-  const nombresMasculinos = [
-    "tomas",
-    "tomás",
-    "pablo",
-    "jorge",
-    "raul",
-    "raúl",
-    "carlos",
-    "diego",
-    "alonso",
-    "andres",
-    "andrés",
-    "alvaro",
-    "álvaro",
-    "enrique",
-    "manuel",
-    "juan",
-    "male",
-    "hombre"
-  ];
-
-  const nombresFemeninos = [
-    "elena",
-    "sabina",
-    "paulina",
-    "helena",
-    "laura",
-    "monica",
-    "mónica",
-    "sofia",
-    "sofía",
-    "lucia",
-    "lucía",
-    "camila",
-    "valentina",
-    "salome",
-    "salomé",
-    "dalia",
-    "paloma",
-    "elvira",
-    "carmen",
-    "isabel",
-    "female",
-    "mujer",
-    "google español"
-  ];
-
-  const esMasculina = (voz) =>
-    nombresMasculinos.some((m) => voz.name.toLowerCase().includes(m));
-
-  const esFemenina = (voz) =>
-    nombresFemeninos.some((f) => voz.name.toLowerCase().includes(f));
-
-  // 1. Voz femenina en español de Argentina o Latinoamérica
-  const femLatam = vocesEs.find(
-    (v) =>
-      (v.lang.toLowerCase() === "es-ar" ||
-        v.lang.toLowerCase() === "es-419" ||
-        v.lang.toLowerCase() === "es-mx") &&
-      esFemenina(v)
-  );
-  if (femLatam) return femLatam;
-
-  // 2. Cualquier voz femenina en español
-  const femCualquiera = vocesEs.find((v) => esFemenina(v));
-  if (femCualquiera) return femCualquiera;
-
-  // 3. Cualquier voz en español que NO sea masculina conocida
-  const noMasculina = vocesEs.find((v) => !esMasculina(v));
-  if (noMasculina) return noMasculina;
-
-  // 4. Fallback si el dispositivo solo tiene una voz en español instalada
-  return vocesEs[0];
-};
 
 function AvatarGuia({ pasos }) {
   const [pasoActual, setPasoActual] = useState(0);
@@ -187,7 +64,6 @@ function AvatarGuia({ pasos }) {
   const [audioBloqueado, setAudioBloqueado] = useState(false);
   const [posicion, setPosicion] = useState({ top: 140, left: 40 });
 
-  // Referencias para evitar que el garbage collector corte la voz o se pisen timers
   const utteranceRef = useRef(null);
   const timerVozRef = useRef(null);
 
@@ -210,10 +86,15 @@ function AvatarGuia({ pasos }) {
 
       detenerVoz();
 
-      // Pausa breve de 140ms para evitar que cancel() trabe el siguiente speak()
       timerVozRef.current = setTimeout(() => {
         const ejecutarSpeech = () => {
-          const voz = seleccionarVozFemenina();
+          const voces = window.speechSynthesis.getVoices();
+          const voz =
+            voces.find((v) => v.lang === "es-AR") ||
+            voces.find((v) => v.lang === "es-419") ||
+            voces.find((v) => v.lang === "es-ES") ||
+            voces.find((v) => v.lang.toLowerCase().startsWith("es")) ||
+            null;
 
           const utterance = new SpeechSynthesisUtterance(texto);
           utteranceRef.current = utterance;
@@ -221,7 +102,7 @@ function AvatarGuia({ pasos }) {
           if (voz) utterance.voice = voz;
           utterance.lang = voz?.lang || "es-AR";
           utterance.rate = 0.98;
-          utterance.pitch = 1.06;
+          utterance.pitch = 1;
           utterance.volume = 1;
 
           let inicioConfirmado = false;
@@ -251,7 +132,6 @@ function AvatarGuia({ pasos }) {
 
           window.speechSynthesis.speak(utterance);
 
-          // Si el navegador bloqueó el autoplay silenciosamente, mostramos aviso para activar con 1 clic
           setTimeout(() => {
             if (!inicioConfirmado && !window.speechSynthesis.speaking) {
               setAudioBloqueado(true);
@@ -271,7 +151,6 @@ function AvatarGuia({ pasos }) {
             "voiceschanged",
             alCargarVoces
           );
-          // Fallback por si voiceschanged nunca dispara en algún navegador
           setTimeout(ejecutarSpeech, 300);
         } else {
           ejecutarSpeech();
@@ -281,7 +160,6 @@ function AvatarGuia({ pasos }) {
     [silenciado, detenerVoz]
   );
 
-  // Desbloquea la voz en la primera interacción del usuario si el navegador bloqueó el autoplay inicial
   useEffect(() => {
     if (!audioBloqueado || !visible || !pasos?.[pasoActual]) return;
 
@@ -376,12 +254,12 @@ function AvatarGuia({ pasos }) {
           setSilenciado(false);
           setVisible(true);
         }}
-        title="Volver a activar la guía de Sofía"
+        title="Volver a activar la guía"
       >
         <span className="avatar-launcher-svg">
-          <AvatarSofiaSVG hablando={false} />
+          <AvatarGuiaSVG hablando={false} />
         </span>
-        <span className="avatar-launcher-text">Guía con Sofía</span>
+        <span className="avatar-launcher-text">Guía interactiva</span>
       </button>
     );
   }
@@ -431,7 +309,7 @@ function AvatarGuia({ pasos }) {
             className="btn-activar-audio"
             onClick={() => hablar(pasos[pasoActual].mensaje, true)}
           >
-            🔊 Tocar para escuchar a Sofía
+            🔊 Tocar para escuchar la guía
           </button>
         )}
 
@@ -469,9 +347,9 @@ function AvatarGuia({ pasos }) {
         type="button"
         className={`avatar-personaje ${hablando ? "esta-hablando" : ""}`}
         onClick={() => hablar(pasos[pasoActual].mensaje, true)}
-        title="Repetir explicación de Sofía"
+        title="Repetir explicación"
       >
-        <AvatarSofiaSVG hablando={hablando} />
+        <AvatarGuiaSVG hablando={hablando} />
       </button>
     </div>
   );

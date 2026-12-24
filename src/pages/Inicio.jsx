@@ -10,7 +10,7 @@ const PASOS_INICIO = [
     selector: ".navbar-links",
     titulo: "¡Bienvenido a Tiempo Solidario!",
     mensaje:
-      "Soy Sofía. Si ya tenés una cuenta podés iniciar sesión desde aquí. Si es tu primera vez, registrate para comenzar."
+      "Si ya tenés una cuenta podés iniciar sesión desde aquí. Si es tu primera vez, registrate para comenzar."
   },
   {
     selector: ".logo",
