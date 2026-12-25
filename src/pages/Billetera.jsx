@@ -79,6 +79,17 @@ const Billetera = () => {
           <div className="billetera-saldo">
             <strong>{cargando ? "Cargando..." : `${saldo} h`}</strong>
           </div>
+
+          <div className="billetera-info">
+            <h4>¿Cómo funciona tu Billetera?</h4>
+            <p>
+              Ganás horas cada vez que enseñás (+hs) y las usás cuando aprendés
+              (-hs). Podés tener un saldo de hasta <strong>-3 horas</strong>{" "}
+              para empezar a aprender sin haber enseñado antes; al llegar a ese
+              límite, solo tenés que compartir tus conocimientos para volver a
+              sumar saldo.
+            </p>
+          </div>
         </div>
       </div>
     </div>

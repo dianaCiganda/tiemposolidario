@@ -118,3 +118,22 @@
     padding: 32px 20px 36px;
   }
 }
+.billetera-info {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.08);
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.billetera-info h4 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1rem;
+}
+
+.billetera-info p {
+  margin: 0;
+  opacity: 0.9;
+}
