@@ -45,17 +45,31 @@ const RegistroUsuario = () => {
   };
 
   const agregarCurso = () => {
-    if (nuevoCurso.trim() === "") return;
+    const cursoLimpio = nuevoCurso.trim();
+    if (cursoLimpio === "") return;
 
     if (cursos.length >= 10) {
       Swal.fire({
         icon: "warning",
         title: "Máximo 10 cursos",
+        text: "Solo puedes agregar hasta 10 habilidades o cursos.",
       });
       return;
     }
 
-    setCursos([...cursos, nuevoCurso.trim()]);
+    const yaExiste = cursos.some(
+      (c) => c.toLowerCase() === cursoLimpio.toLowerCase()
+    );
+    if (yaExiste) {
+      Swal.fire({
+        icon: "info",
+        title: "Curso duplicado",
+        text: "Ese curso ya está en tu lista.",
+      });
+      return;
+    }
+
+    setCursos([...cursos, cursoLimpio]);
     setNuevoCurso("");
   };
 
@@ -80,6 +94,35 @@ const RegistroUsuario = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    e.stopPropagation();
+
+    if (loading) return;
+
+    // 1. Validar cursos primero (mínimo 1, máximo 10)
+    const cursosValidos = Array.isArray(cursos)
+      ? cursos.map((c) => c.trim()).filter((c) => c !== "")
+      : [];
+
+    if (cursosValidos.length < 1) {
+      Swal.fire({
+        icon: "warning",
+        title: "Falta al menos un curso",
+        text:
+          nuevoCurso.trim() !== ""
+            ? `Presioná "+ Agregar" para incluir "${nuevoCurso.trim()}" antes de crear tu cuenta.`
+            : "Debes agregar al menos 1 habilidad o curso que enseñes para registrarte.",
+      });
+      return;
+    }
+
+    if (cursosValidos.length > 10) {
+      Swal.fire({
+        icon: "warning",
+        title: "Máximo 10 cursos",
+        text: "No puedes ingresar más de 10 cursos.",
+      });
+      return;
+    }
 
     const camposRequeridos = [
       "nombre",
@@ -192,29 +235,27 @@ const RegistroUsuario = () => {
       const user = await resProfile.json();
       localStorage.setItem("usuarioLogueado", JSON.stringify(user));
 
-      if (cursos.length > 0) {
-        const cursosFormateados = cursos.map((c) => ({
-          nombre_curso: c,
-        }));
+      const cursosFormateados = cursosValidos.slice(0, 10).map((c) => ({
+        nombre_curso: c,
+      }));
 
-        const resCursos = await fetch(`${API_URL}/cursos/${usuarioCreado.id}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            cursos: cursosFormateados,
-          }),
+      const resCursos = await fetch(`${API_URL}/cursos/${usuarioCreado.id}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          cursos: cursosFormateados,
+        }),
+      });
+
+      if (!resCursos.ok) {
+        Swal.fire({
+          icon: "warning",
+          title: "Cursos no guardados",
+          text: "El usuario se creó pero los cursos no se guardaron correctamente",
         });
-
-        if (!resCursos.ok) {
-          Swal.fire({
-            icon: "warning",
-            title: "Cursos no guardados",
-            text: "El usuario se creó pero los cursos no se guardaron correctamente",
-          });
-        }
       }
 
       Swal.fire({
@@ -253,6 +294,8 @@ const RegistroUsuario = () => {
     }
   };
 
+  const limiteAlcanzado = cursos.length >= 10;
+
   return (
     <>
       <p className="texto-registro">
@@ -284,7 +327,7 @@ const RegistroUsuario = () => {
           </div>
 
           {/* FORM */}
-          <form className="registro-form" onSubmit={handleSubmit}>
+          <form className="registro-form" onSubmit={handleSubmit} noValidate>
             <div className="registro-grid-2">
               <input
                 name="nombre"
@@ -369,13 +412,26 @@ const RegistroUsuario = () => {
                     agregarCurso();
                   }
                 }}
-                placeholder="Habilidades o cursos que enseñás (ej. Guitarra, Inglés)"
+                disabled={limiteAlcanzado}
+                placeholder={
+                  limiteAlcanzado
+                    ? "Límite de 10 cursos alcanzado"
+                    : "Habilidades o cursos que enseñás * (ej. Guitarra, Inglés)"
+                }
               />
 
-              <button type="button" onClick={agregarCurso}>
+              <button
+                type="button"
+                onClick={agregarCurso}
+                disabled={limiteAlcanzado || nuevoCurso.trim() === ""}
+              >
                 + Agregar
               </button>
             </div>
+
+            <small className="fecha-ayuda">
+              📚 Cursos agregados: {cursos.length}/10 (mínimo 1 obligatorio)
+            </small>
 
             {cursos.length > 0 && (
               <ul className="cursos-chips">

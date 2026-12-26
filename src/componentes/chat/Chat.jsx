@@ -2,6 +2,50 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import "../chat/Chat.css";
 
+let audioCtxGlobal = null;
+
+const obtenerAudioCtx = () => {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!audioCtxGlobal) {
+    audioCtxGlobal = new AudioCtx();
+  }
+  if (audioCtxGlobal.state === "suspended") {
+    audioCtxGlobal.resume().catch(() => {});
+  }
+  return audioCtxGlobal;
+};
+
+const reproducirSonidoMensaje = async () => {
+  try {
+    const ctx = obtenerAudioCtx();
+    if (!ctx) return;
+
+    if (ctx.state === "suspended") {
+      await ctx.resume();
+    }
+
+    const ahora = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(587.33, ahora); // Re5
+    osc.frequency.setValueAtTime(880, ahora + 0.09); // La5
+
+    gain.gain.setValueAtTime(0.15, ahora);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ahora + 0.3);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(ahora);
+    osc.stop(ahora + 0.3);
+  } catch (e) {
+    console.warn("Audio bloqueado por el navegador:", e);
+  }
+};
+
 const ChatModal = ({ usuario, cerrar }) => {
   const usuarioLogueado = JSON.parse(
     localStorage.getItem("usuarioLogueado") || "{}"
@@ -10,10 +54,32 @@ const ChatModal = ({ usuario, cerrar }) => {
 
   const [texto, setTexto] = useState("");
   const [mensajes, setMensajes] = useState([]);
+  const [enviando, setEnviando] = useState(false);
   const ref = useRef(null);
+  const ultimoMensajeIdRef = useRef(null);
+  const cargaInicialRef = useRef(true);
+
+  const bajarScroll = () => {
+    setTimeout(() => {
+      if (ref.current) {
+        ref.current.scrollTop = ref.current.scrollHeight;
+      }
+    }, 50);
+  };
+
+  // Desbloquea el audio en cualquier clic o tecla dentro de la ventana
+  useEffect(() => {
+    const desbloquear = () => obtenerAudioCtx();
+    window.addEventListener("pointerdown", desbloquear);
+    window.addEventListener("keydown", desbloquear);
+    return () => {
+      window.removeEventListener("pointerdown", desbloquear);
+      window.removeEventListener("keydown", desbloquear);
+    };
+  }, []);
 
   const cargar = useCallback(async () => {
-    if (!usuario || !usuarioLogueado?.id) return;
+    if (!usuario?.id || !usuarioLogueado?.id) return;
 
     try {
       const res = await fetch(
@@ -33,8 +99,10 @@ const ChatModal = ({ usuario, cerrar }) => {
 
       const filtrados = data.filter(
         (m) =>
-          (m.emisor.id === usuarioLogueado.id && m.receptor.id === usuario.id) ||
-          (m.emisor.id === usuario.id && m.receptor.id === usuarioLogueado.id)
+          (Number(m.emisor?.id) === Number(usuarioLogueado.id) &&
+            Number(m.receptor?.id) === Number(usuario.id)) ||
+          (Number(m.emisor?.id) === Number(usuario.id) &&
+            Number(m.receptor?.id) === Number(usuarioLogueado.id))
       );
 
       const ordenados = filtrados.sort(
@@ -43,24 +111,49 @@ const ChatModal = ({ usuario, cerrar }) => {
 
       setMensajes(ordenados);
 
-      setTimeout(() => {
-        if (ref.current) {
-          ref.current.scrollTop = ref.current.scrollHeight;
+      const ultimo = ordenados[ordenados.length - 1];
+      const ultimoId = ultimo ? ultimo.id ?? `${ultimo.fecha}-${ultimo.mensaje}` : null;
+
+      if (ultimoId && ultimoId !== ultimoMensajeIdRef.current) {
+        bajarScroll();
+
+        if (
+          !cargaInicialRef.current &&
+          Number(ultimo.emisor?.id) !== Number(usuarioLogueado.id)
+        ) {
+          reproducirSonidoMensaje();
         }
-      }, 50);
+
+        ultimoMensajeIdRef.current = ultimoId;
+      }
+
+      cargaInicialRef.current = false;
     } catch (err) {
       console.error("Error cargando mensajes:", err);
     }
-  }, [usuario, usuarioLogueado?.id, token]);
+  }, [usuario?.id, usuarioLogueado?.id, token]);
 
   useEffect(() => {
-    if (!usuario) return;
+    if (!usuario?.id) return;
+
+    ultimoMensajeIdRef.current = null;
+    cargaInicialRef.current = true;
+    obtenerAudioCtx();
     cargar();
-  }, [usuario, cargar]);
+
+    const intervalo = setInterval(() => {
+      cargar();
+    }, 3000);
+
+    return () => clearInterval(intervalo);
+  }, [usuario?.id, cargar]);
 
   const enviar = async () => {
-    if (!texto.trim()) return;
+    const contenido = texto.trim();
+    if (!contenido || enviando) return;
 
+    obtenerAudioCtx();
+    setEnviando(true);
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/mensajes`, {
         method: "POST",
@@ -71,7 +164,7 @@ const ChatModal = ({ usuario, cerrar }) => {
         body: JSON.stringify({
           emisorId: usuarioLogueado.id,
           receptorId: usuario.id,
-          mensaje: texto.trim(),
+          mensaje: contenido,
         }),
       });
 
@@ -81,8 +174,11 @@ const ChatModal = ({ usuario, cerrar }) => {
 
       setTexto("");
       await cargar();
+      bajarScroll();
     } catch (error) {
       console.error("Error enviando mensaje:", error);
+    } finally {
+      setEnviando(false);
     }
   };
 
@@ -132,7 +228,9 @@ const ChatModal = ({ usuario, cerrar }) => {
               <div
                 key={m.id || i}
                 className={`chat-msg ${
-                  m.emisor.id === usuarioLogueado.id ? "yo" : "otro"
+                  Number(m.emisor?.id) === Number(usuarioLogueado.id)
+                    ? "yo"
+                    : "otro"
                 }`}
               >
                 {m.mensaje}
@@ -154,8 +252,8 @@ const ChatModal = ({ usuario, cerrar }) => {
             placeholder="Escribí un mensaje..."
           />
 
-          <button type="button" onClick={enviar}>
-            Enviar
+          <button type="button" onClick={enviar} disabled={enviando}>
+            {enviando ? "..." : "Enviar"}
           </button>
         </div>
       </div>
